@@ -15,6 +15,7 @@ Two modes:
 
 Usage:
   python3 tools/build_galaxy.py /path/to/neotrix -o galaxy.js
+  python3 tools/build_galaxy.py /path/to/neotrix --check tools/galaxy.expected.json
 """
 
 import json
@@ -82,13 +83,35 @@ def from_registry(root: str) -> dict:
     return {"nodes": nodes, "edges": edges}
 
 
+def canonical(g):
+    """Key-order-independent form, so a re-formatted JSON file is not a false alarm."""
+    return {
+        "nodes": sorted(([n["id"], n["domain"], n["layer"], list(n.get("caps") or [])]
+                         for n in g["nodes"]), key=lambda n: n[0]),
+        "edges": sorted((sorted(e) for e in g["edges"]), key=lambda e: e[0] + e[1]),
+    }
+
+
 if __name__ == "__main__":
     if len(sys.argv) < 2:
         print(__doc__)
         sys.exit(1)
     root = sys.argv[1]
-    out = sys.argv[2] if len(sys.argv) > 2 else None
     galaxy = from_registry(root)
+
+    if "--check" in sys.argv:
+        i = sys.argv.index("--check")
+        pinned = json.load(open(sys.argv[i + 1], encoding="utf-8"))
+        if canonical(galaxy) != canonical(pinned):
+            a, b = canonical(galaxy), canonical(pinned)
+            print(f"DRIFT: registry {len(a['nodes'])} nodes / {len(a['edges'])} edges vs "
+                  f"pinned {len(b['nodes'])} / {len(b['edges'])}")
+            sys.exit(1)
+        print(f"OK: registry matches {sys.argv[i + 1]} "
+              f"({len(galaxy['nodes'])} nodes, {len(galaxy['edges'])} edges)")
+        sys.exit(0)
+
+    out = sys.argv[2] if len(sys.argv) > 2 else None
     js = "const GALAXY = " + json.dumps(galaxy, ensure_ascii=False, separators=(",", ":")) + ";\n"
     if out:
         with open(out, "w", encoding="utf-8") as f:

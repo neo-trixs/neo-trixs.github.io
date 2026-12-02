@@ -21,7 +21,9 @@ if (!existsSync(pkg)) {
 
 const nm = REPO + 'node_modules';
 const link = nm + '/three';
-if (existsSync(link)) rmSync(link, { recursive: true, force: true });
+// existsSync follows symlinks, so a link left behind by a moved repo looks absent and the
+// next symlink() fails with EEXIST. Remove unconditionally instead.
+rmSync(link, { recursive: true, force: true });
 mkdirSync(nm, { recursive: true });
 symlinkSync(VENDOR, link, 'dir');
 console.log('linked node_modules/three -> vendor/three');

@@ -40,6 +40,19 @@ abstraction layers to the three code shells (composite → orchestrator → doma
 capability overview cards below the map compute their counts from `GALAXY` at runtime, so the
 page cannot drift from its data.
 
+The data itself is pinned and gated:
+
+```sh
+python3 tools/build_galaxy.py /path/to/NeoTrix --check tools/galaxy.expected.json
+# OK: registry matches tools/galaxy.expected.json (373 nodes, 87 edges)
+```
+
+`npm test` runs `tests/galaxy.data.test.mjs`, which fails when the `GALAXY` embedded in
+`index.html` differs from `tools/galaxy.expected.json`, when a domain has no display
+dimension, or when a node carries a layer the scene does not render. So a hand edit to the
+map data, or a registry change that was not re-exported, breaks the build instead of quietly
+drawing a wrong picture.
+
 ## Automation
 
 `.github/workflows/rebuild-docs.yml` rebuilds `/guide` and `/api` from
@@ -63,8 +76,9 @@ npm test                          # static gates + galaxy module tests
 npm run bench                     # render-loop budget benchmark
 ```
 
-`npm test` gates duplicates ids, tag balance, required anchors, a module syntax check, i18n
-switching, search, wheel zoom and the reduced-motion configuration.
+`npm test` gates duplicate ids, tag balance, required anchors, a module syntax check, i18n
+switching, search, wheel zoom, the reduced-motion configuration, and the `GALAXY` data
+contract against the pinned registry export.
 
 ## Design and accessibility
 

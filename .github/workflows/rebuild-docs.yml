@@ -84,7 +84,7 @@ jobs:
 
       - name: Site gates
         if: steps.src.outputs.sha != steps.src.outputs.prev || inputs.force == true
-        run: node tests/setup.mjs && node tests/html-check.mjs && node tests/galaxy.test.mjs
+        run: npm test
 
       - name: Commit if changed
         if: steps.src.outputs.sha != steps.src.outputs.prev || inputs.force == true
