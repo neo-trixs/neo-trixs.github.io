@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NeoTrix v0.30.0 — 会自我验证的认知操作系统</title>
-<meta name="description" content="NeoTrix v0.30.0 发布：L0–L6 分层 Rust 内核、ntOS no_std 微内核（能力令牌 · 裸机启动门）、21,280 字节 INT8 反射决策模型、E8 64 态推理、4096 维 VSA 记忆、12 道架构门禁、373 个能力模块，核心零 unsafe，MIT。下一步：把 neobot 做成可交付的本地优先个人智能体。">
-<meta name="keywords" content="NeoTrix, Neo, 认知操作系统, cognitive OS, ntOS, microkernel, capability tokens, reflex model, E8 reasoning, VSA, SEAL, architecture gates, neobot, 本地优先, Rust, MIT, llms.txt">
+<title>NeoTrix v0.30.0 — 一个会验证自己的认知操作系统</title>
+<meta name="description" content="NeoTrix v0.30.0：33 个 crate、373 个能力模块、23,329 个测试、12 道机器判据的架构门、核心零 unsafe、MIT。从 no_std 微内核（能力令牌 + 裸机启动门）到桌面智能体 neobot，共用一条能力脊柱。">
+<meta name="keywords" content="NeoTrix, Neo, cognitive OS, 认知操作系统, ntOS, microkernel, capability tokens, reflex model, E8, VSA, SEAL, architecture gates, neobot, Rust, MIT, llms.txt">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#FCFAF3">
+<meta name="theme-color" content="#0B0A08">
 <link rel="canonical" href="https://neo-trixs.github.io/">
 <link rel="alternate" type="text/markdown" href="/llms.txt" title="llms.txt — machine-readable summary">
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://neo-trixs.github.io/">
-<meta property="og:title" content="NeoTrix v0.30.0 — 会自我验证的认知操作系统">
-<meta property="og:description" content="33 crates · 373 个能力模块 · 23,329 个测试 · 12 道架构门禁 · 核心零 unsafe。发布之后的方向：把 neobot 交付成本地优先的个人智能体。">
+<meta property="og:title" content="NeoTrix v0.30.0 — 一个会验证自己的认知操作系统">
+<meta property="og:description" content="33 crates · 373 能力模块 · 23,329 测试 · 12 道架构门 · 核心零 unsafe。下一步：把内核交付成桌面智能体 neobot。">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="NeoTrix v0.30.0">
 <meta name="twitter:description" content="A self-verifying cognitive OS in Rust. 33 crates, 373 capability modules, 12 architecture gates, zero unsafe in core. Next: shipping neobot.">
@@ -22,426 +22,550 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"NeoTrix","alternateName":["Neo","NEO TRIX"],
 "applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","softwareVersion":"0.30.0",
 "description":"A self-verifying cognitive operating system in Rust: L0-L6 layered kernel, ntOS no_std microkernel with capability tokens and a bare-metal boot gate, a 21,280-byte INT8 reflex model, E8 64-state reasoning, 4096-dim VSA memory, SEAL self-evolution and 12 architecture gates. 373 capability modules, zero unsafe in core, MIT.",
 "url":"https://neo-trixs.github.io/","sameAs":["https://github.com/neo-trixs/NeoTrix","https://neo-trixs.github.io/llms.txt"],
-"license":"https://opensource.org/licenses/MIT",
-"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+"license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
 "author":{"@type":"Organization","name":"NeoTrix","url":"https://neo-trixs.github.io/"},
-"featureList":["ntOS no_std x86_64 microkernel with capability tokens, NFI v1 ABI and a QEMU boot gate",
-"21,280-byte INT8 recurrent reflex model: zero floats, atomic hot-swap, offline parity gate",
+"featureList":["ntOS no_std x86_64 microkernel: capability tokens, NFI v1, QEMU boot gate",
+"21,280-byte INT8 reflex model: zero floats, atomic hot-swap, offline parity gate",
 "E8 64-state deterministic reasoning over six binary axes",
 "4096-dim VSA hypercube memory over an 881k-node knowledge base",
-"12 machine-checked architecture gates, 23,329 test functions",
+"12 machine-checked architecture gates and 23,329 test functions",
 "373 capability modules in 8 galaxies, reconciled against code by the topology gate"]}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"NeoTrix","codeRepository":"https://github.com/neo-trixs/NeoTrix",
-"programmingLanguage":"Rust","license":"https://opensource.org/licenses/MIT","version":"0.30.0",
-"abstract":"Self-verifying cognitive OS: layered Rust kernel, ntOS microkernel, reflex model, capability graph."}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"NeoTrix 和普通的 AI 编程助手有什么不同？","acceptedAnswer":{"@type":"Answer","text":"普通助手把提示词转发给模型再应用补丁；NeoTrix 自己拥有推理（E8 64 态确定性路由）、记忆（4096 维 VSA + 881k 节点知识库）、行动（沙箱 + MCP + 多智能体）、自我修改（SEAL 七步环）与验证（12 道架构门）。它的能力清单由能力注册表和拓扑门对账，而不是一份手写特性表。"}},
+{"@type":"Question","name":"12 道架构门到底在检查什么？","acceptedAnswer":{"@type":"Answer","text":"层依赖方向、命名、真值面（声称存在却未编译的代码）、任务台账蜕皮、门判据未生效、装饰符号噪声、未接线规格棘轮、能力活体、CI 接线、工具入口、文档漂移、crate 数量裁决。每一道都带探针，证明它在违规时会红；不能失败的门按 bug 处理。"}},
+{"@type":"Question","name":"现在可以安装吗？","acceptedAnswer":{"@type":"Answer","text":"可以从源码构建：git clone 后 cargo build --release，然后 cargo run -- --help。签名二进制、安装脚本与桌面安装包尚未发布，站点上标注为 planned 的命令请不要当真。"}},
+{"@type":"Question","name":"neobot 是什么？","acceptedAnswer":{"@type":"Answer","text":"neobot 是本地优先的个人智能体桌面壳：SQLite 存储、本地网关、失败关闭的审批契约，不依赖 Docker、Postgres 或云。它和 CLI 共用同一套能力脊柱，桌面上按下的动作与命令行敲的是同一个能力节点。"}},
+{"@type":"Question","name":"许可证是什么？","acceptedAnswer":{"@type":"Answer","text":"MIT，整个 workspace 无专有例外。核心 neo-core 零 unsafe，unsafe 只出现在 mmap、sysctl、FFI、裸机分配器等平台边界 crate。"}}]}
 </script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"NeoTrix","codeRepository":"https://github.com/neo-trixs/NeoTrix",
+"programmingLanguage":"Rust","license":"https://opensource.org/licenses/MIT","version":"0.30.0"}
+</script>
+
 <style>
 /* ══════════════════════════════════════════════════════════════════════
-   NEO TRIX — Superbody Minimal · Light Gold
-   tokens: design/tokens.css (single source of truth)
-   rules: one accent (gold), hairline only, whitespace as structure,
-          gold never used as text below 18px (contrast 2.03:1 on cream)
+   NEO TRIX — dark product page · 光束签名 + 金色细线
+   · 深底 #0B0A08，金色 #D6AC58 只做光束/细线/小面积重点
+   · 正文 #C9C2AE（11.1:1），次级 #9B937E（6.5:1），标题 #F2EDDF（16.9:1）
    ══════════════════════════════════════════════════════════════════════ */
 :root{
-  --bg:#FCFAF3; --fg:#262419; --card:#FFFFFF;
-  --ink-2:#5C5545;            /* 7.08:1 on --bg */
-  --ink-3:#8F8666;            /* 3.48:1 — 只用于 >=18px 或装饰 */
-  --gold:#D6AC58;             /* 图形/细线，非文字 */
-  --gold-ink:#7C5822;         /* 6.14:1 — 金色小字用这个 */
-  --line:#E3DCC9; --line-strong:#D8CDB2;
-  --muted:#F7F0DE;
+  --bg:#0B0A08; --bg-2:#100E0B; --card:#14110C; --card-2:#181510;
+  --fg:#F2EDDF; --ink-2:#C9C2AE; --ink-3:#9B937E;
+  --gold:#D6AC58; --gold-soft:#E7D2A0; --line:rgba(214,172,88,.16); --line-2:rgba(242,237,223,.10);
+  --sage:#8FA98B; --clay:#C98B6B; --slate:#8FA6C9;
   --sans:'Inter',-apple-system,system-ui,sans-serif;
   --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,monospace;
   --serif:'Noto Serif SC',Georgia,serif;
-  --wrap:1120px;
+  --wrap:1140px;
 }
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.7;
-  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink-2);font-family:var(--sans);font-size:16px;line-height:1.7;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-::selection{background:#F0E3C4}
-img,svg{display:block;max-width:100%}
-
-.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
-.mono{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
-
-/* ── focus + skip ── */
-:focus-visible{outline:2px solid var(--gold-ink);outline-offset:3px;border-radius:2px}
-.skip{position:absolute;left:-9999px;top:10px;min-height:44px;display:inline-flex;align-items:center;padding:10px 16px;background:var(--fg);color:var(--bg);
-  font-family:var(--mono);font-size:12px;letter-spacing:.1em;z-index:99;border-radius:2px}
+::selection{background:rgba(214,172,88,.25);color:#fff}
+svg,img{display:block;max-width:100%}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:3px}
+.skip{position:absolute;left:-9999px;top:10px;min-height:44px;display:inline-flex;align-items:center;
+  padding:10px 16px;background:var(--gold);color:#15120A;font-family:var(--mono);font-size:12px;z-index:99}
 .skip:focus{left:20px}
 
-/* ── top bar ── */
-.bar{position:sticky;top:0;z-index:50;background:rgba(252,250,243,.88);
-  backdrop-filter:blur(14px) saturate(1.1);-webkit-backdrop-filter:blur(14px) saturate(1.1);
-  border-bottom:1px solid var(--line)}
-.bar .wrap{display:flex;align-items:center;gap:28px;height:64px}
-.brand{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600;letter-spacing:.22em;font-size:13px}
-.brand svg{width:18px;height:18px}
-.bar nav{display:flex;gap:26px;margin-left:auto}
-.bar nav a{font-size:13.5px;color:var(--ink-2);min-height:44px;display:inline-flex;align-items:center}
-.bar nav a:hover{color:var(--fg)}
-.bar .cta{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
-  border:1px solid var(--line-strong);border-radius:2px;padding:0 14px;min-height:36px;
-  display:inline-flex;align-items:center;color:var(--fg);min-height:44px}
-.bar .cta:hover{border-color:var(--gold);background:#FFFDF7}
+/* ── nav: floating pill ── */
+.nav{position:sticky;top:14px;z-index:60;display:flex;justify-content:center;padding:0 16px}
+.nav-in{display:flex;align-items:center;gap:22px;max-width:var(--wrap);width:100%;
+  background:rgba(20,17,12,.72);border:1px solid var(--line-2);border-radius:999px;
+  padding:8px 10px 8px 18px;backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3)}
+.brand{display:flex;align-items:center;gap:9px;min-height:44px;font-weight:600;letter-spacing:.2em;font-size:12.5px;color:var(--fg)}
+.brand .mk{width:20px;height:20px}
+.nav nav{display:flex;gap:22px;margin-left:8px}
+.nav nav a{font-size:13px;color:var(--ink-3);min-height:44px;display:inline-flex;align-items:center;transition:color .18s}
+.nav nav a:hover{color:var(--fg)}
+.pill{min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 16px;border-radius:999px;
+  font-size:13px;border:1px solid var(--line-2);color:var(--fg);transition:border-color .18s,background .18s}
+.pill:hover{border-color:var(--gold);background:rgba(214,172,88,.08)}
+.pill.gold{background:var(--gold);color:#15120A;border-color:var(--gold);font-weight:500}
+.pill.gold:hover{background:var(--gold-soft)}
+.nav .sp{flex:1}
+@media (max-width:860px){.nav nav{display:none}}
 
 /* ── hero ── */
-.hero{padding:88px 0 72px;border-bottom:1px solid var(--line)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:64px;align-items:center}
-.chip{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;
-  letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);
-  border:1px solid var(--line-strong);border-radius:999px;padding:7px 14px;background:#FFFDF7}
-.chip b{color:var(--fg);font-weight:500}
-.chip .dot{width:5px;height:5px;border-radius:50%;background:var(--gold)}
-h1{margin:26px 0 0;font-size:clamp(38px,5.4vw,62px);line-height:1.08;letter-spacing:-.025em;font-weight:600}
-h1 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--gold-ink)}
-.lede{margin:24px 0 0;max-width:34em;font-size:17.5px;line-height:1.75;color:var(--ink-2)}
-.lede b{color:var(--fg);font-weight:500}
-.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-.btn{min-height:46px;display:inline-flex;align-items:center;gap:10px;padding:0 20px;border-radius:2px;
-  font-size:14px;border:1px solid var(--line-strong);transition:background .18s,border-color .18s,color .18s}
-.btn:hover{border-color:var(--gold)}
-.btn-solid{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-.btn-solid:hover{background:#3A3628;border-color:#3A3628}
-.btn .arw{font-family:var(--mono);font-size:12px;opacity:.7}
-.hero-art{justify-self:center;width:100%;max-width:360px}
-.nucleus .ring{fill:none;stroke:var(--gold);stroke-width:.7;opacity:.55}
-.nucleus .ring2{fill:none;stroke:var(--gold);stroke-width:.5;opacity:.32}
-.nucleus .axis{stroke:var(--gold);stroke-width:.5;opacity:.42}
-.nucleus .core{fill:none;stroke:var(--gold-ink);stroke-width:1.1}
-.nucleus .thread{stroke:var(--gold);stroke-width:.5;opacity:.5}
-.nucleus .node{fill:var(--gold-ink)}
+.hero{position:relative;padding:86px 0 32px;text-align:center;overflow:hidden}
+/* 签名：金色光束（不是渐变球）—— 一道斜射的细光，从右上落到标题后方 */
+.beam{position:absolute;inset:-10% -10% auto auto;width:min(720px,70vw);height:min(900px,105vh);
+  pointer-events:none;z-index:0;
+  background:
+    linear-gradient(192deg, rgba(214,172,88,0) 30%, rgba(214,172,88,.55) 47%, rgba(231,210,160,.85) 50%, rgba(214,172,88,.5) 53%, rgba(214,172,88,0) 70%);
+  clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);
+  filter:blur(14px) saturate(1.05);opacity:.45;mix-blend-mode:screen;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,black 18%,black 62%,transparent 92%);
+  mask-image:linear-gradient(180deg,transparent 0,black 18%,black 62%,transparent 92%);
+  transform:rotate(-14deg) translate(12%,-6%)}
+.beam-2{position:absolute;inset:auto -6% -10% auto;width:min(520px,60vw);height:min(520px,60vw);
+  background:radial-gradient(circle at 60% 60%, rgba(214,172,88,.16), transparent 62%);
+  filter:blur(30px);pointer-events:none;z-index:0}
 @media (prefers-reduced-motion:no-preference){
-  .nucleus .halo{animation:breathe 9s ease-in-out infinite}
-  @keyframes breathe{0%,100%{opacity:.10}50%{opacity:.26}}
+  .beam{animation:beamIn 1.4s cubic-bezier(.22,1,.36,1) both}
+  @keyframes beamIn{from{opacity:0;transform:rotate(-14deg) translate(26%,-14%)}to{opacity:.5;transform:rotate(-14deg) translate(12%,-6%)}}
 }
-.nucleus .halo{fill:var(--gold);opacity:.14}
+.hero .wrap{position:relative;z-index:2}
+.chip{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:7px 14px;
+  background:rgba(20,17,12,.6)}
+.chip .dot{width:5px;height:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+.hero h1{margin:30px auto 0;font-size:clamp(40px,6.6vw,84px);line-height:1.04;letter-spacing:-.03em;
+  font-weight:600;color:var(--fg);max-width:16em}
+.hero h1 .inline-mk{display:inline-block;width:.82em;height:.82em;vertical-align:-.06em;margin:0 .06em}
+.hero h1 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--gold-soft)}
+.hero .sub{margin:22px auto 0;max-width:36em;font-size:16.5px;line-height:1.78;color:var(--ink-2)}
+.hero .sub b{color:var(--fg);font-weight:500}
+.stack{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.stack span{font-family:var(--mono);font-size:11px;letter-spacing:.06em;padding:5px 10px;border-radius:6px;
+  border:1px solid var(--line-2);color:var(--ink-3)}
+.stack span i{width:6px;height:6px;border-radius:50%;display:inline-block;margin-right:7px;vertical-align:1px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
+.btn{min-height:46px;display:inline-flex;align-items:center;gap:9px;padding:0 22px;border-radius:999px;
+  font-size:14px;border:1px solid var(--line-2);color:var(--fg);transition:.18s}
+.btn:hover{border-color:var(--gold);background:rgba(214,172,88,.08)}
+.btn.solid{background:var(--fg);color:#15120A;border-color:var(--fg);font-weight:500}
+.btn.solid:hover{background:#fff}
+.btn .arw{font-family:var(--mono);font-size:12px;opacity:.65}
+
+/* ── product window (静态示意) ── */
+.shot{position:relative;z-index:2;margin:56px auto 0;max-width:1020px;padding:0 24px}
+.window{border:1px solid var(--line-2);border-radius:14px;overflow:hidden;background:#0E0C09;
+  box-shadow:0 40px 120px rgba(0,0,0,.7),0 0 0 1px rgba(214,172,88,.06)}
+.titlebar{display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid var(--line-2);
+  background:#13100C}
+.tl{width:10px;height:10px;border-radius:50%}
+.tl.r{background:#4B3B33}.tl.y{background:#4B4633}.tl.g{background:#33453A}
+.titlebar .t{margin-left:10px;font-family:var(--mono);font-size:11px;color:var(--ink-3);letter-spacing:.1em}
+.wbody{display:grid;grid-template-columns:186px minmax(0,1fr);min-height:360px}
+.wside{border-right:1px solid var(--line-2);padding:14px 12px;background:#100D09}
+.wside .s-h{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin:12px 6px 8px}
+.wside .s-i{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:7px;font-size:12.5px;color:var(--ink-2)}
+.wside .s-i.on{background:rgba(214,172,88,.1);color:var(--fg)}
+.wside .s-i .b{font-family:var(--mono);font-size:11px;padding:1px 5px;border-radius:3px;background:rgba(214,172,88,.18);color:var(--gold-soft)}
+.wchat{padding:16px 18px;display:flex;flex-direction:column;gap:12px;background:#0E0C09}
+.wbar{display:flex;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+.wbar .sel{border:1px solid var(--line-2);border-radius:6px;padding:3px 8px;color:var(--ink-2)}
+.msg{max-width:78%;font-size:13px;line-height:1.72;padding:10px 13px;border-radius:10px}
+.msg.me{align-self:flex-end;background:rgba(214,172,88,.14);border:1px solid rgba(214,172,88,.2);color:var(--fg)}
+.msg.bot{align-self:flex-start;background:#16130D;border:1px solid var(--line-2)}
+.msg .who{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-bottom:5px}
+.composer{margin-top:auto;display:flex;align-items:center;gap:10px;border:1px solid var(--line-2);border-radius:10px;
+  padding:9px 12px;font-size:12.5px;color:var(--ink-3);background:#100D09}
+.composer .send{margin-left:auto;width:26px;height:26px;border-radius:50%;background:rgba(214,172,88,.2);
+  border:1px solid rgba(214,172,88,.3)}
+.shot .note{text-align:center;margin-top:14px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-3)}
+@media (max-width:760px){.wbody{grid-template-columns:1fr}.wside{display:none}}
 
 /* ── stats ── */
-.stats{border-bottom:1px solid var(--line);background:#FFFDF7}
+.stats{margin-top:64px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(214,172,88,.04),transparent)}
 .stats ul{list-style:none;display:grid;grid-template-columns:repeat(6,1fr)}
-.stats li{padding:26px 0;border-left:1px solid var(--line);padding-left:22px}
+.stats li{padding:26px 18px;border-left:1px solid var(--line-2)}
 .stats li:first-child{border-left:0;padding-left:0}
-.stats .n{font-family:var(--mono);font-size:22px;letter-spacing:-.01em;color:var(--fg)}
-.stats .k{margin-top:6px;font-size:12.5px;color:var(--ink-2)}
+.stats .n{font-family:var(--mono);font-size:23px;color:var(--fg);letter-spacing:-.01em}
+.stats .k{margin-top:5px;font-size:12px;color:var(--ink-3)}
+@media (max-width:900px){.stats ul{grid-template-columns:repeat(3,1fr)}.stats li{border-left:0;padding-left:0}}
+@media (max-width:520px){.stats ul{grid-template-columns:repeat(2,1fr)}}
 
-/* ── section shell ── */
-section{padding:84px 0;border-bottom:1px solid var(--line)}
-.sec-head{display:grid;grid-template-columns:minmax(0,.4fr) minmax(0,1fr);gap:40px;align-items:start;margin-bottom:48px}
-h2{font-size:clamp(24px,2.6vw,31px);line-height:1.25;letter-spacing:-.015em;font-weight:600}
-.sec-head p{color:var(--ink-2);font-size:15.5px;max-width:44em}
-.sec-head .mono{padding-top:6px}
+/* ── sections ── */
+section{padding:96px 0;border-bottom:1px solid var(--line-2)}
+.sec-head{max-width:640px;margin-bottom:44px}
+.sec-head .mono{display:block;margin-bottom:14px;color:var(--gold)}
+h2{font-size:clamp(26px,3.2vw,38px);line-height:1.22;letter-spacing:-.02em;color:var(--fg);font-weight:600}
+.sec-head p{margin-top:16px;font-size:15.5px;color:var(--ink-2)}
+.sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
 
-/* release grid */
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
-.cell{background:var(--card);padding:28px 26px 30px;min-height:186px}
-.cell h3{font-size:15.5px;font-weight:600;letter-spacing:-.005em;display:flex;align-items:baseline;gap:10px}
-.cell h3 .no{font-family:var(--mono);font-size:11px;color:var(--gold-ink);letter-spacing:.1em}
-.cell p{margin-top:12px;font-size:15px;line-height:1.72;color:var(--ink-2)}
-.cell code{font-family:var(--mono);font-size:12px;background:var(--muted);padding:1px 5px;border-radius:2px;color:var(--ink-2)}
+/* 交付：3×2 卡片 */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{position:relative;background:var(--card);border:1px solid var(--line-2);border-radius:14px;padding:26px 24px 28px;
+  transition:border-color .22s,transform .22s}
+.card:hover{border-color:rgba(214,172,88,.4);transform:translateY(-2px)}
+.card .no{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.1em}
+.card h3{margin-top:12px;font-size:16px;color:var(--fg);font-weight:600;letter-spacing:-.005em}
+.card p{margin-top:10px;font-size:14px;line-height:1.72;color:var(--ink-2)}
+.card code{font-family:var(--mono);font-size:12px;background:rgba(214,172,88,.12);color:var(--gold-soft);
+  padding:1px 5px;border-radius:3px}
+@media (max-width:900px){.grid3{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.grid3{grid-template-columns:1fr}}
 
-/* capabilities table */
+/* 能力表 */
 .cap{width:100%;border-collapse:collapse;font-size:14px}
-.cap th,.cap td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line)}
+.cap th,.cap td{text-align:left;padding:13px 12px;border-bottom:1px solid var(--line-2)}
 .cap th{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:400}
-.cap td:first-child{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;color:var(--fg)}
-.cap td.num{text-align:right;font-family:var(--mono);font-size:13px;color:var(--ink-2)}
-.cap tr:last-child td{border-bottom:0}
-.cap tfoot td{border-top:1px solid var(--line-strong);font-weight:500;color:var(--fg)}
-.cap-note{margin-top:22px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
-.cap-note p{font-size:13.5px;color:var(--ink-2);max-width:46em}
+.cap td:first-child{font-family:var(--mono);font-size:12.5px;color:var(--gold-soft)}
+.cap td.num{text-align:right;font-family:var(--mono);color:var(--ink-2)}
+.cap tfoot td{border-top:1px solid var(--line);color:var(--fg)}
+.cap-wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:44px;align-items:start}
+.cap-aside{border:1px solid var(--line);border-radius:14px;padding:26px;background:linear-gradient(160deg,rgba(214,172,88,.08),transparent 60%)}
+.cap-aside h3{font-size:15px;color:var(--fg);font-weight:600}
+.cap-aside p{margin-top:10px;font-size:13.5px;color:var(--ink-2)}
+@media (max-width:900px){.cap-wrap{grid-template-columns:1fr}}
 
-/* neobot */
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
-.two>div{background:var(--card);padding:32px 30px}
-.two h3{font-size:14px;font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:400}
-.two ul{list-style:none;margin-top:18px;display:grid;gap:14px}
-.two li{position:relative;padding-left:20px;font-size:14.5px;line-height:1.7;color:var(--ink-2)}
-.two li::before{content:"";position:absolute;left:0;top:.72em;width:7px;height:7px;border:1px solid var(--gold);transform:rotate(45deg)}
-.two li b{color:var(--fg);font-weight:500}
-.soon{margin-top:26px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-ink)}
+/* 路线：左编号列表 + 右四张质感卡 */
+.two-col{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:52px;align-items:start}
+.steps{list-style:none;margin-top:26px;border-left:1px solid var(--line-2)}
+.steps li{padding:14px 0 14px 20px;position:relative;font-size:14.5px;color:var(--ink-3)}
+.steps li::before{content:"";position:absolute;left:-1px;top:16px;bottom:16px;width:1px;background:transparent}
+.steps li.on{color:var(--fg)}
+.steps li.on::before{background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.steps li b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--gold);margin-bottom:3px}
+.tiles{display:grid;gap:12px}
+.tile{position:relative;border-radius:14px;padding:22px 22px 24px;overflow:hidden;
+  background-image:linear-gradient(rgba(0,0,0,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.16) 1px,transparent 1px);
+  background-size:22px 22px}
+.tile .tag{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  background:rgba(255,255,255,.34);border-radius:999px;padding:3px 9px;color:#14100A}
+.tile h4{margin-top:14px;font-size:19px;color:#171309;font-weight:600;letter-spacing:-.01em}
+.tile p{margin-top:8px;font-size:13.5px;line-height:1.68;color:rgba(23,19,9,.78)}
+.tile .ix{position:absolute;right:18px;top:18px;font-family:var(--mono);font-size:11px;color:rgba(23,19,9,.45)}
+.t1{background-color:#C9A961}.t2{background-color:#9DB394}.t3{background-color:#D8A585}.t4{background-color:#94A9C4}
+@media (max-width:900px){.two-col{grid-template-columns:1fr;gap:34px}}
 
-/* install */
-.install{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
-.panel{border:1px solid var(--line);background:var(--card);padding:0;overflow:hidden}
-.panel .ph{padding:13px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;
-  font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
-.panel .ph .tag{color:var(--gold-ink)}
-.panel pre{padding:18px;overflow-x:auto;font-family:var(--mono);font-size:12.5px;line-height:1.85;color:var(--ink-2)}
+/* 对比表 */
+.cmp{width:100%;border-collapse:collapse;font-size:13.5px}
+.cmp th,.cmp td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line-2);vertical-align:top}
+.cmp th{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:400}
+.cmp td:first-child{color:var(--fg);width:26%}
+.cmp td.neo{color:var(--gold-soft)}
+.cmp td.other{color:var(--ink-3)}
+@media (max-width:640px){.cmp{font-size:12.5px}.cmp td,.cmp th{padding:11px 6px}}
+
+/* FAQ */
+.faq{display:grid;gap:0;border-top:1px solid var(--line-2)}
+details{border-bottom:1px solid var(--line-2)}
+details summary{cursor:pointer;list-style:none;padding:20px 4px;min-height:44px;display:flex;align-items:center;
+  justify-content:space-between;gap:20px;font-size:15.5px;color:var(--fg)}
+details summary::-webkit-details-marker{display:none}
+details summary .pm{font-family:var(--mono);color:var(--gold);font-size:14px}
+details[open] summary .pm{transform:rotate(45deg)}
+details p{padding:0 4px 22px;font-size:14.5px;color:var(--ink-2);max-width:62em}
+
+/* 安装 */
+.install{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.panel{border:1px solid var(--line-2);border-radius:14px;overflow:hidden;background:var(--card)}
+.panel .ph{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;
+  border-bottom:1px solid var(--line-2);font-family:var(--mono);font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-3)}
+.panel .ph .tag{color:var(--gold)}
+.panel.is-planned{background:#100E0B}
+.panel.is-planned .ph .tag{color:var(--ink-3)}
+.panel pre{padding:16px;overflow-x:auto;font-family:var(--mono);font-size:12.5px;line-height:1.85;color:var(--ink-2)}
 .panel pre .c{color:var(--ink-3)}
-.panel .pf{padding:12px 18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-2)}
-.panel.is-planned{background:#FFFDF7}
+.panel .pf{padding:12px 16px;border-top:1px solid var(--line-2);font-size:12.5px;color:var(--ink-3)}
+@media (max-width:760px){.install{grid-template-columns:1fr}}
 
 /* footer */
-footer{padding:52px 0 64px}
-.foot{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center;
-  font-size:13px;color:var(--ink-2)}
-.foot nav{display:flex;flex-wrap:wrap;gap:22px}
-.foot a{min-height:44px;display:inline-flex;align-items:center}
-.foot a:hover{color:var(--fg)}
-.foot .stamp{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
-
-/* responsive */
-@media (max-width:960px){
-  .hero .wrap{grid-template-columns:1fr;gap:44px}
-  .hero-art{order:-1;max-width:260px;justify-self:start}
-  .stats ul{grid-template-columns:repeat(3,1fr)}
-  .stats li{border-left:0;padding-left:0;padding:20px 0}
-  .grid3,.two,.install{grid-template-columns:1fr}
-  .sec-head{grid-template-columns:1fr;gap:14px}
-  section{padding:64px 0}
-}
-@media (max-width:560px){
-  .bar nav{display:none}
-  .stats ul{grid-template-columns:repeat(2,1fr)}
-  h1{font-size:clamp(32px,9vw,40px)}
-  .cap th:nth-child(2),.cap td:nth-child(2){display:none}
-}
-@media (prefers-contrast:more){
-  :root{--ink-2:#3D382A;--ink-3:#5C5545;--line:#C9BFA4;--line-strong:#B3A88B}
-}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+footer{padding:64px 0 72px;position:relative;overflow:hidden}
+.foot{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:flex-start;position:relative;z-index:2}
+.foot nav{display:flex;flex-wrap:wrap;gap:20px}
+.foot nav a{font-size:13px;color:var(--ink-3);min-height:44px;display:inline-flex;align-items:center}
+.foot nav a:hover{color:var(--fg)}
+.stamp{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-top:10px}
+.constellation{position:absolute;inset:auto 0 -40px 0;height:220px;opacity:.5;pointer-events:none;z-index:0}
+@media (prefers-contrast:more){:root{--ink-3:#C9C2AE;--line:rgba(214,172,88,.4);--line-2:rgba(242,237,223,.28)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <a class="skip" href="#release">跳到正文 / Skip to content</a>
 
-<header class="bar">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="NeoTrix home">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 21.5 12 12 21.5 2.5 12Z" fill="none" stroke="#D6AC58" stroke-width="1.2"/><path d="M12 7 17 12l-5 5-5-5Z" fill="#262419"/></svg>
+<div class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="NeoTrix 首页">
+      <svg class="mk" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6 21.4 12 12 21.4 2.6 12Z" fill="none" stroke="#D6AC58" stroke-width="1.3"/><path d="M12 7.2 16.8 12 12 16.8 7.2 12Z" fill="#F2EDDF"/></svg>
       NEO TRIX
     </a>
     <nav aria-label="主导航">
       <a href="#release">发布</a>
       <a href="#capability">能力</a>
       <a href="#next">路线</a>
+      <a href="#compare">对比</a>
+      <a href="#faq">FAQ</a>
       <a href="guide/getting-started">文档</a>
     </nav>
-    <a class="cta" href="https://github.com/neo-trixs/NeoTrix">GitHub ↗</a>
+    <span class="sp"></span>
+    <a class="pill" href="starmap.html">能力星图</a>
+    <a class="pill gold" href="https://github.com/neo-trixs/NeoTrix">GitHub ↗</a>
   </div>
-</header>
+</div>
 
 <main id="top">
-
-  <!-- ─── HERO ─── -->
-  <section class="hero">
+  <!-- ───────── HERO ───────── -->
+  <section class="hero" style="border-bottom:0">
+    <div class="beam" aria-hidden="true"></div>
+    <div class="beam-2" aria-hidden="true"></div>
     <div class="wrap">
-      <div>
-        <span class="chip"><span class="dot"></span> <b>v0.30.0</b> · MIT · Rust</span>
-        <h1>一个会<em>验证自己</em>的<br>认知操作系统。</h1>
-        <p class="lede">
-          33 个 crate、373 个能力模块、23,329 个测试、<b>12 道机器判据的架构门</b>。
-          从一支 <b>no_std 微内核</b>（能力令牌 + 裸机启动门）到桌面壳，共用一条能力脊柱；
-          核心零 unsafe。它不是把提示词转发给模型的壳子 —— 它会给自己出题、打分、驳回。
-        </p>
-        <div class="actions">
-          <a class="btn btn-solid" href="#release">本次发布 <span class="arw">↓</span></a>
-          <a class="btn" href="starmap.html">能力星图 <span class="arw">↗</span></a>
-          <a class="btn" href="https://github.com/neo-trixs/NeoTrix">源码 <span class="arw">↗</span></a>
+      <span class="chip"><span class="dot"></span> v0.30.0 · MIT · Rust</span>
+      <h1>
+        认识
+        <svg class="inline-mk" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4 21.6 12 12 21.6 2.4 12Z" fill="none" stroke="#D6AC58" stroke-width="1.5"/><path d="M12 7.4 16.6 12 12 16.6 7.4 12Z" fill="#E7D2A0"/></svg>
+        NeoTrix<br><em>会验证自己的</em>认知操作系统
+      </h1>
+      <p class="sub">
+        33 个 crate、373 个能力模块、23,329 个测试、<b>12 道机器判据的架构门</b>，核心零 unsafe。
+        从一支 no_std 微内核（能力令牌 + 裸机启动门）到桌面智能体，共用一条能力脊柱 ——
+        它给自己出题、打分、驳回，而不是把提示词转发出去等好运。
+      </p>
+      <div class="stack" aria-label="核心引擎">
+        <span><i style="background:var(--gold)"></i>ntOS 微内核</span>
+        <span><i style="background:var(--sage)"></i>E8 64 态推理</span>
+        <span><i style="background:var(--clay)"></i>4096 维 VSA</span>
+        <span><i style="background:var(--slate)"></i>SEAL 七步环</span>
+        <span><i style="background:var(--gold-soft)"></i>21,280 字节反射层</span>
+      </div>
+      <div class="actions">
+        <a class="btn solid" href="#install">从源码开始 <span class="arw">↓</span></a>
+        <a class="btn" href="starmap.html">打开能力星图 <span class="arw">↗</span></a>
+        <a class="btn" href="https://github.com/neo-trixs/NeoTrix">源码 <span class="arw">↗</span></a>
+      </div>
+    </div>
+
+    <!-- 产品窗口：静态示意（非实时截图） -->
+    <div class="shot">
+      <div class="window" role="img" aria-label="neobot 桌面界面示意：左侧助手与会话，中间对话，输入框下方显示所用的晶体内核模型">
+        <div class="titlebar">
+          <span class="tl r"></span><span class="tl y"></span><span class="tl g"></span>
+          <span class="t">neobot — 本地优先</span>
+        </div>
+        <div class="wbody">
+          <div class="wside">
+            <div class="s-h">助手</div>
+            <div class="s-i on">neobot <span class="b">当前</span></div>
+            <div class="s-h">会话</div>
+            <div class="s-i">星系图重生成</div>
+            <div class="s-i">门禁复盘 · 12 道</div>
+            <div class="s-i">能力注册表对账</div>
+          </div>
+          <div class="wchat">
+            <div class="wbar"><span>$0.0000 · 0 轮</span><span class="sel">Crystal · neotrix-crystal</span></div>
+            <div class="msg me"><span class="who">你</span>注册表里换了三个能力节点，星图会不会对不上？</div>
+            <div class="msg bot"><span class="who">neobot</span>
+              不会：拓扑门会把 373 个节点逐条对到源码路径，找不到就判红（<code style="font-family:var(--mono);font-size:11px">GHOST_MODULE</code>）。
+              要我顺手把星图数据重导一遍，再跑一次 12 道门吗？
+            </div>
+            <div class="msg bot"><span class="who">neobot · 回执</span>
+              重导完成：373 节点 / 87 边 / 931 标签。<b style="color:var(--gold-soft)">12 道门 12 PASS</b>，星图数据与注册表一致。
+            </div>
+            <div class="composer"><span>给 neobot 发消息…</span><span class="send" aria-hidden="true"></span></div>
+          </div>
         </div>
       </div>
-
-      <div class="hero-art">
-        <svg class="nucleus" viewBox="0 0 320 420" role="img" aria-label="NeoTrix 标记：菱形内核，三道细线轨道，一条贯穿的竖线">
-          <circle class="halo" cx="160" cy="210" r="96"/>
-          <line class="thread" x1="160" y1="8" x2="160" y2="412"/>
-          <circle class="ring2" cx="160" cy="210" r="140"/>
-          <circle class="ring" cx="160" cy="210" r="108"/>
-          <circle class="ring" cx="160" cy="210" r="76"/>
-          <g class="axis">
-            <line x1="160" y1="70" x2="160" y2="350"/>
-            <line x1="60" y1="210" x2="260" y2="210"/>
-            <line x1="89" y1="139" x2="231" y2="281"/>
-            <line x1="231" y1="139" x2="89" y2="281"/>
-          </g>
-          <path class="core" d="M160 142 228 210 160 278 92 210Z"/>
-          <path class="core" d="M160 168 202 210 160 252 118 210Z" opacity=".55"/>
-          <circle class="node" cx="160" cy="70" r="2.6"/>
-          <circle class="node" cx="160" cy="350" r="2.6"/>
-          <circle class="node" cx="60" cy="210" r="2.6"/>
-          <circle class="node" cx="260" cy="210" r="2.6"/>
-          <circle class="node" cx="160" cy="102" r="1.8" opacity=".6"/>
-          <circle class="node" cx="268" cy="210" r="0" />
-        </svg>
-      </div>
+      <div class="note">界面预览 · 静态示意（非实时截图）</div>
     </div>
   </section>
 
-  <!-- ─── STATS ─── -->
+  <!-- ───────── STATS ───────── -->
   <div class="stats">
     <div class="wrap">
       <ul>
         <li><div class="n">33</div><div class="k">crates · 单一 workspace</div></li>
         <li><div class="n">373</div><div class="k">能力模块 · 931 标签</div></li>
         <li><div class="n">23,329</div><div class="k">测试函数</div></li>
-        <li><div class="n">12</div><div class="k">架构门禁（机器判据）</div></li>
+        <li><div class="n">12</div><div class="k">架构门禁</div></li>
         <li><div class="n">0</div><div class="k">核心 unsafe</div></li>
         <li><div class="n">1.4M</div><div class="k">行 Rust · 3,440 文件</div></li>
       </ul>
     </div>
   </div>
 
-  <!-- ─── RELEASE ─── -->
+  <!-- ───────── RELEASE ───────── -->
   <section id="release">
     <div class="wrap">
       <div class="sec-head">
-        <div class="mono">01 — Release · v0.30.0</div>
-        <div>
-          <h2>这次发布，六件真东西</h2>
-          <p style="margin-top:14px">没有路线图占位。每一条都能在仓库里跑出结果，或者被一道门当场判红。</p>
-        </div>
+        <span class="mono">01 — 本次发布 · v0.30.0</span>
+        <h2>六件已经能跑出结果的东西</h2>
+        <p>没有路线图占位。每一条都能在仓库里复现，或者被一道门当场判红。</p>
       </div>
-
       <div class="grid3">
-        <div class="cell">
-          <h3><span class="no">01</span> ntOS 微内核</h3>
-          <p><code>no_std</code> x86_64：agent 任务表、系统调用面、能力校验的工具调用。能力令牌不可伪造，可衰减、可撤销、可过期。裸机启动是 CI 门（QEMU），不是 PPT。</p>
-        </div>
-        <div class="cell">
-          <h3><span class="no">02</span> 反射层</h3>
-          <p>埋在模型下面的一层决策：<b>21,280 字节 INT8</b> 循环模型，零浮点，原子热替换，配离线 <code>.jpack</code> 一致性门。上层再强，也不越过这一层的基本判断。</p>
-        </div>
-        <div class="cell">
-          <h3><span class="no">03</span> 能力图与星图</h3>
-          <p>373 个能力模块来自能力注册表，由拓扑门逐项对账代码路径（<code>UNMAPPED_PATH</code> / <code>GHOST_MODULE</code> 直接判红）。同一份数据画成可点击的星图。</p>
-        </div>
-        <div class="cell">
-          <h3><span class="no">04</span> 12 道架构门</h3>
-          <p>层依赖方向、真值面、门判据未生效、装饰符号、未接线规格、能力活体、CI 接线、工具入口、文档漂移……以及「门自己能不能失败」的自证。</p>
-        </div>
-        <div class="cell">
-          <h3><span class="no">05</span> 推理与记忆</h3>
-          <p>E8 64 态确定性推理（六条二元轴，Observer 逐步分类）；4096 维 VSA 超立方记忆，坐落在 881k 节点的 SQLite 知识库上（FTS5 + BM25 + 向量）。</p>
-        </div>
-        <div class="cell">
-          <h3><span class="no">06</span> 自我进化环</h3>
-          <p>SEAL 七步环：感知 → 表征 → 思辨 → 行动 → 进化 → 守卫 → 呈现。每一次改动先快照、再评分，够好才留下，不好就回滚。</p>
-        </div>
+        <div class="card"><div class="no">01</div><h3>ntOS 微内核</h3>
+          <p><code>no_std</code> x86_64：agent 任务表、系统调用面、能力校验的工具调用。令牌不可伪造，可衰减、撤销、过期；裸机启动是 CI 门，不是 PPT。</p></div>
+        <div class="card"><div class="no">02</div><h3>反射层</h3>
+          <p>埋在模型之下的一层判断：<b>21,280 字节 INT8</b> 循环模型，零浮点，原子热替换，配离线 <code>.jpack</code> 一致性门。</p></div>
+        <div class="card"><div class="no">03</div><h3>能力图与星图</h3>
+          <p>373 个模块来自注册表，由拓扑门对账源码路径；同一份数据同时画成表格与可点击的星图，两处不会各说一套。</p></div>
+        <div class="card"><div class="no">04</div><h3>12 道架构门</h3>
+          <p>层依赖、真值面、门判据未生效、装饰符号、未接线规格、能力活体、CI 接线、工具入口、文档漂移……以及门自己能不能失败。</p></div>
+        <div class="card"><div class="no">05</div><h3>推理与记忆</h3>
+          <p>E8 64 态确定性推理；4096 维 VSA 超立方记忆，坐落在 881k 节点的 SQLite 知识库上（FTS5 + BM25 + 向量）。</p></div>
+        <div class="card"><div class="no">06</div><h3>自我进化环</h3>
+          <p>SEAL 七步：感知 → 表征 → 思辨 → 行动 → 进化 → 守卫 → 呈现。每次改动先快照、再评分，够好才留下。</p></div>
       </div>
     </div>
   </section>
 
-  <!-- ─── CAPABILITY ─── -->
+  <!-- ───────── CAPABILITY ───────── -->
   <section id="capability">
     <div class="wrap">
       <div class="sec-head">
-        <div class="mono">02 — Capability</div>
-        <div>
-          <h2>八座星系，一张可对账的表</h2>
-          <p style="margin-top:14px">数字不是手写的。它们来自 <code style="font-family:var(--mono);font-size:13px">.neo/capability_registry.json</code>，由拓扑门和真实源码路径对齐后才允许出现在这里。</p>
-        </div>
+        <span class="mono">02 — 能力</span>
+        <h2>八座星系，一张能对账的表</h2>
+        <p>数字不是手写的：来自能力注册表，被拓扑门逐条对到真实源码路径后才允许出现在这里。</p>
       </div>
-
-      <table class="cap">
-        <thead>
-          <tr><th scope="col">星系</th><th scope="col">职责</th><th scope="col" style="text-align:right">模块</th><th scope="col" style="text-align:right">能力标签</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>NT-CORE</td><td>意识核心 · 推理 · 策略 · 审计</td><td class="num">53</td><td class="num">130</td></tr>
-          <tr><td>NT-MIND</td><td>进化 · 吸收 · 自检 · 技能</td><td class="num">71</td><td class="num">180</td></tr>
-          <tr><td>NT-MEMORY</td><td>知识库 · VSA · 证据 · 检索</td><td class="num">49</td><td class="num">132</td></tr>
-          <tr><td>NT-WORLD</td><td>感知 · 抓取 · 世界模型</td><td class="num">38</td><td class="num">85</td></tr>
-          <tr><td>NT-ACT</td><td>执行 · 沙箱 · MCP · 多智能体</td><td class="num">42</td><td class="num">83</td></tr>
-          <tr><td>NT-IO</td><td>网关 · 多模态 · 会话</td><td class="num">81</td><td class="num">221</td></tr>
-          <tr><td>NT-SHIELD</td><td>安全 · 越狱检测 · 策略执行</td><td class="num">28</td><td class="num">72</td></tr>
-          <tr><td>NT-REPAIR</td><td>因果追溯 · 自愈</td><td class="num">11</td><td class="num">28</td></tr>
-        </tbody>
-        <tfoot>
-          <tr><td colspan="2">合计 · 87 条依赖边</td><td class="num">373</td><td class="num">931</td></tr>
-        </tfoot>
-      </table>
-
-      <div class="cap-note">
-        <p>想看形状而不是表格？星图把同样的 373 个模块画成八座星系 + 四维星云，点击任意星球可以看到它提供的能力。</p>
-        <a class="btn" href="starmap.html">打开能力星图 <span class="arw">↗</span></a>
+      <div class="cap-wrap">
+        <table class="cap">
+          <thead><tr><th scope="col">星系</th><th scope="col">职责</th><th scope="col" style="text-align:right">模块</th><th scope="col" style="text-align:right">能力</th></tr></thead>
+          <tbody>
+            <tr><td>NT-CORE</td><td>意识核心 · 推理 · 策略 · 审计</td><td class="num">53</td><td class="num">130</td></tr>
+            <tr><td>NT-MIND</td><td>进化 · 吸收 · 自检 · 技能</td><td class="num">71</td><td class="num">180</td></tr>
+            <tr><td>NT-MEMORY</td><td>知识库 · VSA · 证据 · 检索</td><td class="num">49</td><td class="num">132</td></tr>
+            <tr><td>NT-WORLD</td><td>感知 · 抓取 · 世界模型</td><td class="num">38</td><td class="num">85</td></tr>
+            <tr><td>NT-ACT</td><td>执行 · 沙箱 · MCP · 多智能体</td><td class="num">42</td><td class="num">83</td></tr>
+            <tr><td>NT-IO</td><td>网关 · 多模态 · 会话</td><td class="num">81</td><td class="num">221</td></tr>
+            <tr><td>NT-SHIELD</td><td>安全 · 越狱检测 · 策略执行</td><td class="num">28</td><td class="num">72</td></tr>
+            <tr><td>NT-REPAIR</td><td>因果追溯 · 自愈</td><td class="num">11</td><td class="num">28</td></tr>
+          </tbody>
+          <tfoot><tr><td colspan="2">合计 · 87 条依赖边</td><td class="num">373</td><td class="num">931</td></tr></tfoot>
+        </table>
+        <div class="cap-aside">
+          <h3>同一份数据的两种画法</h3>
+          <p>星图把 373 个模块排成四维星云（每维两座星系），点击任意星球可看到它提供的能力与所属层。形状与表格来自同一个注册表导出。</p>
+          <a class="btn" style="margin-top:18px" href="starmap.html">打开星图 <span class="arw">↗</span></a>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ─── NEXT: neobot ─── -->
+  <!-- ───────── NEXT ───────── -->
   <section id="next">
     <div class="wrap">
       <div class="sec-head">
-        <div class="mono">03 — Next</div>
-        <div>
-          <h2>下一步：把 neobot 交付出来</h2>
-          <p style="margin-top:14px">内核已经能自证。缺的那一块是「一个人每天真的会用」的那层：本地优先、装在桌面、数据在自己机器上、失败时明确失败。</p>
-        </div>
+        <span class="mono">03 — 路线</span>
+        <h2>把内核交付成 neobot</h2>
+        <p>内核已经能自证。缺的是「一个人每天真的会用」的那一层：装在桌面、数据在自己机器上、失败时明确失败。</p>
       </div>
-
-      <div class="two">
+      <div class="two-col">
         <div>
-          <h3>它是什么</h3>
-          <ul>
-            <li><b>本地优先的个人智能体。</b>SQLite 存储、本地网关，默认不依赖 Docker / Postgres / 云。</li>
-            <li><b>失败关闭，而不是静默降级。</b>网关与审批是契约：拿不到许可就不动手，并把原因写进回执。</li>
-            <li><b>同一套能力脊柱。</b>桌面上按下的动作，与 CLI 里敲的是同一个能力节点，不是两份实现。</li>
-          </ul>
+          <ol class="steps">
+            <li class="on"><b>01</b>本地优先的桌面壳（Tauri v2）</li>
+            <li><b>02</b>桌面上每个动作都能指回一个能力节点</li>
+            <li><b>03</b>安装即用：签名产物 + 安装脚本</li>
+            <li><b>04</b>能力包可切片：只装你要的那座星系</li>
+          </ol>
+          <p style="margin-top:24px;font-size:13.5px;color:var(--ink-3)">评测口径：先可重复，再谈好不好用。</p>
         </div>
-        <div>
-          <h3>现在到哪一步</h3>
-          <ul>
-            <li><b>已有的：</b>核心仓（本地优先，Tauri v2 外壳）、引擎适配层、计算机操作通道、浏览器配置隔离、例程与渠道接入。</li>
-            <li><b>正在收的：</b>把能力注册表与桌面面一一对齐 —— 桌面能做的动作，必须能在星图上指到那个星球。</li>
-            <li><b>会先交付的：</b>可安装的桌面包 → 一条走通的「安装即用」路径 → 再把能力包拆成可独立安装的切片。</li>
-          </ul>
-          <div class="soon">评测口径：先可重复，再谈好不好</div>
+        <div class="tiles">
+          <div class="tile t1"><span class="tag">数据</span><span class="ix">01 / 04</span>
+            <h4>留在本机</h4><p>SQLite 存储、本地网关，不依赖 Docker、Postgres 或云；换机器时你能把整个知识库带走。</p></div>
+          <div class="tile t2"><span class="tag">契约</span><span class="ix">02 / 04</span>
+            <h4>失败关闭</h4><p>拿不到许可就不动手，并把原因写进回执。静默降级不算稳定，算失忆。</p></div>
+          <div class="tile t3"><span class="tag">一致</span><span class="ix">03 / 04</span>
+            <h4>一条能力脊柱</h4><p>桌面按下的动作与 CLI 敲的是同一个能力节点，不是两份各写一遍的实现。</p></div>
+          <div class="tile t4"><span class="tag">可控</span><span class="ix">04 / 04</span>
+            <h4>可撤销</h4><p>每次自我修改先快照；不行就回滚，回滚本身也有账本。</p></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ─── INSTALL ─── -->
-  <section id="install">
+  <!-- ───────── COMPARE ───────── -->
+  <section id="compare">
     <div class="wrap">
       <div class="sec-head">
-        <div class="mono">04 — Run it</div>
-        <div>
-          <h2>今天就能跑的那条路</h2>
-          <p style="margin-top:14px">二进制还没发。别照抄营销页里的 <code style="font-family:var(--mono);font-size:13px">curl | bash</code> —— 从源码构建是唯一验证过的路径。</p>
-        </div>
+        <span class="mono">04 — 对比</span>
+        <h2>和「把提示词转发出去」有什么不同</h2>
       </div>
+      <table class="cmp">
+        <thead><tr><th scope="col">维度</th><th scope="col">NeoTrix</th><th scope="col">典型 agent</th></tr></thead>
+        <tbody>
+          <tr><td>推理</td><td class="neo">E8 64 态确定性路由 + Observer 逐步分类</td><td class="other">静态提示词 → 响应</td></tr>
+          <tr><td>自我改进</td><td class="neo">SEAL 环 + 进化守护 + 自动修复</td><td class="other">人工改提示词</td></tr>
+          <tr><td>自我验证</td><td class="neo">12 道架构门，每道带探针</td><td class="other">只有测试套件</td></tr>
+          <tr><td>知识</td><td class="neo">4096 维 VSA + 881k 节点知识库</td><td class="other">无持久记忆</td></tr>
+          <tr><td>裸机</td><td class="neo">ntOS <code>no_std</code> 微内核 + 能力令牌 + 启动门</td><td class="other">必须有宿主系统</td></tr>
+          <tr><td>反射</td><td class="neo">21,280 字节 INT8 模型，零浮点，热替换</td><td class="other">无</td></tr>
+          <tr><td>能力清单</td><td class="neo">373 个注册表节点，拓扑门对账代码</td><td class="other">手写特性表</td></tr>
+          <tr><td>unsafe</td><td class="neo">核心 0，仅平台边界 crate</td><td class="other">视实现而定</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 
+  <!-- ───────── FAQ ───────── -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="mono">05 — 常见问题</span>
+        <h2>五个会被真问到的问题</h2>
+      </div>
+      <div class="faq">
+        <details open><summary>NeoTrix 和普通的 AI 编程助手有什么不同？<span class="pm">+</span></summary>
+          <p>普通助手把提示词转发给模型再应用补丁；NeoTrix 自己拥有推理、记忆、行动、自我修改与验证。它的能力清单由注册表与拓扑门对账，而不是一份手写特性表。</p></details>
+        <details><summary>12 道架构门到底在检查什么？<span class="pm">+</span></summary>
+          <p>层依赖方向、命名、真值面（声称存在却未编译的代码）、任务台账蜕皮、门判据未生效、装饰符号噪声、未接线规格、能力活体、CI 接线、工具入口、文档漂移、crate 数量裁决。每道门都带探针，证明它在违规时会红；不能失败的门按 bug 处理。</p></details>
+        <details><summary>现在可以安装吗？<span class="pm">+</span></summary>
+          <p>可以从源码构建：<code style="font-family:var(--mono);font-size:13px">cargo build --release</code>，然后 <code style="font-family:var(--mono);font-size:13px">cargo run -- --help</code>。签名二进制、安装脚本与桌面安装包尚未发布，页面上标 \u201cplanned\u201d 的命令请当作路线图。</p></details>
+        <details><summary>neobot 是什么？<span class="pm">+</span></summary>
+          <p>本地优先的个人智能体桌面壳：SQLite 存储、本地网关、失败关闭的审批契约。它与 CLI 共用同一套能力脊柱，桌面上按下的动作与命令行敲的是同一个能力节点。</p></details>
+        <details><summary>许可证？<span class="pm">+</span></summary>
+          <p>MIT，整个 workspace 无专有例外。核心 <code style="font-family:var(--mono);font-size:13px">neo-core</code> 零 unsafe；unsafe 只出现在 mmap、sysctl、FFI、裸机分配器等平台边界 crate。</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── INSTALL ───────── -->
+  <section id="install" style="border-bottom:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="mono">06 — 运行</span>
+        <h2>今天就能跑的那条路</h2>
+        <p>二进制还没发。别照抄营销页里的 <code style="font-family:var(--mono);font-size:13px">curl | bash</code>——从源码构建是唯一验证过的路径。</p>
+      </div>
       <div class="install">
         <div class="panel">
           <div class="ph"><span>从源码 · 已验证</span><span class="tag">today</span></div>
           <pre>git clone https://github.com/neo-trixs/NeoTrix.git
 cd NeoTrix
-cargo build --release     <span class="c"># 33 crates</span>
-cargo run -- --help       <span class="c"># the `neo` CLI</span></pre>
-          <div class="pf">需要 Rust 1.100+。构建完用 <code>make arch-audit</code> 看 12 道门跑一遍。</div>
+cargo build --release   <span class="c"># 33 crates</span>
+cargo run -- --help     <span class="c"># the `neo` CLI</span></pre>
+          <div class="pf">Rust 1.100+。构建完用 <code>make arch-audit</code> 看 12 道门跑一遍。</div>
         </div>
         <div class="panel is-planned">
           <div class="ph"><span>安装脚本 / 桌面安装包</span><span class="tag">planned</span></div>
           <pre><span class="c"># 计划随首个 release 一起发：</span>
 curl -fsSL https://neotrix.ai/install | bash
 brew install neotrix-desktop</pre>
-          <div class="pf">在签名产物出现之前，这两行只是路线图。发布后此页会改。</div>
+          <div class="pf">在签名产物出现前，这两行只是路线图；发布后本页会改。</div>
         </div>
       </div>
     </div>
   </section>
-
 </main>
 
 <footer>
+  <svg class="constellation" viewBox="0 0 1140 220" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+    <g fill="none" stroke="#D6AC58" stroke-width=".6" opacity=".35">
+      <path d="M60 170 L180 120 L300 152 L420 96 L560 140 L690 88 L820 130 L960 78 L1080 118"/>
+      <path d="M120 60 L240 96 L360 54"/>
+      <path d="M700 180 L820 150 L940 176"/>
+    </g>
+    <g fill="#E7D2A0" opacity=".5">
+      <circle cx="60" cy="170" r="1.8"/><circle cx="180" cy="120" r="2.4"/><circle cx="300" cy="152" r="1.6"/>
+      <circle cx="420" cy="96" r="2.2"/><circle cx="560" cy="140" r="1.8"/><circle cx="690" cy="88" r="2.6"/>
+      <circle cx="820" cy="130" r="1.7"/><circle cx="960" cy="78" r="2.1"/><circle cx="1080" cy="118" r="1.6"/>
+      <circle cx="120" cy="60" r="1.4"/><circle cx="240" cy="96" r="1.6"/><circle cx="360" cy="54" r="1.4"/>
+      <circle cx="700" cy="180" r="1.5"/><circle cx="940" cy="176" r="1.7"/>
+    </g>
+  </svg>
   <div class="wrap">
     <div class="foot">
       <div>
-        <div class="brand" style="margin-bottom:10px">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 21.5 12 12 21.5 2.5 12Z" fill="none" stroke="#D6AC58" stroke-width="1.2"/><path d="M12 7 17 12l-5 5-5-5Z" fill="#262419"/></svg>
+        <div class="brand" style="margin-bottom:6px">
+          <svg class="mk" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6 21.4 12 12 21.4 2.6 12Z" fill="none" stroke="#D6AC58" stroke-width="1.3"/><path d="M12 7.2 16.8 12 12 16.8 7.2 12Z" fill="#F2EDDF"/></svg>
           NEO TRIX
         </div>
         <div class="stamp">MIT · v0.30.0 · 意识为尊，能力为骨</div>
