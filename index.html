@@ -236,6 +236,13 @@ h2{font-size:clamp(26px,3.2vw,38px);line-height:1.22;letter-spacing:-.02em;color
 .t1{background-color:#C9A961}.t2{background-color:#9DB394}.t3{background-color:#D8A585}.t4{background-color:#94A9C4}
 @media (max-width:900px){.two-col{grid-template-columns:1fr;gap:34px}}
 
+.ev-stamp{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:var(--ink-3)}
+.ev-stamp b{color:var(--fg);font-weight:500}
+.ev-stamp code{background:rgba(214,172,88,.1);color:var(--gold-soft);padding:1px 5px;border-radius:3px}
+.ev-stamp .sep{opacity:.4}
+.ev-stamp a{color:var(--gold-soft);text-decoration:underline;text-decoration-color:rgba(214,172,88,.4)}
+
 /* 对比：可展开的证据行 */
 .ev{border-top:1px solid var(--line-2)}
 .ev-head,.ev summary{display:grid;grid-template-columns:minmax(96px,.7fr) minmax(0,1.9fr) minmax(0,1.2fr) 28px;
@@ -401,7 +408,7 @@ footer{padding:64px 0 72px;position:relative;overflow:hidden}
     <div class="wrap">
       <ul>
         <li><div class="n">33</div><div class="k">crates · 单一 workspace</div></li>
-        <li><div class="n">373</div><div class="k">能力模块 · 931 标签</div></li>
+        <li><div class="n">373</div><div class="k">能力模块 · 931 项标注</div></li>
         <li><div class="n">23,329</div><div class="k">测试函数</div></li>
         <li><div class="n">12</div><div class="k">架构门禁</div></li>
         <li><div class="n">0</div><div class="k">核心 unsafe</div></li>
@@ -506,6 +513,7 @@ footer{padding:64px 0 72px;position:relative;overflow:hidden}
         <span class="mono">04 — 对比</span>
         <h2>和「把提示词转发出去」有什么不同</h2>
         <p>每一行都能点开看证据，并给出复现命令——不是口号对号。</p>
+        <p class="ev-stamp" id="ev-stamp">最近一次实跑：<b>2026-12-02 18:50</b> · <code>7cb4fb447</code> · 12/12 门 PASS · boot-gate 4/4 PASS<span class="sep">·</span><a href="evidence.json">evidence.json</a></p>
       </div>
 
       <div class="ev">
@@ -630,7 +638,7 @@ wrote 373 nodes, 87 edges, 931 caps
 
 <span class="c">$ python3 plugins/scripts/ops/nt_capability_topology.py --check</span>
 UNMAPPED_PATH / GHOST_MODULE 为红判据：节点指向不存在的模块即失败</pre>
-            <div class="ev-cmd">同一份导出同时驱动本页表格与 <a href="starmap.html">星图</a>，不各写一套</div>
+            <div class="ev-cmd">同一份导出同时驱动本页表格与 <a href="starmap.html">星图</a>，不各写一套；931 为按模块累加的标注数，去重后是 896 个标签（两个口径都记在 evidence.json）</div>
           </div>
         </details>
 

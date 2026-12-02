@@ -1,0 +1,100 @@
+{
+ "schema": "nt-evidence/1",
+ "runs": [
+  {
+   "at": "2026-12-02T18:48:50+08:00",
+   "at_display": "2026-12-02 18:48",
+   "commit": "7cb4fb447",
+   "repo": "neo-trixs/NeoTrix",
+   "gates": {
+    "arch_audit": {
+     "verdict": "PASS",
+     "rc": 0,
+     "gates": 12,
+     "verdicts": {
+      "PASS": 12
+     }
+    },
+    "boot_gate": {
+     "verdict": "PASS",
+     "rc": 0,
+     "checks": {
+      "G-BOOT": "PASS",
+      "G-BOOT-RUN": "PASS",
+      "G-BOOT-PERF": "PASS",
+      "G-BOOT-SMP": "PASS"
+     }
+    },
+    "capability": {
+     "nodes": 373,
+     "edges": 87,
+     "caps": 896
+    }
+   }
+  },
+  {
+   "at": "2026-12-02T18:50:27+08:00",
+   "at_display": "2026-12-02 18:50",
+   "commit": "7cb4fb447",
+   "repo": "neo-trixs/NeoTrix",
+   "gates": {
+    "arch_audit": {
+     "verdict": "PASS",
+     "rc": 0,
+     "gates": 12,
+     "verdicts": {
+      "PASS": 12
+     }
+    },
+    "boot_gate": {
+     "verdict": "PASS",
+     "rc": 0,
+     "checks": {
+      "G-BOOT": "PASS",
+      "G-BOOT-RUN": "PASS",
+      "G-BOOT-PERF": "PASS",
+      "G-BOOT-SMP": "PASS"
+     }
+    },
+    "capability": {
+     "modules": 373,
+     "edges": 87,
+     "caps_entries": 931,
+     "caps_unique": 896
+    }
+   }
+  }
+ ],
+ "latest": {
+  "at": "2026-12-02T18:50:27+08:00",
+  "at_display": "2026-12-02 18:50",
+  "commit": "7cb4fb447",
+  "repo": "neo-trixs/NeoTrix",
+  "gates": {
+   "arch_audit": {
+    "verdict": "PASS",
+    "rc": 0,
+    "gates": 12,
+    "verdicts": {
+     "PASS": 12
+    }
+   },
+   "boot_gate": {
+    "verdict": "PASS",
+    "rc": 0,
+    "checks": {
+     "G-BOOT": "PASS",
+     "G-BOOT-RUN": "PASS",
+     "G-BOOT-PERF": "PASS",
+     "G-BOOT-SMP": "PASS"
+    }
+   },
+   "capability": {
+    "modules": 373,
+    "edges": 87,
+    "caps_entries": 931,
+    "caps_unique": 896
+   }
+  }
+ }
+}
