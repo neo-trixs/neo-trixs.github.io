@@ -99,6 +99,11 @@ def fmt_delta(n):
     return ("+" if n > 0 else "−" if n < 0 else "±") + str(abs(n))
 
 
+def vmax_gates(runs):
+    return max([(((r.get("gates") or {}).get("arch_audit") or {}).get("gates") or 0)
+                for r in runs] + [0]) or 1
+
+
 def spark(runs, width=600, height=76, pad=12):
     """Two series over the recorded runs, each in its own band and scaled to its own max.
 
@@ -173,11 +178,28 @@ def spark(runs, width=600, height=76, pad=12):
                 "、".join(("未运行" if boot(r)[0] is None else str(boot(r)[0])) for r in sel)))
     swatches = ('<span class="lg"><i style="background:#D6AC58"></i>门</span>'
                 '<span class="lg"><i style="background:#8FA98B"></i>启动</span>')
+
+    # tooltip 的等价物：最近 5 次记录的可读文本，键盘与读屏都能直接拿到同样的信息
+    rows = []
+    for r in sel[-5:][::-1]:
+        gv, gt = gates(r)
+        bv, bt = boot(r)
+        rows.append('<li><span class="t">%s · %s</span>'
+                    '<span class="v">门 %d/%d</span>'
+                    '<span class="v">启动 %s</span></li>'
+                    % (r.get("at_display") or (r.get("at") or "")[:16],
+                       (r.get("commit") or "?")[:7], gv, gt or vmax_gates(sel),
+                       "未运行" if bv is None else "%d/%d" % (bv, bt)))
+    listing = ('<ul class="ev-runs" aria-label="最近 %d 次实跑记录">%s</ul>'
+               '<a class="ev-more" href="evidence.json">evidence.json（全部记录）</a>'
+               % (min(n, 5), "".join(rows)))
+
     return ('<div class="ev-spark">'
             '<svg viewBox="0 0 %d %d" role="img" aria-label="%s">%s</svg>'
             '<span class="cap">%s 最近 %d 次实跑 · <b>%s</b></span>'
-            '</div>') % (width, height, label, "".join(parts), swatches, n,
-                         " · ".join(legend))
+            '</div>'
+            '<div class="ev-list">%s</div>') % (width, height, label, "".join(parts),
+                                                swatches, n, " · ".join(legend), listing)
 
 
 def stamp(page, entry, runs):
