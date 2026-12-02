@@ -38,6 +38,13 @@ functions · 373 registered capability modules · 931 capability tags · 87 depe
   [events](https://neo-trixs.github.io/api/events).
 - [MCP ecosystem](https://neo-trixs.github.io/api/mcp-2026-ecosystem).
 
+## Evidence
+
+- [Evidence record](https://neo-trixs.github.io/evidence.json): timestamped, machine-readable
+  record of the last real runs — which commit, how many architecture gates passed, which boot
+  checks passed, and the capability counts. A gate that was not run is recorded as not-run,
+  never as a pass.
+
 ## Source
 
 - [Repository](https://github.com/neo-trixs/NeoTrix): Rust workspace, 33 crates.
