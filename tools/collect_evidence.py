@@ -64,6 +64,38 @@ def boot_gate(repo):
             "rc": rc, "checks": found}
 
 
+def trend(prev, cur):
+    """与上一次记录比较。缺失一侧就记 None，不假装 0。"""
+    if not prev:
+        return {"prev_at": None, "first_run": True}
+    pg = prev.get("gates") or {}
+    cg = cur.get("gates") or {}
+
+    def passed(g):
+        return ((g.get("arch_audit") or {}).get("verdicts") or {}).get("PASS", 0)
+
+    def boot(g):
+        return sum(1 for v in ((g.get("boot_gate") or {}).get("checks") or {}).values()
+                   if v == "PASS")
+
+    def cap(g, key):
+        return (g.get("capability") or {}).get(key)
+
+    out = {"prev_at": prev.get("at"), "prev_commit": prev.get("commit"),
+           "gates_delta": passed(cg) - passed(pg),
+           "boot_delta": boot(cg) - boot(pg)}
+    for key in ("modules", "edges", "caps_entries"):
+        a, b = cap(pg, key), cap(cg, key)
+        out[key + "_delta"] = None if (a is None or b is None) else b - a
+    return out
+
+
+def fmt_delta(n):
+    if n is None:
+        return "—"
+    return ("+" if n > 0 else "−" if n < 0 else "±") + str(abs(n))
+
+
 def stamp(page, entry):
     """Rewrite the one-line provenance stamp in index.html (no JS, no fetch)."""
     html = open(page, encoding="utf-8").read()
@@ -71,11 +103,18 @@ def stamp(page, entry):
     b = entry["gates"].get("boot_gate", {})
     boot = "boot-gate 未运行" if not b else \
         "boot-gate %d/%d PASS" % (sum(1 for v in b["checks"].values() if v == "PASS"), len(b["checks"]))
+    t = entry.get("trend") or {}
+    if t.get("first_run"):
+        drift = "首次记录"
+    else:
+        drift = "较上次 %s 门 / %s 检查" % (fmt_delta(t.get("gates_delta")),
+                                            fmt_delta(t.get("boot_delta")))
     line = (
         '        <p class="ev-stamp" id="ev-stamp">最近一次实跑：'
-        '<b>%s</b> · <code>%s</code> · %d/%d 门 PASS · %s'
+        '<b>%s</b> · <code>%s</code> · %d/%d 门 PASS · %s · %s'
         '<span class="sep">·</span><a href="evidence.json">evidence.json</a></p>\n'
-    ) % (entry["at_display"], entry["commit"], g["verdicts"].get("PASS", 0), g["gates"], boot)
+    ) % (entry["at_display"], entry["commit"], g["verdicts"].get("PASS", 0), g["gates"],
+         boot, drift)
     new, n = re.subn(r'[ \t]*<p class="ev-stamp".*?</p>\n', line, html, count=1, flags=re.S)
     if n == 0:
         sys.exit("no <p class=\"ev-stamp\"> placeholder in index.html")
@@ -87,6 +126,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--neo", required=True, help="path to the NeoTrix checkout")
     ap.add_argument("--skip-boot", action="store_true", help="skip make boot-gate (needs qemu)")
+    ap.add_argument("--since", default=None,
+                    help="baseline: a recorded commit sha prefix or timestamp prefix (default: last run)")
     a = ap.parse_args()
     neo = os.path.abspath(a.neo)
 
@@ -112,6 +153,17 @@ def main():
             history = json.load(open(EVIDENCE, encoding="utf-8"))
         except ValueError:
             pass
+    runs = history.get("runs") or []
+    prev = runs[-1] if runs else None
+    if a.since:
+        hit = [r for r in runs
+               if str(r.get("commit", "")).startswith(a.since)
+               or str(r.get("at", "")).startswith(a.since)]
+        if not hit:
+            sys.exit("no recorded run matches --since %r" % a.since)
+        prev = hit[-1]
+        print("baseline:", prev.get("at"), prev.get("commit"))
+    entry["trend"] = trend(prev, entry)
     history["runs"] = (history.get("runs") or [])[-49:] + [entry]
     history["latest"] = entry
     with open(EVIDENCE, "w", encoding="utf-8") as f:
@@ -121,6 +173,7 @@ def main():
     print(stamp(os.path.join(SITE, "index.html"), entry))
     print("wrote evidence.json (%d runs)" % len(history["runs"]))
     print(json.dumps(gates, ensure_ascii=False))
+    print("trend:", json.dumps(entry["trend"], ensure_ascii=False))
 
 
 if __name__ == "__main__":
