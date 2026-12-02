@@ -25,7 +25,9 @@ functions · 373 registered capability modules · 931 capability tags · 87 depe
 
 ## Docs
 
-- [Homepage — capability star map](https://neo-trixs.github.io/): interactive map of the 373
+- [Homepage](https://neo-trixs.github.io/): the v0.30.0 release page — what shipped, the
+  capability table, and what comes next (neobot).
+- [Capability star map](https://neo-trixs.github.io/starmap.html): interactive map of the 373
   capability modules in 8 galaxies; click a planet for its capabilities.
 - [Getting started](https://neo-trixs.github.io/guide/getting-started): install and first session.
 - [CLI reference](https://neo-trixs.github.io/guide/cli): command surface.

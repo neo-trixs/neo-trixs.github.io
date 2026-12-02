@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 export const REPO = fileURLToPath(new URL('../', import.meta.url));
 export const VENDOR = REPO + 'vendor/three';
 
-export function extractModule(htmlPath = REPO + 'index.html') {
+export function extractModule(htmlPath = REPO + 'starmap.html') {
   const html = readFileSync(htmlPath, 'utf8');
   const m = html.match(/<script type="module">\n([\s\S]*?)\n<\/script>/);
   if (!m) throw new Error('module <script> not found in ' + htmlPath);

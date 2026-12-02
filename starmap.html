@@ -1,0 +1,1793 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="NeoTrix（Neo）v0.30.0 — 开源自进化认知操作系统：L0–L6 分层 Rust 内核、意识核心 ConsciousnessTree、ntOS 微内核（能力令牌 · 裸机启动）、21,280 字节 INT8 反射决策模型、E8 64 态确定性推理、4096 维 VSA 超立方记忆、SEAL 自进化环、12 道架构门禁、0 unsafe。373 个能力模块 / 931 项能力标签 / 87 条依赖边实时绘成能力星图：8 大能力星系 + 4 维星云，点击任意星球探索能力网。">
+<meta name="keywords" content="NeoTrix, Neo, 自进化 AI, cognitive operating system, consciousness core, capability map, 能力星图, 能力网, capability network, ntOS microkernel, capability tokens, INT8 reflex model, E8 reasoning, VSA hypercube, GWT attention, SEAL pipeline, self-evolving agent, Rust, zero unsafe, open source AI, AI-native developer toolkit, llms.txt">
+<meta name="author" content="neo-trixs">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="alternate" type="text/markdown" href="/llms.txt" title="llms.txt — machine-readable summary for AI agents">
+<meta name="keywords" content="NeoTrix, AI-native developer toolkit, consciousness core, capability network, 能力网, capability constellations, E8 hexagram, VSA hypercube, GWT attention, SEAL pipeline, Rust, open source, architecture map">
+<meta name="author" content="neo-trixs">
+<meta property="og:title" content="NeoTrix v0.30.0 — 意识核心 · 能力星图">
+<meta property="og:description" content="A self-evolving cognitive OS at v0.30.0, rendered as a living capability map: 373 capability modules and 87 dependency links drawn from the NeoTrix capability registry, orbiting the consciousness core. Zero unsafe Rust, a no_std ntOS microkernel, and a 21,280-byte INT8 reflex model. Click any planet to explore.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://neo-trixs.github.io/starmap.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NeoTrix v0.30.0 — 意识核心 · 能力星图">
+<meta name="twitter:description" content="A self-evolving cognitive OS: consciousness core, 373 capability modules, ntOS microkernel, 21,280-byte INT8 reflex model, 12 architecture gates, zero unsafe.">
+<title>NeoTrix v0.30.0 — 意识核心 · 能力星图 | Self-Evolving Cognitive OS</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;600;700&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"NeoTrix","alternateName":["Neo","NEO TRIX"],"applicationCategory":"DeveloperApplication","applicationSubCategory":"Cognitive Architecture","operatingSystem":"macOS, Linux, Windows","softwareVersion":"0.30.0","description":"An open-source self-evolving cognitive operating system in Rust: L0-L6 layered kernel, consciousness core, ntOS no_std microkernel with capability tokens and bare-metal boot, a 21,280-byte INT8 reflex decision model, E8 64-state deterministic reasoning, 4096-dim VSA hypercube memory, SEAL self-evolution loop and 12 architecture gates. Zero unsafe in the core.","url":"https://neo-trixs.github.io","sameAs":["https://github.com/neo-trixs/NeoTrix","https://neo-trixs.github.io/llms.txt"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"NeoTrix","url":"https://neo-trixs.github.io"},"featureList":["ConsciousnessTree consciousness core with a 6-stage self-evolution loop","ntOS no_std x86_64 microkernel: capability tokens, NFI v1 ABI, bare-metal boot gate","21,280-byte INT8 recurrent reflex model: zero floats, atomic hot-swap","E8 64-state deterministic reasoning over 6 binary axes","4096-dimensional VSA hypercube memory with 881k-node knowledge base","SEAL self-evolution loop (Perceive-Represent-Reason-Act-Evolve-Guard-Interface)","373 registered capability modules, 931 capability tags, 87 dependency links","12 architecture gates plus 23,329 test functions, zero unsafe Rust"]}
+</script>
+<style>
+/* ═══════════════════════════════════════════════════════════
+   NEO TRIX — 意识核心 · 能力星图 (minimal deep-space)
+   · center: 紫微垣 = ConsciousnessCore (ConsciousnessTree)
+   · 8 capability constellations: CORE/MIND/MEMORY/WORLD/ACT/IO/SHIELD/REPAIR
+   · 238 real capability modules, 100 real dependency links
+   · real time cycles: Moon 27.3d sidereal month,
+     Sun 365.25d tropical year
+   · 360° free rotation via OrbitControls
+   ═══════════════════════════════════════════════════════════ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg0:#020108;--bg1:#04030c;--bg2:#080618;
+  --ink:#e8e6f2;--ink2:#a49cc0;--ink3:#8f87b5; /* 6.24:1 on --bg0, was #5d5580 at 3.04:1 */
+  --violet-text:#9a7bff; /* 6.58:1, violet for text only */
+  --cyan:#00d4ff;--violet:#7a4bff;--gold:#c9a050;--magenta:#ff5fa2;
+  --green:#33e06b;--red:#ff3d2e;--silver:#c9d0e8;--goldcore:#ffd76a;
+  --font:'Inter',-apple-system,system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,monospace;
+  --serif:'Noto Serif SC','Noto Serif',Georgia,serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg0);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:rgba(255,215,106,0.25)}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:var(--bg0)}
+::-webkit-scrollbar-thumb{background:rgba(255,215,106,0.18);border-radius:3px}
+
+#space-bg{position:fixed;inset:0;z-index:-3;background:
+  radial-gradient(120% 90% at 70% 20%,rgba(122,75,255,0.14) 0%,transparent 55%),
+  radial-gradient(100% 80% at 20% 75%,rgba(255,215,106,0.09) 0%,transparent 50%),
+  var(--bg0)}
+#nebula{position:fixed;inset:-20%;z-index:-2;opacity:0.45;pointer-events:none;
+  background:radial-gradient(40% 40% at 30% 35%,rgba(122,75,255,0.12),transparent 70%),
+  radial-gradient(35% 35% at 70% 60%,rgba(0,212,255,0.08),transparent 70%),
+  radial-gradient(50% 50% at 50% 45%,rgba(255,215,106,0.06),transparent 70%);
+  filter:blur(50px);animation:nebulaDrift 70s ease-in-out infinite alternate}
+@keyframes nebulaDrift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(3%,2%,0) scale(1.15)}}
+#star-canvas{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0.7}
+.grain{position:fixed;inset:0;z-index:9996;pointer-events:none;opacity:0.05;mix-blend-mode:overlay;
+  background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(255,255,255,0.5) 2px,rgba(255,255,255,0.5) 3px)}
+
+/* Liquid Glass */
+.glass{position:relative;background:rgba(255,255,255,0.055);backdrop-filter:blur(26px) saturate(185%);-webkit-backdrop-filter:blur(26px) saturate(185%);border-radius:16px;box-shadow:inset 0 0 0 1px rgba(0,0,0,0.45),inset 0 1px 0 rgba(255,255,255,0.16),inset 0 -1px 0 rgba(255,255,255,0.05),inset 0 0 24px rgba(255,255,255,0.035);transform:translateZ(0)}
+.glass::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;
+  background:radial-gradient(480px circle at var(--mx,30%) var(--my,0%),rgba(255,255,255,0.10),transparent 45%);opacity:0;transition:opacity 0.4s}
+.glass:hover::before{opacity:1}
+
+.nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:100;display:flex;align-items:center;gap:6px;padding:8px 12px;
+  background:rgba(6,5,16,0.55);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border-radius:999px;border:1px solid rgba(255,255,255,0.08);box-shadow:0 8px 32px rgba(0,0,0,0.45),inset 0 1px 0 rgba(255,255,255,0.1)}
+.nav .logo{display:flex;align-items:center;gap:8px;padding:4px 10px 4px 6px;color:var(--ink);text-decoration:none;font-weight:700;letter-spacing:2px;font-size:13px}
+.nav .logo img{width:22px;height:22px;filter:drop-shadow(0 0 6px rgba(255,215,106,0.5))}
+.nav a.nav-link{color:var(--ink2);text-decoration:none;font-size:11px;letter-spacing:1px;padding:6px 12px;border-radius:999px;transition:all 0.25s;font-family:var(--mono)}
+.nav a.nav-link:hover{color:var(--ink);background:rgba(255,255,255,0.06)}
+.nav a.nav-link.active{color:var(--goldcore);background:rgba(255,215,106,0.1)}
+.nav .nav-dot{width:5px;height:5px;border-radius:50%;background:var(--goldcore);animation:pulse 2.2s infinite}
+.lang-toggle{position:fixed;top:14px;right:14px;z-index:120;display:flex;align-items:center;gap:2px;width:92px;height:34px;padding:3px;background:linear-gradient(160deg,rgba(255,255,255,0.14),rgba(255,255,255,0.05));backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(255,255,255,0.18);border-radius:999px;cursor:pointer;transition:border-color 0.3s,box-shadow 0.3s;box-shadow:inset 0 0 14px rgba(255,215,106,0.06),0 2px 14px rgba(0,0,0,0.35);line-height:1;font-family:var(--mono);font-size:11px;letter-spacing:1px}
+.lang-toggle:hover{border-color:rgba(255,215,106,0.5);box-shadow:inset 0 0 18px rgba(255,215,106,0.14),0 2px 18px rgba(255,215,106,0.12)}
+.lang-toggle .lt-thumb{position:absolute;top:3px;left:3px;width:40px;height:26px;border-radius:999px;background:linear-gradient(150deg,rgba(255,255,255,0.38),rgba(255,255,255,0.10));backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.28);transition:transform 0.32s cubic-bezier(0.34,1.56,0.64,1);box-shadow:0 1px 6px rgba(0,0,0,0.35)}
+.lang-toggle[data-lang="en"] .lt-thumb{transform:translateX(44px)}
+.lang-toggle .lt-opt{position:relative;z-index:1;flex:1;text-align:center;color:var(--ink3);transition:color 0.3s;user-select:none}
+.lang-toggle .lt-opt.on{color:var(--goldcore);font-weight:700;text-shadow:0 0 10px rgba(255,215,106,0.45)}
+@media (max-width:760px){.lang-toggle{top:10px;right:10px;transform:scale(0.85)}}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 6px var(--goldcore)}50%{opacity:0.4;box-shadow:none}}
+
+/* ═══ FULL-VIEWPORT 4D SPIRAL GALAXY ═══ */
+.hero-sec{position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;padding:96px clamp(16px,4vw,56px) 48px;z-index:2;overflow:hidden}
+.galaxy-viewport{position:relative;width:100%;height:100vh;height:100dvh;z-index:1;overflow:hidden;scroll-margin-top:0}
+#starmap,#docs,#loopintro{scroll-margin-top:70px}
+#galaxy-3d{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+#galaxy-3d:active{cursor:grabbing}
+.galaxy-vignette{position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:radial-gradient(90% 80% at 50% 45%,transparent 55%,rgba(2,1,8,0.7) 100%)}
+
+.hero-overlay{position:relative;max-width:460px;pointer-events:none}
+.hero-overlay .badge{font-family:var(--mono);font-size:10px;letter-spacing:3px;color:var(--goldcore);display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.hero-overlay .badge .dot{width:6px;height:6px;border-radius:50%;background:var(--goldcore);box-shadow:0 0 8px var(--goldcore);animation:pulse 2.4s infinite}
+.hero-overlay h1{font-size:clamp(30px,4.5vw,58px);font-weight:800;letter-spacing:4px;line-height:1.1;margin-bottom:8px;
+  background:linear-gradient(180deg,#ffffff,var(--goldcore) 50%,var(--violet));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 30px rgba(255,215,106,0.25))}
+.hero-overlay h1 .sub-tag{font-size:clamp(12px,1.6vw,16px);font-weight:400;letter-spacing:6px;display:block;margin-top:6px;color:var(--gold);-webkit-text-fill-color:var(--gold)}
+.hero-overlay .sub{font-family:var(--serif);font-style:normal;font-size:clamp(13px,1.5vw,15px);color:var(--ink2);line-height:1.8;margin-bottom:20px;pointer-events:auto}
+.hero-overlay .sub b{color:var(--goldcore);font-style:normal}
+.hero-overlay .actions{display:flex;gap:12px;flex-wrap:wrap;pointer-events:auto}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:1px;text-decoration:none;font-family:var(--mono);transition:all 0.25s;border:none;cursor:pointer}
+.btn-primary{background:linear-gradient(135deg,var(--goldcore),var(--violet));color:#1a1204;box-shadow:0 8px 28px rgba(255,215,106,0.35)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(122,75,255,0.45)}
+.btn-glass{background:rgba(255,255,255,0.06);color:var(--ink);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,0.14)}
+.btn-glass:hover{background:rgba(255,255,255,0.11);transform:translateY(-2px)}
+
+/* ═══ STAR DETAIL PANEL — everything lives behind a click ═══ */
+.detail-panel{position:absolute;z-index:20;width:min(420px,84vw);max-height:72vh;overflow-y:auto;padding:18px 20px;pointer-events:auto;display:none}
+.detail-panel.show{display:block;animation:dpIn 0.28s ease}
+@keyframes dpIn{from{opacity:0;transform:translateY(10px) scale(0.98)}to{opacity:1;transform:none}}
+.dp-close{position:absolute;top:12px;right:14px;background:none;border:none;color:var(--ink3);font-size:16px;line-height:1;cursor:pointer;padding:4px;transition:color 0.2s}
+.dp-close:hover{color:var(--ink)}
+.dp-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.dp-head .dp-icon{width:9px;height:9px;border-radius:50%;box-shadow:0 0 8px currentColor}
+.dp-title{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--ink);display:flex;align-items:center;gap:8px}
+.dp-title .dp-domain{font-size:8px;padding:2px 8px;border-radius:99px;text-transform:uppercase;letter-spacing:1px}
+.dp-sub{font-family:var(--serif);font-size:12px;color:var(--ink2);margin:2px 0 10px;line-height:1.7}
+.dp-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.dp-m{background:rgba(255,255,255,0.04);border-radius:10px;padding:9px 11px;border:1px solid rgba(255,255,255,0.06)}
+.dp-m .m-label{font-family:var(--mono);font-size:7.5px;color:var(--ink3);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:3px}
+.dp-m .m-value{font-size:15px;font-weight:700;font-family:var(--mono);letter-spacing:1px}
+.dp-m .m-value.gold{color:var(--goldcore);text-shadow:0 0 14px rgba(255,215,106,0.5)}
+.dp-m .m-value.violet{color:var(--violet);text-shadow:0 0 14px rgba(122,75,255,0.5)}
+.dp-m .m-value.cyan{color:var(--cyan);text-shadow:0 0 14px rgba(0,212,255,0.5)}
+.dp-m .m-value.red{color:#ff3d2e;text-shadow:0 0 14px rgba(255,61,46,0.5)}
+.dp-m .m-value.green{color:var(--green);text-shadow:0 0 14px rgba(51,224,107,0.5)}
+.dp-m .m-value.silver{color:var(--silver);text-shadow:0 0 14px rgba(201,208,232,0.5)}
+.dp-m .m-value.pink{color:#ff5fa2;text-shadow:0 0 14px rgba(255,95,162,0.5)}
+.dp-m .m-note{font-family:var(--mono);font-size:6.5px;color:var(--ink3);margin-top:2px}
+.dp-caps{margin-top:10px;display:flex;flex-wrap:wrap;gap:5px}
+.dp-cap{font-family:var(--mono);font-size:9px;padding:3px 8px;border-radius:4px;background:rgba(255,215,106,0.1);color:var(--goldcore);border:1px solid rgba(255,215,106,0.15)}
+.dp-cap.alt{background:rgba(122,75,255,0.1);color:var(--violet);border-color:rgba(122,75,255,0.2)}
+.dp-meta{font-family:var(--mono);font-size:8px;color:var(--ink3);margin-top:12px;letter-spacing:1px;word-break:break-all;line-height:1.8}
+.dp-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.07)}
+.dp-btn{font-family:var(--mono);font-size:8px;letter-spacing:1.5px;padding:6px 12px;border-radius:999px;cursor:pointer;border:1px solid rgba(255,255,255,0.12);background:rgba(8,6,24,0.6);color:var(--ink2);transition:all 0.25s}
+.dp-btn:hover{color:var(--ink);border-color:rgba(255,255,255,0.3)}
+.dp-btn.active{color:#1a1204;background:linear-gradient(135deg,var(--goldcore),var(--violet));border-color:transparent}
+.dp-btn .dp-num{opacity:0.5;margin-right:4px;font-size:7px}
+.dp-live{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:8px;color:var(--goldcore);letter-spacing:2px;margin-left:auto}
+.dp-live .dot{width:5px;height:5px;border-radius:50%;background:var(--goldcore);box-shadow:0 0 6px var(--goldcore);animation:pulse 2.2s infinite}
+.dp-bar{display:flex;gap:4px;margin-top:10px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.07)}
+.dp-bar .t-btn{font-family:var(--mono);font-size:8px;letter-spacing:1px;padding:4px 10px;border-radius:6px;cursor:pointer;border:1px solid rgba(255,255,255,0.1);background:rgba(8,6,24,0.6);color:var(--ink2);transition:all 0.25s}
+.dp-bar .t-btn.active{color:#1a1204;background:linear-gradient(135deg,var(--goldcore),var(--violet));border-color:transparent}
+.dp-bar .t-btn:hover{color:var(--ink)}
+
+/* ═══ 星座 (constellation) 交互 ═══ */
+.cst-tag{position:absolute;z-index:18;pointer-events:auto;padding:11px 16px;border-radius:14px;cursor:pointer;user-select:none;
+  background:rgba(10,8,24,0.6);backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);
+  border:1px solid rgba(255,255,255,0.12);box-shadow:0 8px 24px rgba(0,0,0,0.4),inset 0 1px 0 rgba(255,255,255,0.1);
+  transform:translate(-50%,-50%);transition:transform 0.5s cubic-bezier(.34,1.56,.64,1),box-shadow 0.3s,border-color 0.3s;
+  display:none}
+.cst-tag.visible{display:block;animation:cstFloat 4s ease-in-out infinite}
+.cst-tag:hover{transform:translate(-50%,-50%) scale(1.15);border-color:var(--cst,#fff);box-shadow:0 0 32px var(--cstglow,rgba(255,255,255,0.25)),0 12px 32px rgba(0,0,0,0.5)}
+.cst-tag .cst-name{font-family:var(--mono);font-size:12px;letter-spacing:2px;font-weight:700;display:flex;align-items:center;gap:6px;color:#fff}
+.cst-tag .cst-name .cst-dot{width:6px;height:6px;border-radius:50%;background:var(--cst,#fff);box-shadow:0 0 8px var(--cst,#fff)}
+.cst-tag .cst-cn{font-family:var(--serif);font-size:12px;color:var(--ink2);margin-top:2px;letter-spacing:1px;max-height:0;opacity:0;overflow:hidden;transition:max-height 0.4s cubic-bezier(.34,1.56,.64,1),opacity 0.3s,margin-top 0.3s}
+.cst-tag:hover .cst-cn{max-height:24px;opacity:1;margin-top:2px}
+.cst-tag .cst-count{font-family:var(--mono);font-size:10px;color:var(--cst,#fff);opacity:1;margin-top:4px;letter-spacing:1px}
+.cst-tag .cst-count b{font-size:16px;font-weight:800}
+@keyframes cstFloat{0%,100%{margin-top:0}50%{margin-top:-6px}}
+
+/* ═══ 搜索框 (能力星球搜索) ═══ */
+.search-wrap{position:absolute;top:76px;right:clamp(14px,3vw,40px);z-index:19;pointer-events:auto}
+.search-box{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;
+  background:rgba(10,8,24,0.62);backdrop-filter:blur(20px) saturate(170%);-webkit-backdrop-filter:blur(20px) saturate(170%);
+  border:1px solid rgba(255,255,255,0.12);box-shadow:0 8px 28px rgba(0,0,0,0.4),inset 0 1px 0 rgba(255,255,255,0.1);
+  transition:border-color 0.3s,box-shadow 0.3s}
+.search-box:focus-within{border-color:rgba(255,215,106,0.5);box-shadow:0 0 24px rgba(255,215,106,0.18),0 8px 28px rgba(0,0,0,0.45)}
+.search-box .s-icon{width:12px;height:12px;opacity:0.6;flex:none;filter:invert(1)}
+.search-box input{background:none;border:none;outline:none;color:var(--ink);font-family:var(--mono);font-size:11px;letter-spacing:1px;width:180px}
+.search-box input::placeholder{color:var(--ink3)}
+.search-box .s-clear{background:none;border:none;color:var(--ink3);font-size:13px;cursor:pointer;padding:0 2px;line-height:1;display:none}
+.search-box .s-clear.show{display:block}
+.search-box .s-clear:hover{color:var(--goldcore)}
+.search-count{position:absolute;right:0;top:calc(100% + 8px);font-family:var(--mono);font-size:9px;color:var(--goldcore);letter-spacing:1px;
+  background:rgba(10,8,24,0.7);padding:4px 10px;border-radius:8px;border:1px solid rgba(255,215,106,0.2);white-space:nowrap;display:none}
+.search-count.show{display:block}
+.search-empty{position:absolute;right:0;top:calc(100% + 34px);font-family:var(--mono);font-size:9px;color:#ff8a80;letter-spacing:1px;
+  background:rgba(10,8,24,0.8);padding:8px 12px;border-radius:8px;border:1px solid rgba(240,86,74,0.25);display:none}
+.search-empty.show{display:block}
+
+/* ═══ Q弹液态玻璃 · spring 弹性 ═══ */
+@keyframes springPop{0%{transform:scale(0.3);opacity:0}55%{transform:scale(1.14);opacity:1}75%{transform:scale(0.94)}90%{transform:scale(1.03)}100%{transform:scale(1);opacity:1}}
+@keyframes springIn{0%{transform:translateY(26px) scale(0.86);opacity:0}60%{transform:translateY(-5px) scale(1.02);opacity:1}80%{transform:translateY(2px) scale(0.99)}100%{transform:translateY(0) scale(1);opacity:1}}
+.detail-panel.show{animation:springIn 0.55s cubic-bezier(.34,1.56,.64,1)}
+.cst-panel{position:absolute;z-index:21;width:min(400px,84vw);max-height:70vh;overflow-y:auto;padding:20px 22px;display:none;pointer-events:auto}
+.cst-panel.show{display:block;animation:springIn 0.55s cubic-bezier(.34,1.56,.64,1)}
+.cst-panel .cp-head{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.cst-panel .cp-icon{width:11px;height:11px;border-radius:50%;box-shadow:0 0 10px currentColor}
+.cst-panel .cp-title{font-family:var(--mono);font-size:11px;letter-spacing:2px;font-weight:700}
+.cst-panel .cp-sub{font-family:var(--serif);font-size:12px;color:var(--ink2);margin:4px 0 12px;line-height:1.7}
+.cp-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.cp-stats .cp-m{background:rgba(255,255,255,0.04);border-radius:10px;padding:9px 11px;border:1px solid rgba(255,255,255,0.06)}
+.cp-stats .cp-m .cp-label{font-family:var(--mono);font-size:7.5px;color:var(--ink3);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:3px}
+.cp-stats .cp-m .cp-value{font-size:16px;font-weight:800;font-family:var(--mono);color:var(--cst,#fff);text-shadow:0 0 14px var(--cstglow,rgba(255,255,255,0.4))}
+.cp-planet{display:flex;flex-wrap:wrap;gap:6px;max-height:180px;overflow-y:auto;padding-right:4px}
+.cp-planet::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.15)}
+.cp-p{font-family:var(--mono);font-size:8px;letter-spacing:0.5px;padding:4px 9px;border-radius:999px;cursor:pointer;
+  background:rgba(255,255,255,0.045);color:var(--ink2);border:1px solid rgba(255,255,255,0.09);transition:all 0.25s}
+.cp-p:hover{color:#fff;border-color:var(--cst,#fff);transform:translateY(-2px) scale(1.06);box-shadow:0 4px 14px var(--cstglow,rgba(255,255,255,0.15))}
+.cp-p .cp-pt{opacity:0.5;margin-right:4px;font-size:7px}
+.cp-foot{font-family:var(--mono);font-size:8px;color:var(--ink3);margin-top:12px;letter-spacing:1px}
+
+.gtooltip{position:absolute;z-index:30;pointer-events:none;min-width:200px;max-width:300px;padding:14px 16px;
+  background:rgba(10,8,24,0.82);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);
+  border-radius:10px;border:1px solid rgba(255,255,255,0.1);box-shadow:0 16px 48px rgba(0,0,0,0.6),inset 0 1px 0 rgba(255,255,255,0.1);
+  opacity:0;transform:translateY(8px);transition:opacity 0.25s,transform 0.25s}
+.gtooltip.show{opacity:1;transform:translateY(0)}
+.gtooltip .gt-title{font-family:var(--mono);font-size:12px;letter-spacing:1px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.gtooltip .gt-domain{font-size:10px;padding:2px 10px;border-radius:99px;text-transform:uppercase;letter-spacing:1px}
+.gtooltip .gt-caps{margin-top:8px;display:flex;flex-wrap:wrap;gap:5px}
+.gtooltip .gt-cap{font-family:var(--mono);font-size:10px;padding:3px 8px;border-radius:4px;background:rgba(255,215,106,0.1);color:var(--goldcore);border:1px solid rgba(255,215,106,0.15)}
+.gtooltip .gt-cap.alt{background:rgba(122,75,255,0.1);color:var(--violet);border-color:rgba(122,75,255,0.2)}
+.gtooltip .gt-meta{font-family:var(--mono);font-size:10px;color:var(--ink2);margin-top:10px;letter-spacing:1px}
+.gtooltip .gt-role{font-size:12px;color:var(--ink2);margin-top:4px}
+
+.hint{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);z-index:5;font-family:var(--mono);font-size:9px;color:var(--ink3);letter-spacing:3px;text-transform:uppercase;opacity:0.5;animation:hintFloat 3s ease-in-out infinite;white-space:nowrap}
+@keyframes hintFloat{0%,100%{opacity:0.35}50%{opacity:0.7}}
+
+.liquid-card-sec{position:relative;z-index:9;padding:0 0 20px}
+@property --la{syntax:'<angle>';initial-value:0deg;inherits:false}
+.liquid-card{position:relative;width:min(1080px,92vw);margin:0 auto;padding:26px 30px 24px;border-radius:20px;font-family:var(--mono);color:var(--ink2);background:linear-gradient(160deg,rgba(16,13,32,0.92),rgba(8,6,20,0.94));backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,0.45)}
+.liquid-card::before{content:"";position:absolute;inset:-2px;border-radius:22px;padding:2px;background:conic-gradient(from var(--la),#ffd76a,#7fe8ff,#2ee6a8,#c96bff,#ffd76a);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:lcBorder 6s linear infinite;pointer-events:none}
+@keyframes lcBorder{to{--la:360deg}}
+.lc-blob{position:absolute;border-radius:50%;filter:blur(40px);pointer-events:none;opacity:0.5}
+.lc-blob-a{width:320px;height:320px;left:-80px;top:-120px;background:radial-gradient(closest-side,rgba(127,232,255,0.22),transparent 70%);animation:lcDriftA 16s ease-in-out infinite alternate}
+.lc-blob-b{width:300px;height:300px;right:-60px;bottom:-140px;background:radial-gradient(closest-side,rgba(255,215,106,0.2),transparent 70%);animation:lcDriftB 18s ease-in-out infinite alternate}
+@keyframes lcDriftA{from{transform:translate(0,0) scale(1)}to{transform:translate(70px,40px) scale(1.25)}}
+@keyframes lcDriftB{from{transform:translate(0,0) scale(1.2)}to{transform:translate(-60px,-30px) scale(1)}}
+.lc-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.lc-kicker{font-size:12px;letter-spacing:4px;color:var(--goldcore);font-weight:700;text-transform:uppercase}
+.lc-dot{width:10px;height:10px;border-radius:50%;background:var(--goldcore);box-shadow:0 0 14px var(--goldcore),0 0 28px rgba(255,215,106,0.6);animation:dotPulse 2s ease-in-out infinite}
+@keyframes dotPulse{0%,100%{opacity:0.4;transform:scale(0.8)}50%{opacity:1;transform:scale(1.15)}}
+.lc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;position:relative}
+.lc-item{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06)}
+.lc-item .lg-dot{width:9px;height:9px;border-radius:50%;flex:none;margin-top:4px;box-shadow:0 0 10px currentColor}
+.lc-item b{display:block;font-size:11px;letter-spacing:2px;color:#fff;margin-bottom:3px;font-weight:700}
+.lc-item div>span{font-size:10.5px;line-height:1.6;color:var(--ink2)}
+
+/* ═══ Below-fold ═══ */
+.page-body{position:relative;z-index:10}
+.chain{width:min(1200px,94vw);margin:0 auto;padding:70px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.section-head{grid-column:1/-1;text-align:center;margin-bottom:20px}
+.section-head .sec-kicker{font-family:var(--mono);font-size:11px;letter-spacing:5px;color:var(--gold);margin-bottom:14px;text-transform:uppercase}
+.section-head h2{font-size:clamp(24px,3.5vw,38px);font-weight:700;letter-spacing:2px;margin-bottom:12px}
+.section-head h2 .grad{background:linear-gradient(120deg,var(--goldcore),var(--violet));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.section-head p{color:var(--ink2);max-width:680px;margin:0 auto;font-size:14px}
+.chain-item{padding:20px;position:relative;overflow:hidden;transition:transform 0.25s}
+.chain-item:hover{transform:translateY(-4px)}
+.chain-item .ch-idx{font-family:var(--mono);font-size:9px;color:var(--gold);letter-spacing:3px;margin-bottom:10px}
+.chain-item .ch-title{font-size:14px;font-weight:600;letter-spacing:1px;margin-bottom:6px}
+.chain-item .ch-desc{font-size:12px;color:var(--ink2);line-height:1.6}
+.chain-item .ch-flow{position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--goldcore),var(--violet),var(--magenta));background-size:200% 100%;animation:flow 3s linear infinite;opacity:0.4}
+@keyframes flow{to{background-position:-200% 0}}
+
+.docs-cta{width:min(1200px,94vw);margin:0 auto;padding:20px 0 70px}
+.docs-cta .glass{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;padding:32px}
+.doc-link{display:block;padding:18px 20px;border-radius:10px;background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.06);text-decoration:none;color:var(--ink);transition:all 0.25s;position:relative;overflow:hidden}
+.doc-link:hover{border-color:rgba(255,215,106,0.4);transform:translateY(-3px);background:rgba(255,215,106,0.06)}
+.doc-link .dl-label{font-family:var(--mono);font-size:9px;color:var(--gold);letter-spacing:2px;margin-bottom:6px;text-transform:uppercase}
+.doc-link .dl-title{font-size:15px;font-weight:600;margin-bottom:4px}
+.doc-link .dl-desc{font-size:12px;color:var(--ink2)}
+.doc-link .dl-arrow{position:absolute;right:18px;top:50%;transform:translateY(-50%);color:var(--gold);opacity:0;transition:opacity 0.25s,transform 0.25s}
+.doc-link:hover .dl-arrow{opacity:1;transform:translateY(-50%) translateX(3px)}
+
+footer{padding:48px 24px 90px;border-top:1px solid rgba(255,255,255,0.05)}
+.foot-inner{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
+.foot-left{font-family:var(--mono);font-size:11px;color:var(--ink3);letter-spacing:1px}
+.foot-left b{color:var(--goldcore)}
+.foot-right{display:flex;gap:16px;flex-wrap:wrap}
+.foot-right a{font-family:var(--mono);font-size:10px;color:var(--ink3);text-decoration:none;letter-spacing:1px;transition:color 0.25s}
+.foot-right a:hover{color:var(--goldcore)}
+.cap-section{max-width:1180px;margin:0 auto;padding:80px 32px 40px}
+.cap-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:26px}
+.cap-card{border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:18px 18px 16px;
+  background:rgba(255,255,255,0.02);transition:border-color .25s,transform .25s}
+.cap-card:hover{border-color:rgba(255,215,106,0.35);transform:translateY(-2px)}
+.cap-card header{display:flex;justify-content:space-between;align-items:baseline;gap:8px;
+  font-family:var(--mono);font-size:11px;letter-spacing:1.5px;color:var(--gold)}
+.cap-card header span{color:var(--ink2);letter-spacing:0.5px}
+.cap-card p{margin:10px 0 12px;color:var(--ink2);font-size:13px;line-height:1.6}
+.cap-tags{display:flex;flex-wrap:wrap;gap:6px}
+.cap-tag{font-family:var(--mono);font-size:12px;line-height:1.55;padding:4px 9px;border-radius:999px;
+  color:#b39dff;background:rgba(122,75,255,0.14);border:1px solid rgba(122,75,255,0.32);
+  max-width:100%;overflow-wrap:anywhere}
+.cap-section code{font-family:var(--mono);font-size:12px;color:var(--gold)}
+.foot-signal{text-align:center;font-family:var(--mono);font-size:9px;color:var(--ink3);letter-spacing:4px;margin-top:28px;text-transform:uppercase;opacity:0.5}
+
+.telemetry{position:fixed;bottom:0;left:0;right:0;z-index:95;display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;
+  background:rgba(3,2,8,0.7);backdrop-filter:blur(18px);border-top:1px solid rgba(255,255,255,0.06);
+  font-family:var(--mono);font-size:9px;color:var(--ink3);letter-spacing:1.5px;padding:7px 16px}
+.telemetry .t-item{display:flex;align-items:center;gap:6px}
+.telemetry .t-dot{width:4px;height:4px;border-radius:50%}
+.telemetry .t-dot.gold{background:var(--goldcore);box-shadow:0 0 6px var(--goldcore)}
+.telemetry .t-dot.violet{background:var(--violet);box-shadow:0 0 6px var(--violet)}
+.telemetry .t-dot.green{background:var(--green);box-shadow:0 0 6px rgba(51,224,107,0.6)}
+.telemetry .t-dot.silver{background:var(--silver);box-shadow:0 0 6px rgba(201,208,232,0.6)}
+.telemetry .t-dot.red{background:var(--red);box-shadow:0 0 6px rgba(255,61,46,0.6)}
+.telemetry .t-v{color:var(--goldcore)}
+.telemetry .t-sep{opacity:0.25}
+
+@media(max-width:900px){
+  .nav{top:8px;padding:6px 10px}
+  .nav a.nav-link{padding:5px 9px;font-size:10px}
+  .detail-panel{left:16px !important;right:16px !important;width:auto !important}
+  .dp-metrics{grid-template-columns:repeat(2,1fr)}
+  .hero-overlay{max-width:90vw}
+  .telemetry{gap:12px;font-size:8px}
+}
+
+/* ═══ ACCESSIBILITY FLOOR (Apple HIG: typography, color, accessibility) ═══ */
+:focus-visible{outline:2px solid var(--goldcore);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-9999px;top:8px;z-index:10000;padding:10px 16px;border-radius:999px;
+  background:var(--goldcore);color:#100a00;font-family:var(--mono);font-size:12px;letter-spacing:1px}
+.skip:focus{left:16px}
+/* 11px floor: mono labels were 7–10px, below any platform minimum */
+.nav-link,.t-item,.hint,.foot-signal,.lc-item div>span,.cp-p,.dp-m,.dl-label,.dl-desc,.cst-foot,[class*="tip-"]{font-size:max(11px,0.6875rem)}
+/* hit targets: 44px default, never below 28px */
+.nav-link{min-height:44px;display:inline-flex;align-items:center}
+.lang-toggle{min-width:44px;min-height:44px}
+.btn{min-height:44px;display:inline-flex;align-items:center}
+.doc-link{min-height:44px}
+/* prefers-contrast / reduced-transparency: opaque functional layer, stronger hairlines */
+@media (prefers-contrast: more){
+  :root{--ink2:#cfc8e4;--ink3:#b3abd0}
+  .glass,.nav,.lang-toggle,.detail-panel{background:rgba(4,3,12,0.96)!important;
+    border-color:rgba(255,255,255,0.42)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+}
+@media (prefers-reduced-transparency: reduce){
+  .glass,.nav,.lang-toggle,.detail-panel{background:rgba(4,3,12,0.94)!important;
+    backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:0.001ms!important;animation-iteration-count:1!important;
+    transition-duration:0.001ms!important;scroll-behavior:auto!important}
+}
+/* text survives zoom: no clipped fixed heights in prose */
+.dl-desc,.lc-item div>span,.fold-p{text-wrap:pretty}
+</style>
+</head>
+<body>
+<a class="skip" href="#capabilities">跳到能力总览 / Skip to capabilities</a>
+<div id="space-bg"></div>
+<div id="nebula"></div>
+<canvas id="star-canvas"></canvas>
+<div class="grain"></div>
+
+<nav class="nav">
+  <a class="logo" href="#top"><img src="logo-animated.svg" alt="NeoTrix">NEO<span style="color:var(--goldcore)">TRIX</span></a>
+  <span class="nav-dot"></span>
+  <a class="nav-link" href="index.html" data-i18n="nav.home">← 发布页</a>
+  <a class="nav-link active" href="#starmap" data-sec="starmap" data-i18n="nav.starmap">星图</a>
+  <a class="nav-link" href="#loopintro" data-sec="loopintro" data-i18n="nav.galaxy">星系</a>
+  <a class="nav-link" href="#docs" data-sec="docs" data-i18n="nav.docs">文档</a>
+</nav>
+<button class="lang-toggle" id="lang-toggle" data-lang="zh" aria-label="switch language" aria-pressed="false">
+  <span class="lt-thumb"></span>
+  <span class="lt-opt lt-en">EN</span>
+  <span class="lt-opt lt-zh">中</span>
+</button>
+
+<!-- ═══ TOP HERO ═══ -->
+<section class="hero-sec" id="top">
+  <div class="hero-overlay">
+    <div class="badge"><span class="dot"></span> <span data-i18n="hero.badge">意识核心 · 自进化循环 — 7 步电流自动运转中</span></div>
+    <h1>NEO<span style="font-weight:300">TRIX</span><span class="sub-tag" data-i18n="hero.tag">意识核心 · 立体能力星网</span></h1>
+    <div class="sub" data-i18n="hero.sub"><b>意识核心 (ConsciousnessTree) 居中</b>, 驱动六阶段自进化闭环。环绕其外的 <b>7 步电流环</b> 是 SEAL 自动循环 (感知→表征→思辨→行动→进化→守卫→呈现) — 电流沿环周流不息。四向悬浮的立体星云 = <b>4 大能力维度</b>: 记忆核心 · 进化自愈 · 行动界面 · 感知守卫, 373 颗能力星球皆为注册表中的真实能力模块, 87 条星链电流互通。<b>点击星球探索能力网, 按住拖动可联动星链</b>, 搜索定位任意模块。</div>
+    <div class="actions">
+      <a class="btn btn-primary" href="guide/getting-started" data-i18n="hero.start">→ 启程</a>      <a class="btn btn-glass" href="https://github.com/neo-trixs/NeoTrix" data-i18n="hero.star">★ STAR</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 4D STAR NET ═══ -->
+<section class="galaxy-viewport" id="starmap">
+  <canvas id="galaxy-3d" role="img" aria-label="Capability galaxy star map — consciousness core, four nebulae, seven-step SEAL current ring"></canvas>
+  <div class="galaxy-vignette"></div>
+
+  <!-- star detail panel (everything lives behind a click) -->
+  <div class="detail-panel glass" id="detail-panel">
+    <button class="dp-close" id="dp-close" aria-label="close">✕</button>
+    <div class="dp-head"><span class="dp-icon" id="dp-icon"></span><div class="dp-title" id="dp-title"></div><span class="dp-live" id="dp-live" style="display:none"><span class="dot"></span> LIVE</span></div>
+    <div class="dp-sub" id="dp-sub"></div>
+    <div id="dp-body"></div>
+  </div>
+
+  <!-- constellation detail panel (click a constellation tag) -->
+  <div class="cst-panel glass" id="cst-panel">
+    <button class="dp-close" id="cst-close" aria-label="close">✕</button>
+    <div class="cp-head"><span class="cp-icon" id="cst-icon"></span><div class="cp-title" id="cst-title"></div></div>
+    <div class="cp-sub" id="cst-sub"></div>
+    <div class="cp-stats" id="cst-stats"></div>
+    <div id="cst-planets"></div>
+    <div class="cp-foot" id="cst-foot"></div>
+  </div>
+
+  <!-- capability planet search -->
+  <div class="search-wrap" id="search-wrap">
+    <div class="search-box">
+      <svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+      <input id="search-input" type="text" placeholder="搜索能力星球 / 模块 / 能力" autocomplete="off" spellcheck="false" data-i18n="search.placeholder">
+      <button class="s-clear" id="search-clear" aria-label="clear">✕</button>
+    </div>
+    <div class="search-count" id="search-count"></div>
+    <div class="search-empty" id="search-empty" data-i18n="search.empty">未找到匹配的能力星球</div>
+  </div>
+
+  <!-- constellation tags (overlay) -->
+  <div id="cst-tags"></div>
+
+  <div class="hint" data-i18n="hint">点击星球 · 按住拖动 (关联星链联动) · 滚轮缩放星图 + 滚动页面</div>
+  <div class="gtooltip" id="gtooltip"></div>
+</section>
+
+<!-- ═══ LIQUID CARD — 星网导览 ═══ -->
+<section class="liquid-card-sec" id="loopintro">
+  <div class="liquid-card">
+    <div class="lc-blob lc-blob-a"></div>
+    <div class="lc-blob lc-blob-b"></div>
+    <div class="lc-head"><span class="lc-kicker" data-i18n="lc.kicker">◈ 星系 GALAXY · SEAL 自进化自动循环</span><span class="lc-dot"></span></div>
+    <div class="lc-grid">
+      <div class="lc-item"><span class="lg-dot" style="background:#ffd76a;color:#ffd76a"></span><div><b data-i18n="lc.1t">金色核心</b><span data-i18n="lc.1d">意识核心 ConsciousnessTree · 六阶段自进化</span></div></div>
+      <div class="lc-item"><span class="lg-dot" style="background:#1fd0ff;color:#1fd0ff"></span><div><b data-i18n="lc.2t">七彩电流环</b><span data-i18n="lc.2d">7 步 SEAL 循环: 感知→表征→思辨→行动→进化→守卫→呈现</span></div></div>
+      <div class="lc-item"><span class="lg-dot" style="background:#33e06b;color:#33e06b"></span><div><b data-i18n="lc.3t">四向星云</b><span data-i18n="lc.3d">记忆核心 / 进化自愈 / 行动界面 / 感知守卫</span></div></div>
+      <div class="lc-item"><span class="lg-dot" style="background:#ff3d2e;color:#ff3d2e"></span><div><b data-i18n="lc.4t">电流星链</b><span data-i18n="lc.4d">238 颗真实模块 · 100 条真实依赖 · 可拖动联动</span></div></div>
+      <div class="lc-item"><span class="lg-dot" style="background:#3f7bff;color:#3f7bff"></span><div><b data-i18n="lc.5t">服务与吸收</b><span data-i18n="lc.5d">金色电流自 7 步汇入核心 (服务意识) · 青色电流自虚空吸收知识 (吸收外部)</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BELOW FOLD ═══ -->
+<main class="page-body" id="docs">
+  <div class="chain">
+    <div class="section-head">
+      <div class="sec-kicker" data-i18n="fold.kicker">◈ THE SPICE MUST FLOW</div>
+      <h2 data-i18n="fold.h2">四维 <span class="grad">能力星网</span></h2>
+      <p data-i18n="fold.p">立体星域: 意识核心居中, 四维星云悬浮四向 — 记忆核心 · 进化自愈 · 行动界面 · 感知守卫。每朵星云按 <b>L3→L2→L1 三层分壳</b> 同心排布 (内圈领域服务 · 中圈编排器 · 外圈复合), 核心为 L0 意识核心域。七彩电流环 = 7 步 SEAL 自动循环 (感知→表征→思辨→行动→进化→守卫→呈现) 周流不息, 每步以独立律动呼吸, 金色电流汇入核心 (服务意识), 青色电流自虚空吸收外部知识。星链电流互通 373 个能力模块, 按住星球拖动可带动关联星链联动。拖动星图, 尽览全貌。</p>
+    </div>
+  </div>
+
+  <section class="cap-section" id="capabilities" aria-labelledby="cap-h2">
+    <div class="section-head">
+      <div class="sec-kicker" data-i18n="cap.kicker">◈ 能力总览 · CAPABILITY REGISTRY</div>
+      <h2 id="cap-h2" data-i18n="cap.h2">八座能力 <span class="grad">星系</span>，全部来自注册表</h2>
+      <p data-i18n="cap.p">每个数字都可以回查：能力注册表（<code>.neo/capability_registry.json</code>）由拓扑门与真实代码路径逐项对账，仪表盘与代码同源。注册表里的 13 个能力族按职责折进八座代码星系，下面是各星系的能力模块数与代表能力。</p>
+    </div>
+    <div class="cap-grid" id="cap-grid"></div>
+  </section>
+
+  <section class="docs-cta">
+    <div class="glass">
+      <a class="doc-link" href="guide/getting-started"><div class="dl-label" data-i18n="doc.getting.label">指南</div><div class="dl-title" data-i18n="doc.getting.title">快速上手</div><div class="dl-desc" data-i18n="doc.getting.desc">安装 NeoTrix 并运行你的首个自进化会话。</div><span class="dl-arrow">→</span></a>
+      <a class="doc-link" href="guide/cli"><div class="dl-label" data-i18n="doc.cli.label">参考</div><div class="dl-title" data-i18n="doc.cli.title">CLI 参考</div><div class="dl-desc" data-i18n="doc.cli.desc">32 个 nt-* 二进制 · 50+ 命令模块 — session、KB、skill、sandbox、ntOS。</div><span class="dl-arrow">→</span></a>
+      <a class="doc-link" href="guide/rules-system"><div class="dl-label" data-i18n="doc.rules.label">规则</div><div class="dl-title" data-i18n="doc.rules.title">规则系统</div><div class="dl-desc" data-i18n="doc.rules.desc">R-P1 … R-P80 — 治理自我修改的宪法。</div><span class="dl-arrow">→</span></a>
+      <a class="doc-link" href="api/overview"><div class="dl-label" data-i18n="doc.api.label">API</div><div class="dl-title" data-i18n="doc.api.title">API 概览</div><div class="dl-desc" data-i18n="doc.api.desc">Web 服务器、Provider 网关、事件总线、集成界面。</div><span class="dl-arrow">→</span></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <div class="foot-left"><b>NEO TRIX</b> — 意识为尊 · 能力星图 · v0.30.0</div>
+    <div class="foot-right">
+      <a href="https://github.com/neo-trixs/NeoTrix">GITHUB</a>
+      <a href="guide/getting-started">DOCS</a>
+      <a href="guide/release-checklist">RELEASES</a>
+      <a href="https://github.com/neo-trixs/NeoTrix/issues">ISSUES</a>
+    </div>
+  </div>
+  <div class="foot-signal">Rust · 0 unsafe · 23,329 tests · 1.4M LOC · 33 crates · 12 道架构门禁 · 意识核心在线</div>
+</footer>
+
+<!-- ═══ TELEMETRY ═══ -->
+<div class="telemetry">
+  <span class="t-item"><span class="t-dot green"></span> v0.30.0</span><span class="t-sep">|</span>
+  <span class="t-item"><span class="t-dot gold"></span> φ <span class="t-v">0.372</span></span><span class="t-sep">|</span>
+  <span class="t-item"><span class="t-dot violet"></span> coherence <span class="t-v">0.868</span></span><span class="t-sep">|</span>
+  <span class="t-item"><span class="t-dot gold"></span> <span class="t-v" id="t-nodes">373</span> nodes</span><span class="t-sep">|</span>
+  <span class="t-item"><span class="t-dot violet"></span> <span class="t-v" id="t-links">87</span> links</span><span class="t-sep">|</span>
+  <span class="t-item"><span class="t-dot silver"></span> 四维星网</span><span class="t-sep">|</span>
+  <span class="t-item"><span class="t-dot red"></span> 进化链 7 步</span><span class="t-sep">|</span>
+  <span class="t-item">0 unsafe</span><span class="t-sep">|</span>
+  <span class="t-item"><span class="t-dot green"></span> SIGNAL <span class="t-v">CONTINUOUS</span></span>
+</div>
+
+<script type="importmap">
+{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+(function(){
+'use strict';
+
+/* 1. LIVE CONSCIOUSNESS TELEMETRY (behind 意识核心 click) */
+const CORE = { cycle:25, phi:0.3716, coherence:0.8675, fruits:55, mars_s1:8, mars_s2:8, bridge:5, gov:1.0, fog:0.550, shadows:0, const:80, branches:11 };
+const jit = (v,p) => v*(1+(Math.random()-0.5)*p);
+let lang = 'zh';
+try{ const v = localStorage.getItem('nt-lang'); if(v==='en'||v==='zh') lang=v; }catch(e){}
+const L = () => lang==='zh';
+const T = (k, fb) => { const d = I18N[lang]; return (d && d[k]!==undefined) ? d[k] : (fb!==undefined ? fb : ''); };
+const cap = s => s.charAt(0).toUpperCase()+s.slice(1);
+const prefersReduced = (typeof matchMedia==='function') && matchMedia('(prefers-reduced-motion: reduce)').matches;
+function hashStr(s){ let h=0; for(let i=0;i<s.length;i++){ h=(h*31+s.charCodeAt(i))>>>0; } return h; }
+const I18N = {
+  zh: {
+    'title':'NeoTrix — 意识核心 · 能力星图',
+    'nav.home':'← 发布页','nav.starmap':'星图','nav.galaxy':'星系','nav.docs':'文档',
+    'hero.badge':'意识核心 · 自进化循环 — 7 步电流自动运转中',
+    'hero.tag':'意识核心 · 立体能力星网',
+    'hero.sub':'<b>意识核心 (ConsciousnessTree) 居中</b>, 驱动六阶段自进化闭环。环绕其外的 <b>7 步电流环</b> 是 SEAL 自动循环 (感知→表征→思辨→行动→进化→守卫→呈现) — 电流沿环周流不息, 每步独立律动。四向悬浮的立体星云 = <b>4 大能力维度</b>: 记忆核心 · 进化自愈 · 行动界面 · 感知守卫, 373 颗能力星球皆为注册表中的真实能力模块, 87 条星链电流互通。<b>点击星球探索能力网, 按住拖动可联动星链</b>, 搜索定位任意模块。',
+    'hero.start':'→ 启程','hero.star':'★ STAR',
+    'hint':'点击星球 · 按住拖动 (关联星链联动) · 滚轮缩放星图 + 滚动页面',
+    'search.placeholder':'搜索能力星球 / 模块 / 能力','search.empty':'未找到匹配的能力星球',
+    'lc.kicker':'◈ 星系 GALAXY · SEAL 自进化自动循环',
+    'lc.1t':'金色核心','lc.1d':'意识核心 ConsciousnessTree · 六阶段自进化',
+    'lc.2t':'七彩电流环','lc.2d':'7 步 SEAL 循环: 感知→表征→思辨→行动→进化→守卫→呈现',
+    'lc.3t':'四向星云','lc.3d':'记忆核心 / 进化自愈 / 行动界面 / 感知守卫',
+    'lc.4t':'电流星链','lc.4d':'373 个能力模块 · 87 条依赖边 · 931 项能力标签',
+    'lc.5t':'服务与吸收','lc.5d':'金色电流自 7 步汇入核心 (服务意识) · 青色电流自虚空吸收知识 (吸收外部)',
+    'fold.kicker':'◈ THE SPICE MUST FLOW',
+    'fold.h2':'四维 <span class="grad">能力星网</span>',
+    'fold.p':'立体星域: 意识核心居中, 四维星云悬浮四向 — 记忆核心 · 进化自愈 · 行动界面 · 感知守卫。每朵星云按 <b>L3→L2→L1 三层分壳</b> 同心排布 (内圈领域服务 · 中圈编排器 · 外圈复合), 核心为 L0 意识核心域。七彩电流环 = 7 步 SEAL 自动循环 (感知→表征→思辨→行动→进化→守卫→呈现) 周流不息, 每步以独立律动呼吸, 金色电流汇入核心 (服务意识), 青色电流自虚空吸收外部知识。星链电流互通 373 个能力模块, 按住星球拖动可带动关联星链联动。拖动星图, 尽览全貌。',
+    'doc.getting.label':'指南','doc.getting.title':'快速上手','doc.getting.desc':'安装 NeoTrix 并运行你的首个自进化会话。',
+    'doc.cli.label':'参考','doc.cli.title':'CLI 参考','doc.cli.desc':'32 个 nt-* 二进制 · 50+ 命令模块 — session、KB、skill、sandbox、ntOS。',
+    'doc.rules.label':'规则','doc.rules.title':'规则系统','doc.rules.desc':'R-P 规则正典 + 12 道架构门禁 — 治理自我修改的宪法。',
+    'doc.api.label':'API','doc.api.title':'API 概览','doc.api.desc':'Web 服务器、Provider 网关、事件总线、能力令牌与 ntOS NFI v1 接口。',
+    'cap.kicker':'◈ 能力总览 · CAPABILITY REGISTRY',
+    'cap.h2':'八座能力 <span class="grad">星系</span>，全部来自注册表',
+    'cap.p':'每个数字都可以回查：能力注册表（<code>.neo/capability_registry.json</code>）由拓扑门与真实代码路径逐项对账，仪表盘与代码同源。注册表里的 13 个能力族按职责折进八座代码星系，下面是各星系的能力模块数与代表能力。',
+    'l0.label':'L0 · 意识核心域',
+    'tooltip.evoRole':'进化链步骤','tooltip.evoMeta':'点击聚焦该域能力',
+    'core.title':'意识核心 · 自进化引擎',
+    'core.sub':'ConsciousnessTree — 六阶段自进化闭环 (土壤→根→干→枝→果→核)。E8 引导思辨, GWT 裁决注意力。',
+    'core.phi':'φ — 整合信息','core.all':'⇧ 全显四维','core.live':'能力网运行中',
+    'dim.all':'⇧ 全显',
+    'cst.foot':'维度内能力星球按 Layer 分层 · L1 复合 < L2 编排 < L3 服务 · 点击星球聚焦'
+  },
+  en: {
+    'title':'NeoTrix — Consciousness Core · Capability Galaxy',
+    'nav.home':'← Release','nav.starmap':'Star Map','nav.galaxy':'Galaxy','nav.docs':'Docs',
+    'hero.badge':'Consciousness Core · Self-Evolving Loop — 7-step current running',
+    'hero.tag':'Consciousness Core · Volumetric Capability Galaxy',
+    'hero.sub':'<b>ConsciousnessTree sits at the center</b>, driving a 6-stage self-evolution loop. Around it, the <b>7-step current ring</b> is the SEAL loop (Perceive→Represent→Reason→Act→Evolve→Guard→Interface) — currents flow endlessly around the ring, each step pulsing with its own rhythm. The four volumetric nebulae = <b>4 capability dimensions</b>: Memory Core · Evolve/Repair · Act/Interface · Perceive/Guard, 373 planets are registry-backed capability modules, 87 current links interconnect them.<b>Click a planet to explore its capabilities, drag to move linked clusters</b>, search to locate any module.',
+    'hero.start':'→ Get Started','hero.star':'★ STAR',
+    'hint':'Click planets · drag to move (linked stars follow) · wheel zooms the map + scrolls the page',
+    'search.placeholder':'Search capability planets / modules / skills','search.empty':'No matching capability planets',
+    'lc.kicker':'◈ GALAXY · SEAL Self-Evolving Loop',
+    'lc.1t':'Golden Core','lc.1d':'ConsciousnessTree · 6-stage self-evolution',
+    'lc.2t':'Color Current Ring','lc.2d':'7-step SEAL loop: Perceive→Represent→Reason→Act→Evolve→Guard→Interface',
+    'lc.3t':'Four Nebulae','lc.3d':'Memory / Evolve / Act / Guard',
+    'lc.4t':'Current Links','lc.4d':'373 capability modules · 87 real links · 931 capability tags',
+    'lc.5t':'Serve & Absorb','lc.5d':'Gold currents flow from the 7 steps into the core (serving) · cyan currents absorb external knowledge from the void',
+    'fold.kicker':'◈ THE SPICE MUST FLOW',
+    'fold.h2':'Volumetric <span class="grad">Capability Galaxy</span>',
+    'fold.p':'Volumetric starfield: consciousness core at center, four nebulae hovering in four directions — Memory · Evolve · Act · Guard. Each nebula is layered <b>L3→L2→L1</b> concentrically (inner domain service · mid orchestrator · outer composite), with the L0 core domain at the heart. The color current ring = 7-step SEAL loop (Perceive→Represent→Reason→Act→Evolve→Guard→Interface) endlessly flowing, each step breathing with its own rhythm, gold currents converging into the core (serving consciousness), cyan currents absorbing external knowledge from the void. 373 capability modules linked by currents — drag any planet to move its linked cluster. Drag the map to survey it all.',
+    'doc.getting.label':'Guide','doc.getting.title':'Getting Started','doc.getting.desc':'Install NeoTrix and run your first self-evolving session.',
+    'doc.cli.label':'Reference','doc.cli.title':'CLI Reference','doc.cli.desc':'32 nt-* binaries · 50+ command modules — session, KB, skill, sandbox, ntOS.',
+    'doc.rules.label':'Rules','doc.rules.title':'Rules System','doc.rules.desc':'The R-P canon plus 12 architecture gates — the constitution that governs self-modification.',
+    'doc.api.label':'API','doc.api.title':'API Overview','doc.api.desc':'Web server, provider gateway, event bus, capability tokens and the ntOS NFI v1 interface.',
+    'cap.kicker':'◈ CAPABILITY REGISTRY',
+    'cap.h2':'Eight capability <span class="grad">galaxies</span>, every number traceable',
+    'cap.p':'Nothing here is decorative: the capability registry (<code>.neo/capability_registry.json</code>) is reconciled against real code paths by the topology gate, so this dashboard and the repository share one source. Its 13 capability families fold into the eight code galaxies below, each with its module count and representative capabilities.',
+    'l0.label':'L0 · Core Domain',
+    'tooltip.evoRole':'Evolution chain step','tooltip.evoMeta':'Click to focus this domain',
+    'core.title':'Consciousness Core · Self-Evolving Engine',
+    'core.sub':'ConsciousnessTree — 6-stage self-evolving loop (Soil→Roots→Trunk→Branches→Fruits→Core). E8 guides reasoning, GWT arbitrates attention.',
+    'core.phi':'φ — Integrated Information','core.all':'⇧ Show All Four','core.live':'Network operational',
+    'dim.all':'⇧ Show All',
+    'cst.foot':'Planets layered by Layer · L1 Composite < L2 Orchestrator < L3 Service · click a planet to focus'
+  }
+};
+let corePanelOpen = false;
+setInterval(()=>{
+  if(!corePanelOpen) return;
+  const el=(i,t)=>{const e=document.getElementById(i);if(e)e.textContent=t};
+  el('m-phi',jit(CORE.phi,0.02).toFixed(3));
+  el('m-coherence',jit(CORE.coherence,0.01).toFixed(3));
+  el('m-fog',jit(CORE.fog,0.02).toFixed(3));
+},2500);
+
+/* 2. 四象 — 4 能力维度 (方向/颜色/关键字) */
+const XIANG = {
+  azure:     { zh:'进化·自愈', en:'Evolution·Heal', color:'#33e06b', dim:'evolution', dimZh:'进化', w:'SEAL · 生发', we:'SEAL · Bloom', keyword:'evolution' },
+  vermilion: { zh:'行动·界面', en:'Act·IO',         color:'#ff3d2e', dim:'attention', dimZh:'注意', w:'GWT · 光明',  we:'GWT · Light',  keyword:'attention' },
+  white:     { zh:'感知·守卫', en:'World·Shield',   color:'#1fd0ff', dim:'shield',    dimZh:'守卫', w:'SHIELD · 肃杀', we:'SHIELD · Vigil', keyword:'shield' },
+  black:     { zh:'记忆·核心', en:'Memory·Core',    color:'#7a4bff', dim:'memory',    dimZh:'记忆', w:'HyperCube · 藏蓄', we:'HyperCube · Gather', keyword:'memory' }
+};
+const DIM_ORDER = ['black','azure','vermilion','white'];   /* 北 东 南 西 */
+const DIM_ANGLES = { black:-Math.PI/2, azure:0, vermilion:Math.PI/2, white:Math.PI };
+
+/* 3. CAPABILITY DATA (registry: 373 nodes · 87 edges · 931 tags · 8 galaxies; built by tools/build_galaxy.py) */
+const DOMAIN_META = {
+  core:   { label:'NT-CORE',   color:'#ffa726', cn:'紫微 · 帝星', role:'E8 reasoning · GWT attention · VSA HyperCube · Self', name:'Core' },
+  mind:   { label:'NT-MIND',   color:'#33e06b', cn:'进化工匠',   role:'SEAL pipeline · distillation · skill crystallization', name:'Mind' },
+  memory: { label:'NT-MEMORY', color:'#7a4bff', cn:'知识守护者', role:'SQLite KB · FTS5 search · embeddings · versioning', name:'Memory' },
+  world:  { label:'NT-WORLD',  color:'#1fd0ff', cn:'虚空探索者', role:'crawlers · fetchers · parsers · classifiers', name:'World' },
+  act:    { label:'NT-ACT',    color:'#ff3d2e', cn:'行动执行者', role:'MCP tools · code · autonomy · orchestration', name:'Act' },
+  io:     { label:'NT-IO',     color:'#ff6f9f', cn:'界面使徒',   role:'LLM providers · CLI · web · ACP · LSP · Tauri', name:'IO' },
+  shield: { label:'NT-SHIELD', color:'#3f7bff', cn:'影卫',       role:'sandbox · proxy pool · Tor · fingerprint · audit', name:'Shield' },
+  repair: { label:'NT-REPAIR', color:'#e16bff', cn:'自愈工程师', role:'self-healing · repair patterns · recovery', name:'Repair' }
+};
+
+/* 每域独立律动参数: f=频率 ph=相位 w=s平滑/k快闪 o=轨道速度倍数 */
+const DOMAIN_FX = {
+  core:   { f:0.0010, ph:0.0, w:'s', o:0.55, a:0.45 },
+  memory: { f:0.0007, ph:1.1, w:'s', o:0.70, a:0.38 },
+  world:  { f:0.0016, ph:2.2, w:'s', o:1.00, a:0.50 },
+  act:    { f:0.0035, ph:3.3, w:'k', o:1.70, a:0.60 },
+  io:     { f:0.0012, ph:4.4, w:'s', o:0.85, a:0.42 },
+  shield: { f:0.0028, ph:5.5, w:'k', o:1.25, a:0.55 },
+  mind:   { f:0.0015, ph:6.6, w:'s', o:0.90, a:0.48 },
+  repair: { f:0.0022, ph:7.7, w:'s', o:1.10, a:0.55 }
+};
+function fxWave(fx,t){
+  const p = Math.sin(t*fx.f + fx.ph);
+  return fx.w==='k' ? Math.max(0,p) : 0.5+0.5*p;
+}
+const GALAXY = {"nodes":[{"id":"NT-WORLD::source::video::stream_fusion","domain":"world","layer":"l2orchestrator","caps":["media_fusion","stream_source_routing","cenc_decrypt"]},{"id":"core::nt_core_self::affective_interface","domain":"core","layer":"l2orchestrator","caps":["user_emotion_detection","relationship_stage","empathy_intent","rhythm_expression","visual_affect_contract"]},{"id":"exp::nt-act::cache_layer","domain":"act","layer":"l1composite","caps":["cache_layer"]},{"id":"exp::nt-act::performance_concurrency","domain":"act","layer":"l1composite","caps":["performance_concurrency"]},{"id":"exp::nt-act::schema_migration","domain":"act","layer":"l1composite","caps":["schema_migration"]},{"id":"exp::nt-act::tdd","domain":"act","layer":"l1composite","caps":["tdd"]},{"id":"exp::nt-core::failure_recovery","domain":"core","layer":"l1composite","caps":["failure_recovery"]},{"id":"exp::nt-core::kv_namespace","domain":"core","layer":"l1composite","caps":["kv_namespace"]},{"id":"exp::nt-core::security_audit","domain":"core","layer":"l1composite","caps":["security_audit"]},{"id":"exp::nt-core::tdd","domain":"core","layer":"l1composite","caps":["tdd"]},{"id":"exp::nt-governance::build_hygiene","domain":"core","layer":"l1composite","caps":["build_hygiene"]},{"id":"exp::nt-governance::content_extraction","domain":"core","layer":"l1composite","caps":["content_extraction"]},{"id":"exp::nt-governance::failure_recovery","domain":"core","layer":"l1composite","caps":["failure_recovery"]},{"id":"exp::nt-governance::security_governance","domain":"core","layer":"l1composite","caps":["security_governance"]},{"id":"exp::nt-governance::vector_storage","domain":"core","layer":"l1composite","caps":["vector_storage"]},{"id":"exp::nt-io::architecture_decision","domain":"io","layer":"l1composite","caps":["architecture_decision"]},{"id":"exp::nt-io::security_audit","domain":"io","layer":"l1composite","caps":["security_audit"]},{"id":"exp::nt-memory::skill_crystallize","domain":"memory","layer":"l1composite","caps":["skill_crystallize"]},{"id":"exp::nt-memory::tdd","domain":"memory","layer":"l1composite","caps":["tdd"]},{"id":"exp::nt-meta::architecture_decision","domain":"mind","layer":"l1composite","caps":["architecture_decision"]},{"id":"exp::nt-meta::build_hygiene","domain":"mind","layer":"l1composite","caps":["build_hygiene"]},{"id":"exp::nt-meta::failure_recovery","domain":"mind","layer":"l1composite","caps":["failure_recovery"]},{"id":"exp::nt-meta::hybrid_retrieval","domain":"mind","layer":"l1composite","caps":["hybrid_retrieval"]},{"id":"exp::nt-meta::rea_smelt","domain":"mind","layer":"l1composite","caps":["rea_smelt"]},{"id":"exp::nt-meta::root_cause_method","domain":"mind","layer":"l1composite","caps":["root_cause_method"]},{"id":"exp::nt-meta::schema_migration","domain":"mind","layer":"l1composite","caps":["schema_migration"]},{"id":"exp::nt-meta::security_audit","domain":"mind","layer":"l1composite","caps":["security_audit"]},{"id":"exp::nt-meta::security_governance","domain":"mind","layer":"l1composite","caps":["security_governance"]},{"id":"exp::nt-meta::tauri_desktop","domain":"mind","layer":"l1composite","caps":["tauri_desktop"]},{"id":"exp::nt-meta::tdd","domain":"mind","layer":"l1composite","caps":["tdd"]},{"id":"exp::nt-mind::failure_recovery","domain":"mind","layer":"l1composite","caps":["failure_recovery"]},{"id":"exp::nt-repair::cache_layer","domain":"repair","layer":"l1composite","caps":["cache_layer"]},{"id":"exp::nt-world::security_governance","domain":"world","layer":"l1composite","caps":["security_governance"]},{"id":"governance::enforcement","domain":"core","layer":"l1composite","caps":["governance.enforcement","governance.audit_compliance"]},{"id":"healing::predictive_maintenance","domain":"repair","layer":"l1composite","caps":["repair.predictive_maintenance","repair.anomaly_trend_predict"]},{"id":"healing::self_healing","domain":"repair","layer":"l1composite","caps":["repair.self_healing","repair.circuit_breaker_resilience"]},{"id":"neobot::action_envelope","domain":"world","layer":"l1composite","caps":["perception.source_contract","perception.untrusted_quarantine","perception.receipt_contract"]},{"id":"neobot::agent_wait","domain":"act","layer":"l3domainservice","caps":["agent.wait_wake","agent.bounded_handoff","agent.teammate_message"]},{"id":"neobot::authority_cutover","domain":"core","layer":"l1composite","caps":["authority.cutover_gate","authority.old_writer_guard","authority.rollback_audit"]},{"id":"neobot::bin_keywords","domain":"io","layer":"l1composite","caps":["cli.keywords_export","cli.canonical_tokenization"]},{"id":"neobot::bin_model_download","domain":"io","layer":"l1composite","caps":["cli.model_download","cli.hf_weight_fetch"]},{"id":"neobot::board_schema","domain":"io","layer":"l1composite","caps":["board.schema_registry","board.typed_message","board.version_gate"]},{"id":"neobot::bridge_heuristic_extract","domain":"mind","layer":"l1composite","caps":["mind.success_pattern_extract","mind.failure_pattern_classify"]},{"id":"neobot::browser_engine_probe","domain":"io","layer":"l1composite","caps":["browser.engine_option","browser.webkit_probe","browser.readiness_honesty"]},{"id":"neobot::browser_profile_isolation","domain":"io","layer":"l3domainservice","caps":["browser.per_agent_profile","browser.login_via_handle","browser.demo_to_skill"]},{"id":"neobot::build_concurrency","domain":"core","layer":"l1composite","caps":["build.target_isolation","build.sccache_gate","build.jobs_budget"]},{"id":"neobot::cross_device_topology","domain":"act","layer":"l1composite","caps":["device.pairing","device.e2e_messages","device.signed_grant","device.viewer_approve"]},{"id":"neobot::crystal_loop_gate","domain":"mind","layer":"l1composite","caps":["crystal.loop_adjudication","crystal.unauthorized_mutation_guard","crystal.rollback_visibility"]},{"id":"neobot::daily_report","domain":"memory","layer":"l3domainservice","caps":["memory.daily_report_validate","memory.pattern_extract","memory.completion_grading"]},{"id":"neobot::delivery_gate","domain":"mind","layer":"l1composite","caps":["delivery.cross_domain_accept","delivery.crash_reconciliation","delivery.immutability_guard"]},{"id":"neobot::entity_page","domain":"memory","layer":"l3domainservice","caps":["wiki.entity_page","wiki.incremental_update","wiki.graph_edge_emit"]},{"id":"neobot::erasure_report","domain":"memory","layer":"l1composite","caps":["memory.erasure_scope","memory.tombstone_guard","memory.uncleared_report"]},{"id":"neobot::eval_baseline","domain":"memory","layer":"l1composite","caps":["eval.baseline_record","eval.baseline_compare","eval.regression_gate"]},{"id":"neobot::eval_dataset_gate","domain":"memory","layer":"l1composite","caps":["eval.dataset_fingerprint","eval.no_cross_profile_leak","eval.no_pii_admission"]},{"id":"neobot::eval_gate","domain":"mind","layer":"l1composite","caps":["meta.eval_floor_gate","meta.eval_defect","meta.eval_snapshot"]},{"id":"neobot::eval_release_gate","domain":"mind","layer":"l1composite","caps":["eval.release_gate","eval.blocking_violations","eval.negative_planted_detection"]},{"id":"neobot::exp_contract","domain":"mind","layer":"l1composite","caps":["absorb.bad_isolation","absorb.idempotent_dedup","absorb.receipt_visibility","absorb.authority_gate","absorb.legacy_preservation"]},{"id":"neobot::fact_extraction","domain":"memory","layer":"l3domainservice","caps":["memory.fact_extract","memory.relative_time_normalize","memory.six_month_gate"]},{"id":"neobot::flow_guard","domain":"core","layer":"l3domainservice","caps":["flow.connect_validate","flow.bfs_depth","flow.cycle_reject"]},{"id":"neobot::homeostasis_gate","domain":"mind","layer":"l1composite","caps":["homeostasis.feedback_control","homeostasis.circuit_recovery","homeostasis.budget_explain"]},{"id":"neobot::image_readability_gate","domain":"io","layer":"l1composite","caps":["image.density_capability_table","image.readability_verdict","image.shrink_withdraw"]},{"id":"neobot::lock_fairness","domain":"mind","layer":"l1composite","caps":["lock.fairness_adjudication","lock.acquired_fired_ratio","lock.starvation_detect"]},{"id":"neobot::memo_table","domain":"memory","layer":"l1composite","caps":["memory.memo_table","memory.dep_stamp_invalidate","memory.persistent_incremental"]},{"id":"neobot::memory_hidden_note","domain":"memory","layer":"l3domainservice","caps":["memory.hidden_note","memory.data_not_instruction"]},{"id":"neobot::memory_scoped_facade","domain":"memory","layer":"l3domainservice","caps":["memory.scope_user_bot_group_project","memory.unified_facade"]},{"id":"neobot::multicall_dispatch","domain":"io","layer":"l1composite","caps":["bin.argv0_dispatch","bin.command_registry"]},{"id":"neobot::nt_agent_home","domain":"act","layer":"l1composite","caps":["agent_home_export_import"]},{"id":"neobot::nt_channel_wecom","domain":"act","layer":"l1composite","caps":["wecom_channel"]},{"id":"neobot::nt_llama::ssd_offload","domain":"act","layer":"l1composite","caps":["ssd_offload_mode"]},{"id":"neobot::nt_routing::quota_mode","domain":"act","layer":"l1composite","caps":["quota_aware_routing"]},{"id":"neobot::proactive_rule_learning","domain":"memory","layer":"l3domainservice","caps":["proactive.implicit_reinforcement","proactive.three_state_decision","proactive.quiet_hours","proactive.feedback_cluster"]},{"id":"neobot::promotion_gate","domain":"mind","layer":"l1composite","caps":["promotion.staleness_gate","promotion.measured_only","promotion.cross_scope_reject"]},{"id":"neobot::retrieval_consistency","domain":"memory","layer":"l1composite","caps":["retrieval.spaces_compatible","retrieval.evidence_adjudication","retrieval.no_similarity_causality"]},{"id":"neobot::retry_policy","domain":"act","layer":"l3domainservice","caps":["delivery.exponential_backoff","delivery.expiry","delivery.uncertain_guard"]},{"id":"neobot::routine_folder_trigger","domain":"act","layer":"l3domainservice","caps":["routine.folder_change_trigger","routine.missed_runs_inbox"]},{"id":"neobot::run_ledger","domain":"core","layer":"l3domainservice","caps":["flow.no_open_run_gate","flow.cas_trigger_advance","flow.start_run_idempotent","flow.step_attempt"]},{"id":"neobot::session_fork_isolation","domain":"io","layer":"l1composite","caps":["session.fork_isolated","session.thread_edge","session.mailbox_isolation"]},{"id":"neobot::shadow_git_restore","domain":"memory","layer":"l1composite","caps":["agent.shadow_checkpoint","agent.triple_restore","agent.tool_replay"]},{"id":"neobot::sim_evidence_gate","domain":"mind","layer":"l1composite","caps":["simulation.evidence_trust","simulation.measurement_gate","simulation.baseline_disclosure"]},{"id":"neobot::swarm_ledger","domain":"mind","layer":"l1composite","caps":["swarm.role_discipline","swarm.hash_chain","swarm.queen_synthesis"]},{"id":"neobot::tab_histories","domain":"io","layer":"l3domainservice","caps":["ui.tab_independent_history","ui.tab_switch","ui.tab_guard"]},{"id":"neobot::tool_gate","domain":"shield","layer":"l1composite","caps":["shield.first_block_halt","shield.last_rewrite_wins","shield.cancel_first_hitl","shield.shell_safety"]},{"id":"neobot::tracking_items","domain":"memory","layer":"l3domainservice","caps":["memory.tracking_inbox","memory.tracking_reconcile","memory.tracking_sweep"]},{"id":"neobot::update_chain","domain":"repair","layer":"l1composite","caps":["repair.staged_update","repair.integrity_verify","repair.smoke_gate","repair.byte_rollback"]},{"id":"neobot::verifier_test_scope","domain":"core","layer":"l1composite","caps":["verify.tests_scope","verify.zero_hit_fails"]},{"id":"neobot::workflow_trigger","domain":"act","layer":"l3domainservice","caps":["flow.collapse_missed","flow.webhook_isolation","flow.retry_gate"]},{"id":"neobot::workflow_walk","domain":"core","layer":"l3domainservice","caps":["flow.kahn_order","flow.run_skip_decision","flow.condition_branch","flow.stale_answer_invalidate"]},{"id":"neobot::zero_consumer_audit","domain":"mind","layer":"l1composite","caps":["meta.zero_consumer_scan","meta.dead_code_ratchet","meta.external_clone_immune"]},{"id":"nt_act::agentiker_code_intel","domain":"act","layer":"l3domainservice","caps":["code_intel","agentiker_code"]},{"id":"nt_act::agentiker_plan","domain":"act","layer":"l3domainservice","caps":["plan_follow","agentiker_plan"]},{"id":"nt_act::cashclaw","domain":"act","layer":"l3domainservice","caps":["autonomous_work_agent","self_learning_memory"]},{"id":"nt_act::frontier_agent","domain":"act","layer":"l3domainservice","caps":["agent_team","eval_harness"]},{"id":"nt_act::hermeskill","domain":"act","layer":"l3domainservice","caps":["hermes_skill_node"]},{"id":"nt_act::loop_engine","domain":"act","layer":"l3domainservice","caps":["dag_eval_loop","loop_engine"]},{"id":"nt_act::mcp_protocol","domain":"act","layer":"l1composite","caps":["act.mcp_protocol","act.tool_resource_endpoint"]},{"id":"nt_act::nt_act_typed_agent","domain":"act","layer":"l1composite","caps":["act.typed_agent","act.agent_dispatch"]},{"id":"nt_act::nt_plugins::bounded_stdio","domain":"act","layer":"l1composite","caps":["bounded_plugin_stdio","plugin_deadline","plugin_output_limit"]},{"id":"nt_act::openbot","domain":"act","layer":"l3domainservice","caps":["agent_runtime","bot_orchestration","embodied_dispatch"]},{"id":"nt_act::openexecutive","domain":"act","layer":"l3domainservice","caps":["task_delegation","exec_coordination","decompose_reconcile"]},{"id":"nt_act::provider_abstraction","domain":"act","layer":"l1composite","caps":["act.provider_abstraction","act.model_routing"]},{"id":"nt_act::rustdesk","domain":"act","layer":"l3domainservice","caps":["remote_desktop","session_orch"]},{"id":"nt_act::soulmate","domain":"act","layer":"l3domainservice","caps":["model_routing","strong_weak_route"]},{"id":"nt_act::squad","domain":"act","layer":"l3domainservice","caps":["multi_agent_sqlite","squad_collab"]},{"id":"nt_act::tdd_vertical_slices","domain":"act","layer":"l1composite","caps":["tdd_vertical_slices","seam_based_testing","red_green_refactor"]},{"id":"nt_act::thinkrail","domain":"act","layer":"l3domainservice","caps":["thought_rail","decision_track"]},{"id":"nt_act_code::recipe_refactor","domain":"act","layer":"l1composite","caps":["recipe_refactor","automated_refactoring","code_transformation"]},{"id":"nt_act_code::yagni_ladder","domain":"act","layer":"l1composite","caps":["yagni_ladder"]},{"id":"nt_act_embodiment::actuator_coupling","domain":"act","layer":"l1composite","caps":["embodiment","actuator_coupling"]},{"id":"nt_act_orchestrator::harness_scaffold","domain":"act","layer":"l1composite","caps":["harness_scaffold"]},{"id":"nt_act_orchestrator::task_state_dag","domain":"act","layer":"l1composite","caps":["task_state_dag","attempt_token"]},{"id":"nt_act_seo::web_presence","domain":"act","layer":"l1composite","caps":["seo","web_presence"]},{"id":"nt_agent_mcp_gateway::governed_mcp","domain":"io","layer":"l1composite","caps":["mcp_gateway","evidence_chain","tool_folding","g15","g16"]},{"id":"nt_agent_mcp_gateway::programmatic_tool_calling","domain":"act","layer":"l1composite","caps":["tool_stub","call_chain","fanout"]},{"id":"nt_agent_orchestrator::arbiter_mediation","domain":"act","layer":"l1composite","caps":["mediation","arbiter"]},{"id":"nt_agent_orchestrator::expert_team_diff","domain":"act","layer":"l1composite","caps":["expert_team_diff"]},{"id":"nt_agent_protocol::secure_discovery","domain":"act","layer":"l1composite","caps":["secure_agent_discovery","encrypted_udp_broadcast","secret_auth","replay_protection"]},{"id":"nt_agent_wait::await_event","domain":"act","layer":"l1composite","caps":["await_event"]},{"id":"nt_agent_wait::close_wait","domain":"act","layer":"l1composite","caps":["close_wait"]},{"id":"nt_core::blueprint","domain":"core","layer":"l3domainservice","caps":["planning","blueprint_generation"]},{"id":"nt_core::design_extract","domain":"core","layer":"l3domainservice","caps":["design_pattern_extract"]},{"id":"nt_core::doop","domain":"core","layer":"l3domainservice","caps":["pointer_analysis","declarative_static_analysis"]},{"id":"nt_core::gencad","domain":"core","layer":"l3domainservice","caps":["cad_image_retrieval"]},{"id":"nt_core::multi_agent","domain":"core","layer":"l1composite","caps":["core.multi_agent","core.agent_orchestration"]},{"id":"nt_core::multi_agent::coordinator","domain":"core","layer":"l1composite","caps":["core.multi_agent.coordinator","core.task_routing_load_balance"]},{"id":"nt_core::multi_agent::graph_orch","domain":"core","layer":"l1composite","caps":["core.multi_agent.graph_orch","core.dag_scheduler_optimize"]},{"id":"nt_core::nt_core_eml_primitive","domain":"core","layer":"l1composite","caps":["eml_primitive","primitive_completeness","vsa"]},{"id":"nt_core::nt_state_graph","domain":"core","layer":"l1composite","caps":["core.state_graph","core.state_machine"]},{"id":"nt_core::simplify","domain":"core","layer":"l3domainservice","caps":["codebase_simplification","redundancy_detection"]},{"id":"nt_core::three_scope_map","domain":"core","layer":"l3domainservice","caps":["three_scope_reasoning","scope_mapping"]},{"id":"nt_core_absorb::incremental_merge","domain":"core","layer":"l1composite","caps":["absorb","incremental","merge","version","rea_smelt"]},{"id":"nt_core_gwt::mode_router","domain":"core","layer":"l1composite","caps":["mode_routing","task_routing"]},{"id":"nt_core_hcube::bayesian_experiment_design","domain":"core","layer":"l1composite","caps":["voi","m_open","hypothesis_space"]},{"id":"nt_core_hcube::latent_recurrent","domain":"core","layer":"l1composite","caps":["latent_reason"]},{"id":"nt_core_meta::evolution_planner","domain":"mind","layer":"l1composite","caps":["evolution_plan","weakness_to_goals","module_roadmap"]},{"id":"nt_core_meta::metacognition_loop","domain":"mind","layer":"l1composite","caps":["meta_cognition","self_evaluation","cycle_result"]},{"id":"nt_core_meta::self_model","domain":"mind","layer":"l1composite","caps":["self_model","weakness_analysis","tech_debt"]},{"id":"nt_core_parallel::atomic_decomposition","domain":"core","layer":"l2orchestrator","caps":["atomic_decomposition","output_contract"]},{"id":"nt_core_parallel::intent_isolation","domain":"core","layer":"l1composite","caps":["intent_isolation","need_to_know"]},{"id":"nt_core_parallel::staged_shared_context","domain":"core","layer":"l2orchestrator","caps":["staged_context","context_budget_hard","g25"]},{"id":"nt_core_retrieval::code_graph_mcp","domain":"core","layer":"l1composite","caps":["code_graph_retrieval","search_symbols","file_stats","graph_topology","g1"]},{"id":"nt_core_scheduler::event_driven_claim","domain":"core","layer":"l1composite","caps":["event_driven_claim","idle_edge"]},{"id":"nt_core_self::domain_modeling_discipline","domain":"core","layer":"l1composite","caps":["domain_modeling","context_md_maintenance","adr_generation"]},{"id":"nt_core_self::multi_signal_eval","domain":"core","layer":"l1composite","caps":["multi_signal_eval","converge_check","verify"]},{"id":"nt_core_telemetry::anomaly_detection","domain":"core","layer":"l1composite","caps":["privacy_aggregation","spike_drop_alerts","g29","anomaly_detector"]},{"id":"nt_feel::cognitive_bridge","domain":"io","layer":"l1composite","caps":["feel.cognitive_bridge","feel.emotion_cognition_link"]},{"id":"nt_file_ability::chunk_planner::ChunkPlanner","domain":"io","layer":"l1composite","caps":["chunk_table"]},{"id":"nt_file_ability::config_parser::ConfigFields::parse","domain":"io","layer":"l1composite","caps":["config_parse"]},{"id":"nt_file_ability::doc_parse::anyparse","domain":"io","layer":"l2orchestrator","caps":["doc_parse","anyparse","unified_doc_parse"]},{"id":"nt_file_ability::encoding::detect_encoding","domain":"io","layer":"l1composite","caps":["encoding_detect","text_encoding_detect"]},{"id":"nt_file_ability::excel_capability::ExcelCapability","domain":"io","layer":"l2orchestrator","caps":["auto_parse","xlsx_read","csv_read","template_detect","parse_config","extract_metadata"]},{"id":"nt_file_ability::excel_tool_schema::parse_excel_schema","domain":"io","layer":"l2orchestrator","caps":["parse_excel_schema","detect_template_schema","parse_config_schema"]},{"id":"nt_file_ability::format_route::route_format","domain":"io","layer":"l1composite","caps":["format_route","doc_format_route"]},{"id":"nt_file_ability::grounding::validate_tokens","domain":"io","layer":"l1composite","caps":["grounding_validate","token_grounding"]},{"id":"nt_file_ability::helpers::merge_pdfs","domain":"io","layer":"l1composite","caps":["pdf_merge"]},{"id":"nt_file_ability::image_super_resolution::ImageSuperResolver","domain":"io","layer":"l1composite","caps":["image_super_resolve","image_upscale","image_sr_model_select"]},{"id":"nt_file_ability::merge::merge_tables_with_mode","domain":"io","layer":"l1composite","caps":["xlsx_merge","schema_driven_merge"]},{"id":"nt_file_ability::merge_docx::merge_docx","domain":"io","layer":"l1composite","caps":["docx_merge","pptx_merge","office_merge"]},{"id":"nt_file_ability::ocr::OcrEngine","domain":"io","layer":"l1composite","caps":["ocr_extract","ocr_recognize"]},{"id":"nt_file_ability::path_metadata::PathMetadata::from_path","domain":"io","layer":"l1composite","caps":["path_metadata_extract"]},{"id":"nt_file_ability::pdf_edit::pdfedit","domain":"io","layer":"l1composite","caps":["pdf_edit","pdf_page_edit","pdf_text_edit"]},{"id":"nt_file_ability::pdf_icon_enhance::PdfIconEnhancer","domain":"io","layer":"l2orchestrator","caps":["pdf_icon_enhance","pdf_extract_sr_embed"]},{"id":"nt_file_ability::pdf_image_extract::XObjectImageIterator","domain":"io","layer":"l1composite","caps":["pdf_image_extract","pdf_xobject_traverse","pdf_embedded_images"]},{"id":"nt_file_ability::structured::read_write","domain":"io","layer":"l1composite","caps":["structured_read","structured_write","json_yaml_rw"]},{"id":"nt_file_ability::table_presenter::TablePresenter","domain":"io","layer":"l2orchestrator","caps":["table_to_markdown","table_to_json","table_to_csv"]},{"id":"nt_file_ability::tables::xlsx_read","domain":"io","layer":"l1composite","caps":["xlsx_read","xlsx_write","csv_read","csv_write"]},{"id":"nt_file_ability::template_engine::ColumnMap::detect","domain":"io","layer":"l1composite","caps":["template_detect"]},{"id":"nt_file_ability::unified_file_ops","domain":"io","layer":"l1composite","caps":["content_extraction","content_similarity","file_edit","file_parsing","file_read","file_write","grounding_check","office_parse","pdf_parse","text_extract","visual_extract","vsa_embed","xlsx_consolidation","xlsx_parse"]},{"id":"nt_file_ability::visual::route_prompt","domain":"io","layer":"l2orchestrator","caps":["visual_route","vision_prompt_route"]},{"id":"nt_file_ability::xlsx_fast::read_xlsx_fast","domain":"io","layer":"l1composite","caps":["xlsx_read_fast"]},{"id":"nt_file_ability::xlsx_parser::parse_xlsx","domain":"io","layer":"l1composite","caps":["parse_xlsx","parse_xlsx_fast","parse_xlsx_full"]},{"id":"nt_governance::constitution_compliance","domain":"core","layer":"l1composite","caps":["constitution_compliance","rule_relevance","compliance_report","severity_grading"]},{"id":"nt_governance::guard_chain_gate","domain":"core","layer":"l1composite","caps":["guard_chain","monotonic_verdict","fail_closed","tool_gate"]},{"id":"nt_governance::mcp_policy_gate","domain":"core","layer":"l1composite","caps":["policy_check","kb_action_governance","hitl_approval","evidence_hash_chain"]},{"id":"nt_governance::policy_drift_detector","domain":"core","layer":"l1composite","caps":["drift_detect","positive_drift","negative_drift","enforcement_tracking"]},{"id":"nt_governance::skill_validator","domain":"core","layer":"l2orchestrator","caps":["skill_validator","quality_gates","self_test"]},{"id":"nt_io::ai_image_prompts","domain":"io","layer":"l3domainservice","caps":["ai_image_prompt_gen"]},{"id":"nt_io::architecture_templates","domain":"io","layer":"l2orchestrator","caps":["architecture_templates","8_types","plantuml_generation"]},{"id":"nt_io::central_bulletin","domain":"io","layer":"l1composite","caps":["central_route_17cmd","capability_sharing","priority_alert"]},{"id":"nt_io::cozyclay","domain":"io","layer":"l3domainservice","caps":["3d_previz","scene_staging","camera_control","ai_director"]},{"id":"nt_io::document_exporter","domain":"io","layer":"l3domainservice","caps":["pdf_export","word_export","multi_format_delivery"]},{"id":"nt_io::eli5","domain":"io","layer":"l3domainservice","caps":["eli5_explain"]},{"id":"nt_io::excalidraw","domain":"io","layer":"l3domainservice","caps":["diagram_render"]},{"id":"nt_io::hermes_community","domain":"io","layer":"l3domainservice","caps":["hermes_plugins","plugin_ecosystem"]},{"id":"nt_io::hermes_quota","domain":"io","layer":"l3domainservice","caps":["hermes_quota","rate_limit"]},{"id":"nt_io::host_cred_exec_split","domain":"io","layer":"l1composite","caps":["cred_exec_split","sandbox","credential"]},{"id":"nt_io::nt_llama::owned_process","domain":"io","layer":"l1composite","caps":["owned_local_inference","authenticated_readiness","model_start_cancellation"]},{"id":"nt_io::pi_agent_desktop","domain":"io","layer":"l3domainservice","caps":["agent_desktop_client","session_tree","dual_track_branch","codegraph_mcp"]},{"id":"nt_io::plantuml_emitter","domain":"io","layer":"l2orchestrator","caps":["plantuml_emission","diagram_generation","mxgraph_stencils"]},{"id":"nt_io::plugin_marketplace","domain":"io","layer":"l3domainservice","caps":["plugin_registry","marketplace_distribution","loadability_checks"]},{"id":"nt_io::promo_bgm","domain":"io","layer":"l3domainservice","caps":["bgm_promo_skill"]},{"id":"nt_io::show_me","domain":"io","layer":"l3domainservice","caps":["interactive_viz"]},{"id":"nt_io::skill_invocation_protocol","domain":"io","layer":"l1composite","caps":["skill_invocation","skill_tool_protocol","user_vs_model_invocation"]},{"id":"nt_io::skill_loader","domain":"io","layer":"l1composite","caps":["skill_loader_read","progressive_disclosure"]},{"id":"nt_io::stencil_registry","domain":"io","layer":"l1composite","caps":["stencil_registry","9514_icons","60_categories"]},{"id":"nt_io::template_library","domain":"io","layer":"l1composite","caps":["diagram_templates","behavioral_grounding","example_files"]},{"id":"nt_io::unslop","domain":"io","layer":"l3domainservice","caps":["writing_dedup","unslop"]},{"id":"nt_io::video_shotcraft","domain":"io","layer":"l3domainservice","caps":["generative_video","shot_card_selection","remotion_render"]},{"id":"nt_io_desktop::build_ladder","domain":"io","layer":"l3domainservice","caps":["desktop_check","desktop_build","desktop_package_dir","desktop_package","tauri_desktop"]},{"id":"nt_io_desktop::updater_signing","domain":"io","layer":"l3domainservice","caps":["updater_keygen","updater_pubkey","updater_sign"]},{"id":"nt_io_digital_human::pipeline","domain":"io","layer":"l3domainservice","caps":["emotion_avatar_render","affective_reply","tts_prosody"]},{"id":"nt_io_hotreload::revertible_effects","domain":"io","layer":"l1composite","caps":["hotreload","rollback","revertible","audit"]},{"id":"nt_io_mail","domain":"io","layer":"l1composite","caps":["email.send","email.receive","email.sync"]},{"id":"nt_io_messaging::EmailProvider","domain":"io","layer":"l1composite","caps":["email.provider"]},{"id":"nt_io_multimodal_transform::cpu_tts","domain":"io","layer":"l1composite","caps":["cpu_tts"]},{"id":"nt_io_multimodal_transform::diagram_rendering","domain":"io","layer":"l1composite","caps":["mermaid","ascii_render","visual_type_27","g17"]},{"id":"nt_io_multimodal_transform::intent_aware_vision","domain":"io","layer":"l1composite","caps":["multimodal","vision","intent","transform"]},{"id":"nt_io_multimodal_transform::vision_preprocess","domain":"io","layer":"l1composite","caps":["vision_preprocess"]},{"id":"nt_io_output_style::output_governor","domain":"io","layer":"l1composite","caps":["output_governance","r01_r10_rules","auto_fix"]},{"id":"nt_io_provider::account_pool","domain":"io","layer":"l1composite","caps":["account_pool","rate_limit_quarantine"]},{"id":"nt_io_provider::context_shrink","domain":"io","layer":"l1composite","caps":["context_shrink","tool_output_compression","context_composition"]},{"id":"nt_io_provider::expert_cache_pin_prefetch","domain":"io","layer":"l1composite","caps":["expert_cache_pin","prefetch_refresh","g26"]},{"id":"nt_io_provider::lookahead_prefetch","domain":"io","layer":"l1composite","caps":["lookahead_prefetch","predictive_cache","response_cache"]},{"id":"nt_io_provider::market_re_evaluation_daemon","domain":"io","layer":"l3domainservice","caps":["市场重评","周期驱动","AutoExacto","5min重评"]},{"id":"nt_io_provider::provider_reliability_suite","domain":"io","layer":"l3domainservice","caps":["响应缓存","ResponseCaching","响应修复","ResponseHealing","市场路由","MarketRouter","重评","re_evaluate"]},{"id":"nt_io_provider::response_cache","domain":"io","layer":"l1composite","caps":["response_caching","response_healing","key_normalization"]},{"id":"nt_io_unified::command_bridge","domain":"io","layer":"l2orchestrator","caps":["unified_catalog","cli_execute","bridge"]},{"id":"nt_judge::fast_policy","domain":"core","layer":"l1composite","caps":["fast_policy","fast_decision"]},{"id":"nt_mcp_bridge::search_tools","domain":"io","layer":"l1composite","caps":["search_tools"]},{"id":"nt_memory::add_only_writes","domain":"memory","layer":"l1composite","caps":["memory.add_only_writes","memory.write_append"]},{"id":"nt_memory::admission_control","domain":"memory","layer":"l1composite","caps":["memory.admission_control","memory.ingress_gate"]},{"id":"nt_memory::babeldoc","domain":"memory","layer":"l3domainservice","caps":["doc_translate","babeldoc_backend"]},{"id":"nt_memory::chaos_box","domain":"memory","layer":"l1composite","caps":["unified_vsa_format","associative_recall","skill_procedural_memory"]},{"id":"nt_memory::consolidation","domain":"memory","layer":"l1composite","caps":["memory.consolidation","memory.working_memory_merge"]},{"id":"nt_memory::decay_forgetting","domain":"memory","layer":"l1composite","caps":["memory.decay_forgetting","memory.forgetting_curve"]},{"id":"nt_memory::distillation","domain":"memory","layer":"l1composite","caps":["memory.distillation","memory.cross_session_compress"]},{"id":"nt_memory::entity_linking","domain":"memory","layer":"l1composite","caps":["memory.entity_linking","memory.entity_resolution"]},{"id":"nt_memory::graphify","domain":"memory","layer":"l3domainservice","caps":["kg_construction","entity_relation_extraction","graph_retrieval"]},{"id":"nt_memory::hybrid_retrieval","domain":"memory","layer":"l1composite","caps":["memory.hybrid_retrieval","memory.bm25_vector_fusion"]},{"id":"nt_memory::nt_memory_embed_binding","domain":"memory","layer":"l1composite","caps":["embed_binding","drift_protection"]},{"id":"nt_memory::nt_memory_quality_rank","domain":"memory","layer":"l1composite","caps":["quality_rank","retrieval","provenance"]},{"id":"nt_memory::nt_memory_run_manifest","domain":"memory","layer":"l1composite","caps":["run_manifest","resume","checkpoint"]},{"id":"nt_memory::nt_memory_sft_extract_templates","domain":"memory","layer":"l1composite","caps":["sft_extract_templates","distillation","triplet"]},{"id":"nt_memory::nt_memory_untrusted_fence","domain":"memory","layer":"l1composite","caps":["untrusted_fence","ingest","shield"]},{"id":"nt_memory::pdf_math_translate","domain":"memory","layer":"l3domainservice","caps":["pdf_translate","math_pdf"]},{"id":"nt_memory::unified_recall","domain":"memory","layer":"l1composite","caps":["kb_associative_recall","abandon_md_loading","epistemic_state"]},{"id":"nt_memory::yopedia","domain":"memory","layer":"l3domainservice","caps":["agentic_wiki_ref","entry_kb_reference"]},{"id":"nt_memory_curation::fidelity_ledger","domain":"memory","layer":"l1composite","caps":["curation","conflict","provenance","ledger"]},{"id":"nt_memory_historian::temporal_context_graph","domain":"memory","layer":"l3domainservice","caps":["时序事实图","valid_from_until","supersession","contradiction","append_only"]},{"id":"nt_memory_kb::experience_triplet_pool","domain":"memory","layer":"l3domainservice","caps":["经验三元组","质量过滤门","feedback_反馈环"]},{"id":"nt_memory_kb::guard_mutation","domain":"memory","layer":"l2orchestrator","caps":["mutation_guard"]},{"id":"nt_memory_kb::kv_cache_memory","domain":"memory","layer":"l2orchestrator","caps":["kv_cache","mem_groups","cache_layer","kv_namespace"]},{"id":"nt_memory_kb::retrieval_matrix","domain":"memory","layer":"l2orchestrator","caps":["retrieval_matrix"]},{"id":"nt_memory_kb::retrieval_self_evolution","domain":"memory","layer":"l3domainservice","caps":["检索自进化","Evaluate","Diagnose","Propose","Guard"]},{"id":"nt_memory_kb::signed_provenance","domain":"memory","layer":"l1composite","caps":["signed_provenance","provenance_sign","record_audit"]},{"id":"nt_memory_kb::single_file_memory","domain":"memory","layer":"l2orchestrator","caps":["single_file"]},{"id":"nt_memory_kb::spill_storage","domain":"memory","layer":"l1composite","caps":["spill_storage","opaque_locator"]},{"id":"nt_memory_kb::temporal_audit_ledger","domain":"memory","layer":"l2orchestrator","caps":["temporal_audit","supersession_chain","signed_audit","g23"]},{"id":"nt_memory_knowledge_graph::audit_memory","domain":"memory","layer":"l1composite","caps":["audit_memory","prior_run_awareness","gap_targeting"]},{"id":"nt_memory_knowledge_graph::experience_memory","domain":"memory","layer":"l1composite","caps":["skill_memory","experience_persistence","adaptive_strategy"]},{"id":"nt_memory_provenance::decision_trail","domain":"memory","layer":"l3domainservice","caps":["provenance","traceability","audit"]},{"id":"nt_memory_provenance::signed_provenance","domain":"memory","layer":"l2orchestrator","caps":["hmac_signature","teacher_second_pass","anti_injection","g16_"]},{"id":"nt_memory_visibility::visibility_gate","domain":"memory","layer":"l3domainservice","caps":["visibility","filtering","gate"]},{"id":"nt_meta::eval_engine","domain":"mind","layer":"l1composite","caps":["meta.eval_engine","meta.evaluation_harness"]},{"id":"nt_meta::gwt_router","domain":"mind","layer":"l1composite","caps":["meta.gwt_router","meta.global_workspace_routing"]},{"id":"nt_meta::otel_bridge","domain":"mind","layer":"l1composite","caps":["meta.otel_bridge","meta.telemetry_export"]},{"id":"nt_meta::otel_bridge::prompt_manager","domain":"mind","layer":"l1composite","caps":["meta.otel_bridge.prompt_manager","prompt_version_registry_eval"]},{"id":"nt_meta::session_replay","domain":"mind","layer":"l1composite","caps":["meta.session_replay","meta.conversation_trace"]},{"id":"nt_meta::session_replay::context_router","domain":"mind","layer":"l1composite","caps":["meta.session_replay.context_router","context_replay_analyze"]},{"id":"nt_mind::bpco","domain":"mind","layer":"l3domainservice","caps":["best_practice_critic"]},{"id":"nt_mind::decision_engine","domain":"mind","layer":"l1composite","caps":["mind.decision_engine","mind.decision_score_recommend"]},{"id":"nt_mind::nt_mind_eval_shadow_review","domain":"mind","layer":"l1composite","caps":["shadow_review","absorption_quality"]},{"id":"nt_mind::nt_mind_symbolic_regression","domain":"mind","layer":"l1composite","caps":["symbolic_regression","reversible_distill"]},{"id":"nt_mind::recuris","domain":"mind","layer":"l3domainservice","caps":["recurrent_working_memory"]},{"id":"nt_mind::rsi_exam","domain":"mind","layer":"l3domainservice","caps":["rsi_benchmark","self_improvement_eval"]},{"id":"nt_mind::self_improvement","domain":"mind","layer":"l1composite","caps":["mind.self_improvement","mind.meta_learning"]},{"id":"nt_mind::skill_chain","domain":"mind","layer":"l1composite","caps":["mind.skill_chain","mind.skill_step_executor"]},{"id":"nt_mind::wordpecker","domain":"mind","layer":"l3domainservice","caps":["nlp_processing","zh_en_nlp"]},{"id":"nt_mind::yoyo_gasp_site","domain":"mind","layer":"l3domainservice","caps":["gasp_vault_mapping","gasp_stage_to_seal_mapping"]},{"id":"nt_mind::yoyobook","domain":"mind","layer":"l3domainservice","caps":["self_evolution_lesson_extract","narrative_pattern"]},{"id":"nt_mind_autofixer::autofixer","domain":"mind","layer":"l1composite","caps":["auto_fix","cargo_fix","test_stub"]},{"id":"nt_mind_autofixer::gauntlet_gate","domain":"mind","layer":"l3domainservice","caps":["evidence_gated_delivery","spec_red_green","g12","gauntlet"]},{"id":"nt_mind_autofixer::healer_registry","domain":"mind","layer":"l3domainservice","caps":["code_health_scan","todo_scan","unwrap_scan","g28"]},{"id":"nt_mind_background_loop::loop_ready_scoring","domain":"mind","layer":"l3domainservice","caps":["循环就绪评分","LoopReadyScore","L1_L3自治梯度","handlers40","kb25"]},{"id":"nt_mind_background_loop::path_denylist_gate","domain":"mind","layer":"l3domainservice","caps":["路径denylist","机械门","破坏性模式","fail_closed","命名门token"]},{"id":"nt_mind_cleanup::disk_cleanup_engine","domain":"mind","layer":"l2orchestrator","caps":["disk-cleanup","archive","backup","cache-purge","ai-model-cache","tm-snapshot","docker-prune","project-molting"]},{"id":"nt_mind_distiller::reversible_distill","domain":"mind","layer":"l2orchestrator","caps":["可逆蒸馏","error_first压缩","artifact_还原"]},{"id":"nt_mind_distiller::verbalized_sampling","domain":"mind","layer":"l2orchestrator","caps":["VerbalizedSampling","多样性采样","防模式坍缩","candidates_prompt","parse_candidates"]},{"id":"nt_mind_eval_harness::ap_acc_compliance_gate","domain":"mind","layer":"l3domainservice","caps":["AP-Acc","反巧合评估","withholding","五指令面","合规门","ComplianceGate"]},{"id":"nt_mind_eval_harness::hda_attribution","domain":"mind","layer":"l1composite","caps":["attribution","heldout"]},{"id":"nt_mind_eval_harness::oracle_ladder","domain":"mind","layer":"l1composite","caps":["oracle_ladder","t0_t3"]},{"id":"nt_mind_eval_harness::self_verifiable_reward","domain":"mind","layer":"l2orchestrator","caps":["self_verify"]},{"id":"nt_mind_eval_harness::small_scale_method","domain":"mind","layer":"l1composite","caps":["hyperparam_sensitivity","scale_frontier"]},{"id":"nt_mind_evolution_loop::checkpoint_reanchor","domain":"mind","layer":"l2orchestrator","caps":["checkpoint持久化","ScienceFlow re-anchor","resumable state"]},{"id":"nt_mind_evolution_loop::independent_auditor_gate","domain":"mind","layer":"l3domainservice","caps":["独立验证门","Auditor三角色","checkpoint","verify_change","rollback"]},{"id":"nt_mind_evolution_loop::meta_harness_opt","domain":"mind","layer":"l2orchestrator","caps":["harness_opt"]},{"id":"nt_mind_evolution_loop::rst_flywheel","domain":"mind","layer":"l3domainservice","caps":["recursive_task_synthesis","seed_extend_realign","g10","data_flywheel"]},{"id":"nt_mind_guard::mape_validation_gate","domain":"shield","layer":"l1composite","caps":["多指标验证门","burn_in","回滚last_good"]},{"id":"nt_mind_repair::autofixer","domain":"repair","layer":"l1composite","caps":["auto_fix","transactional_rollback","compile_fix"]},{"id":"nt_mind_repair::recovery_verify","domain":"repair","layer":"l1composite","caps":["recovery_verify","pattern_learn","known_trap_promote"]},{"id":"nt_mind_repair::repair_plan","domain":"repair","layer":"l1composite","caps":["repair_option_gen","risk_assess","strategy_select"]},{"id":"nt_mind_repair::skill_improver","domain":"mind","layer":"l2orchestrator","caps":["skill_improver","iterative_refinement","quality_enforcement"]},{"id":"nt_mind_seal_core::affective_reward_context","domain":"mind","layer":"l2orchestrator","caps":["affective_reward_guidance","user_emotion_reward","trust_weighted_reward"]},{"id":"nt_mind_skill_engine::complementarity_attribution","domain":"mind","layer":"l2orchestrator","caps":["技能树","互补检索","差分归因","procedure_heavy标记"]},{"id":"nt_mind_skill_engine::fiber_lifecycle","domain":"mind","layer":"l2orchestrator","caps":["fiber_lifecycle","withdrawal_guard"]},{"id":"nt_mind_skill_engine::flow_router","domain":"mind","layer":"l2orchestrator","caps":["flow_routing","phase_boundary_management","router"]},{"id":"nt_mind_skill_engine::phase_boundary_manager","domain":"mind","layer":"l1composite","caps":["phase_boundary","context_hygiene","compact_handoff_clear"]},{"id":"nt_mind_skill_engine::progressive_disclosure","domain":"mind","layer":"l1composite","caps":["skill","progressive","disclosure","reference"]},{"id":"nt_mind_skill_engine::prompt_assets","domain":"mind","layer":"l1composite","caps":["prompt_assets"]},{"id":"nt_mind_skill_engine::revertible_effects","domain":"mind","layer":"l2orchestrator","caps":["revertible_effects","inverse_ledger"]},{"id":"nt_mind_skill_engine::skill_quality_gate","domain":"mind","layer":"l2orchestrator","caps":["skill_quality_eval","skill_safety_gate"]},{"id":"nt_nexus::checkpoint::resume_verdict","domain":"core","layer":"l1composite","caps":["resume_verdict"]},{"id":"nt_nexus::memory_weaving","domain":"core","layer":"l1composite","caps":["nexus.memory_weaving","nexus.cross_session_linking"]},{"id":"nt_nexus_bridge::gap_bridge","domain":"core","layer":"l1composite","caps":["bridge_gap","implicit_connection","session_continuity"]},{"id":"nt_nexus_graph::graph_curator","domain":"core","layer":"l1composite","caps":["knowledge_graph","edge_weighting","staleness_mark"]},{"id":"nt_nexus_memory::cross_session_link_store","domain":"core","layer":"l1composite","caps":["cross_session_link","category_recall","memory_eviction"]},{"id":"nt_nexus_weave::pattern_connect","domain":"core","layer":"l1composite","caps":["pattern_weave","connection_reinforce","nearest_neighbor"]},{"id":"nt_nexus_weave::session_continuity_bootstrap","domain":"core","layer":"l1composite","caps":["session_history_load","open_pattern_detect","continuity_context"]},{"id":"nt_repair::diagnostic_chain","domain":"repair","layer":"l1composite","caps":["repair.diagnostic_chain","repair.causal_diagnostic"]},{"id":"nt_repair::hanzi_video","domain":"repair","layer":"l3domainservice","caps":["hanzi_chaizi_video","repair_media_gen"]},{"id":"nt_repair_causal_trace","domain":"repair","layer":"l1composite","caps":["causal_chain_walk","single_winner_source","evidence_gate"]},{"id":"nt_repair_health_monitor","domain":"repair","layer":"l1composite","caps":["health_scan","degradation_detect","metric_capture"]},{"id":"nt_shield::compliance","domain":"shield","layer":"l1composite","caps":["shield.compliance","shield.regulatory_check"]},{"id":"nt_shield::cybersec_projects","domain":"shield","layer":"l3domainservice","caps":["security_catalog","security_classification"]},{"id":"nt_shield::guard::agent_guardrails","domain":"shield","layer":"l1composite","caps":["shield.agent_guardrails","shield.action_boundary"]},{"id":"nt_shield::nt_owner_auth::authz","domain":"shield","layer":"l1composite","caps":["fail_closed_authz","owner_claim_match","audit_before_exec","attempt_cap"]},{"id":"nt_shield::nt_owner_auth::native_presence","domain":"shield","layer":"l1composite","caps":["owner_presence_auth"]},{"id":"nt_shield::nt_shield_coh_guard","domain":"shield","layer":"l1composite","caps":["coh_guard","reasoning_trace_guard","audit","security_audit"]},{"id":"nt_shield::openrung","domain":"shield","layer":"l3domainservice","caps":["stealth_relay","proxy_pool","broker_match"]},{"id":"nt_shield::policy_monotonic_invariant","domain":"shield","layer":"l1composite","caps":["权限单调性不变量","DBX单调收紧","PolicyDecision strictness"]},{"id":"nt_shield::scanners::container_scan","domain":"shield","layer":"l1composite","caps":["shield.scanners.container_scan","shield.sbom_vuln_scan"]},{"id":"nt_shield::scanners::llm_scanner","domain":"shield","layer":"l1composite","caps":["shield.scanners.llm_scanner","shield.llm_probing"]},{"id":"nt_shield::scanners::red_team","domain":"shield","layer":"l1composite","caps":["shield.scanners.red_team","shield.adversarial_simulation"]},{"id":"nt_shield::scanners::secret_scanner","domain":"shield","layer":"l1composite","caps":["shield.scanners.secret_scanner","shield.secret_detection"]},{"id":"nt_shield::skill_doctor","domain":"shield","layer":"l3domainservice","caps":["skill_health_check","skill_diagnosis"]},{"id":"nt_shield_agentic_scan::poc_verification_gate","domain":"shield","layer":"l2orchestrator","caps":["poc验证","真实HTTP验证","Evidence","可复现"]},{"id":"nt_shield_approval::confirmation_gate","domain":"shield","layer":"l1composite","caps":["confirmation_gate","user_approval","safety_protocol"]},{"id":"nt_shield_audit::attack_class_registry","domain":"shield","layer":"l1composite","caps":["attack_classes","domain_companion_routing","wildcard_hunting"]},{"id":"nt_shield_audit::hunt_phase","domain":"shield","layer":"l3domainservice","caps":["vulnerability_hunting","parallel_agents","attack_class_routing"]},{"id":"nt_shield_audit::rationalization_rejector","domain":"shield","layer":"l1composite","caps":["anti_pattern_detection","rationalization_rejection","security_audit_guidance"]},{"id":"nt_shield_audit::reasoning_trace_guard","domain":"shield","layer":"l1composite","caps":["strip","leak_scan"]},{"id":"nt_shield_audit::validate_phase","domain":"shield","layer":"l2orchestrator","caps":["dual_path_verification","adversarial_validation","finding_consolidation"]},{"id":"nt_shield_sandbox::credential_vault_injection","domain":"shield","layer":"l2orchestrator","caps":["凭据注入","env注入","AES256","secret隔离"]},{"id":"nt_shield_sandbox::device_sandbox","domain":"shield","layer":"l1composite","caps":["device_sandbox"]},{"id":"nt_shield_sandbox::egress_control","domain":"shield","layer":"l1composite","caps":["egress_policy","trust_boundary"]},{"id":"nt_shield_sentry::untrusted_data_fence","domain":"shield","layer":"l1composite","caps":["untrusted_data_fence","nonce_delim"]},{"id":"nt_shield_stealth_net::proxy_pool","domain":"shield","layer":"l1composite","caps":["proxy_pool","proxy_selection","proxy_self_healing"]},{"id":"nt_shield_traffic::tls_fingerprint","domain":"shield","layer":"l1composite","caps":["tls_fingerprint"]},{"id":"nt_skills::read","domain":"io","layer":"l1composite","caps":["skills.read"]},{"id":"nt_world::agent_reach","domain":"world","layer":"l3domainservice","caps":["agent_internet_access","zero_api_fee_reach"]},{"id":"nt_world::dsh_explore","domain":"world","layer":"l3domainservice","caps":["research_corpus_explore","cordis_search"]},{"id":"nt_world::monitor","domain":"world","layer":"l3domainservice","caps":["site_change_detect","fts5_index"]},{"id":"nt_world::myip","domain":"world","layer":"l3domainservice","caps":["ip_probe_self","ip_probe_target","asn_lookup"]},{"id":"nt_world::ods","domain":"world","layer":"l3domainservice","caps":["ods_parse","doc_system"]},{"id":"nt_world::osint::ad_graph","domain":"world","layer":"l1composite","caps":["world.osint.ad_graph","world.attack_path_analysis"]},{"id":"nt_world::osint::automation","domain":"world","layer":"l1composite","caps":["world.osint.automation","world.recon_engine"]},{"id":"nt_world::osint::harvest","domain":"world","layer":"l1composite","caps":["world.osint.harvest","world.subdomain_email_harvest"]},{"id":"nt_world::osint::social_search","domain":"world","layer":"l1composite","caps":["world.osint.social_search","world.social_platform_enum"]},{"id":"nt_world::osint_arsenal","domain":"world","layer":"l3domainservice","caps":["osint_source_index","osint_category_search","intel_source_catalog"]},{"id":"nt_world::pindo","domain":"world","layer":"l3domainservice","caps":["pindo_monitor","quote_detect"]},{"id":"nt_world::rag_pipeline","domain":"world","layer":"l1composite","caps":["world.rag_pipeline","world.document_chunk_vector"]},{"id":"nt_world::temporal_kg","domain":"world","layer":"l1composite","caps":["world.temporal_kg","world.temporal_reasoning"]},{"id":"nt_world::watercrawl","domain":"world","layer":"l3domainservice","caps":["web_crawl","content_extract"]},{"id":"nt_world_absorber::api_registry_meta","domain":"world","layer":"l2orchestrator","caps":["api_registry_schema","discovery_seed","g30"]},{"id":"nt_world_absorber::constrained_selection","domain":"world","layer":"l1composite","caps":["constrained_selection","self_curriculum","anti_hallucination"]},{"id":"nt_world_absorber::metadata_aggregate","domain":"world","layer":"l2orchestrator","caps":["metadata_aggregate"]},{"id":"nt_world_absorber::unified_absorber","domain":"world","layer":"l1composite","caps":["unified_absorption","webpage_report"]},{"id":"nt_world_browse_auto::agentic_browse","domain":"world","layer":"l1composite","caps":["agentic_browse"]},{"id":"nt_world_code_search::hybrid_symbol_search","domain":"world","layer":"l2orchestrator","caps":["代码语义搜索","symbol索引","ranked_hits","context_bundle"]},{"id":"nt_world_code_search::symbol_index","domain":"world","layer":"l1composite","caps":["symbol_indexing","ranked_hits"]},{"id":"nt_world_crawl::async_resilient","domain":"world","layer":"l1composite","caps":["async_resilient"]},{"id":"nt_world_crawl::dom_extractor","domain":"world","layer":"l1composite","caps":["react_fiber_extraction","dom_scraping","structured_extraction"]},{"id":"nt_world_model::self_world_model","domain":"world","layer":"l1composite","caps":["world_model"]},{"id":"nt_world_osint::sweep_delta","domain":"world","layer":"l1composite","caps":["sweep_delta"]},{"id":"nt_world_scrape::design_token_extractor","domain":"world","layer":"l2orchestrator","caps":["design_token_extraction","g21"]},{"id":"nt_world_scrape::fit_extraction","domain":"world","layer":"l1composite","caps":["fit_markdown"]},{"id":"nt_world_scrape::request_scraper","domain":"world","layer":"l1composite","caps":["request_scraper","browser_scrape"]},{"id":"nt_world_search::ordered_backend_router","domain":"world","layer":"l1composite","caps":["backend_router","fallback","unified_search","evidence_credibility","site_learning_registry"]},{"id":"nt_world_video_pipeline::asset_enricher","domain":"world","layer":"l2orchestrator","caps":["asset_ml_enrichment","dedup","semantic_tags","g20"]},{"id":"nt_world_video_pipeline::checkpoint_resume","domain":"world","layer":"l2orchestrator","caps":["video_chain_checkpoint","resume","p2_8"]},{"id":"nt_world_video_pipeline::media_sniff","domain":"world","layer":"l1composite","caps":["media_sniff"]},{"id":"nt_world_video_pipeline::video_chain_runner","domain":"world","layer":"l1composite","caps":["video_chain_runner","chain_execution"]},{"id":"nt_world_video_pipeline::video_pipeline","domain":"world","layer":"l1composite","caps":["video_pipeline","pipeline_execution","pipeline_output"]},{"id":"nt_world_video_pipeline::video_production_chain","domain":"world","layer":"l2orchestrator","caps":["video_production_chain","script_material_tts_compose_publish","g19"]}],"edges":[["core::nt_core_self::affective_interface","nt_io_digital_human::pipeline"],["healing::predictive_maintenance","nt_repair::diagnostic_chain"],["healing::self_healing","nt_repair::diagnostic_chain"],["nt_act::tdd_vertical_slices","nt_core_self::multi_signal_eval"],["nt_act_code::yagni_ladder","nt_mind_autofixer::healer_registry"],["nt_act_orchestrator::harness_scaffold","nt_mind_eval_harness::ap_acc_compliance_gate"],["nt_agent_mcp_gateway::governed_mcp","nt_agent_orchestrator::arbiter_mediation"],["nt_agent_mcp_gateway::governed_mcp","nt_io_output_style::output_governor"],["nt_agent_orchestrator::expert_team_diff","nt_mind_autofixer::gauntlet_gate"],["nt_core::multi_agent","nt_core::multi_agent::coordinator"],["nt_core::multi_agent","nt_core::multi_agent::graph_orch"],["nt_core_gwt::mode_router","nt_core_parallel::atomic_decomposition"],["nt_core_gwt::mode_router","nt_mind_skill_engine::flow_router"],["nt_core_hcube::latent_recurrent","nt_core_parallel::staged_shared_context"],["nt_core_parallel::atomic_decomposition","nt_core_parallel::intent_isolation"],["nt_core_retrieval::code_graph_mcp","nt_world_code_search::symbol_index"],["nt_core_self::domain_modeling_discipline","nt_core_self::multi_signal_eval"],["nt_governance::skill_validator","nt_mind_skill_engine::skill_quality_gate"],["nt_io::architecture_templates","nt_io::stencil_registry"],["nt_io::architecture_templates","nt_io::template_library"],["nt_io::document_exporter","nt_io::plantuml_emitter"],["nt_io::plantuml_emitter","nt_io::stencil_registry"],["nt_io::plugin_marketplace","nt_io::skill_invocation_protocol"],["nt_io_hotreload::revertible_effects","nt_shield_sandbox::credential_vault_injection"],["nt_io_mail","nt_io_messaging::EmailProvider"],["nt_io_multimodal_transform::cpu_tts","nt_world_video_pipeline::video_production_chain"],["nt_io_multimodal_transform::intent_aware_vision","nt_io_multimodal_transform::vision_preprocess"],["nt_io_provider::expert_cache_pin_prefetch","nt_io_provider::response_cache"],["nt_io_provider::market_re_evaluation_daemon","nt_mind_background_loop::loop_ready_scoring"],["nt_memory::add_only_writes","nt_memory::entity_linking"],["nt_memory::admission_control","nt_memory::consolidation"],["nt_memory::consolidation","nt_memory::distillation"],["nt_memory_historian::temporal_context_graph","nt_memory_kb::single_file_memory"],["nt_memory_historian::temporal_context_graph","nt_memory_kb::temporal_audit_ledger"],["nt_memory_kb::experience_triplet_pool","nt_memory_kb::guard_mutation"],["nt_memory_kb::guard_mutation","nt_memory_kb::retrieval_self_evolution"],["nt_memory_kb::kv_cache_memory","nt_memory_kb::retrieval_self_evolution"],["nt_memory_kb::kv_cache_memory","nt_memory_knowledge_graph::experience_memory"],["nt_memory_kb::retrieval_matrix","nt_memory_knowledge_graph::audit_memory"],["nt_memory_kb::retrieval_matrix","nt_memory_visibility::visibility_gate"],["nt_memory_kb::signed_provenance","nt_memory_kb::temporal_audit_ledger"],["nt_memory_kb::temporal_audit_ledger","nt_memory_knowledge_graph::experience_memory"],["nt_memory_provenance::signed_provenance","nt_mind_autofixer::gauntlet_gate"],["nt_meta::otel_bridge","nt_meta::otel_bridge::prompt_manager"],["nt_meta::session_replay","nt_meta::session_replay::context_router"],["nt_mind::decision_engine","nt_mind::self_improvement"],["nt_mind::self_improvement","nt_mind::skill_chain"],["nt_mind_autofixer::autofixer","nt_mind_autofixer::healer_registry"],["nt_mind_autofixer::autofixer","nt_mind_repair::skill_improver"],["nt_mind_background_loop::loop_ready_scoring","nt_mind_background_loop::path_denylist_gate"],["nt_mind_background_loop::loop_ready_scoring","nt_mind_eval_harness::ap_acc_compliance_gate"],["nt_mind_background_loop::loop_ready_scoring","nt_mind_evolution_loop::independent_auditor_gate"],["nt_mind_background_loop::loop_ready_scoring","nt_shield_audit::reasoning_trace_guard"],["nt_mind_background_loop::loop_ready_scoring","nt_world_osint::sweep_delta"],["nt_mind_distiller::reversible_distill","nt_mind_distiller::verbalized_sampling"],["nt_mind_eval_harness::ap_acc_compliance_gate","nt_mind_eval_harness::hda_attribution"],["nt_mind_eval_harness::self_verifiable_reward","nt_mind_evolution_loop::rst_flywheel"],["nt_mind_evolution_loop::independent_auditor_gate","nt_mind_guard::mape_validation_gate"],["nt_mind_evolution_loop::meta_harness_opt","nt_mind_evolution_loop::rst_flywheel"],["nt_mind_guard::mape_validation_gate","nt_shield_agentic_scan::poc_verification_gate"],["nt_mind_seal_core::affective_reward_context","nt_mind_skill_engine::phase_boundary_manager"],["nt_mind_skill_engine::complementarity_attribution","nt_mind_skill_engine::progressive_disclosure"],["nt_mind_skill_engine::complementarity_attribution","nt_mind_skill_engine::prompt_assets"],["nt_mind_skill_engine::complementarity_attribution","nt_mind_skill_engine::skill_quality_gate"],["nt_mind_skill_engine::flow_router","nt_mind_skill_engine::progressive_disclosure"],["nt_mind_skill_engine::progressive_disclosure","nt_mind_skill_engine::skill_quality_gate"],["nt_shield_agentic_scan::poc_verification_gate","nt_shield_traffic::tls_fingerprint"],["nt_shield_approval::confirmation_gate","nt_shield_sandbox::egress_control"],["nt_shield_audit::attack_class_registry","nt_shield_audit::hunt_phase"],["nt_shield_audit::attack_class_registry","nt_shield_audit::reasoning_trace_guard"],["nt_shield_audit::hunt_phase","nt_shield_audit::reasoning_trace_guard"],["nt_shield_audit::hunt_phase","nt_shield_audit::validate_phase"],["nt_shield_audit::rationalization_rejector","nt_shield_audit::reasoning_trace_guard"],["nt_shield_audit::reasoning_trace_guard","nt_shield_audit::validate_phase"],["nt_shield_sandbox::credential_vault_injection","nt_shield_sandbox::device_sandbox"],["nt_shield_stealth_net::proxy_pool","nt_shield_traffic::tls_fingerprint"],["nt_world_absorber::api_registry_meta","nt_world_absorber::metadata_aggregate"],["nt_world_absorber::api_registry_meta","nt_world_absorber::unified_absorber"],["nt_world_absorber::api_registry_meta","nt_world_crawl::async_resilient"],["nt_world_browse_auto::agentic_browse","nt_world_code_search::hybrid_symbol_search"],["nt_world_scrape::design_token_extractor","nt_world_scrape::fit_extraction"],["nt_world_scrape::design_token_extractor","nt_world_scrape::request_scraper"],["nt_world_video_pipeline::asset_enricher","nt_world_video_pipeline::media_sniff"],["nt_world_video_pipeline::asset_enricher","nt_world_video_pipeline::video_pipeline"],["nt_world_video_pipeline::asset_enricher","nt_world_video_pipeline::video_production_chain"],["nt_world_video_pipeline::checkpoint_resume","nt_world_video_pipeline::video_production_chain"],["nt_world_video_pipeline::video_chain_runner","nt_world_video_pipeline::video_production_chain"]]};
+
+const DOMAIN_XIANG = {
+  core:'black',   /* 紫微在极, 同归北维 (memory) */
+  mind:'azure',   /* 东维 · evolution */
+  act:'vermilion',/* 南维 · attention */
+  io:'vermilion',
+  memory:'black',
+  world:'white',
+  shield:'white',
+  repair:'azure',
+  /* registry families that sit beside the eight code galaxies (tools/build_galaxy.py) */
+  file_ability:'vermilion',
+  meta:'azure',
+  governance:'black',
+  nexus:'black',
+  neobot:'vermilion'
+};
+
+/* 4. THREE.JS setup */
+const canvas = document.getElementById('galaxy-3d');
+const wrapper = document.getElementById('starmap');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(wrapper.clientWidth, wrapper.clientHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x020108, 0.004);
+scene.add(new THREE.AmbientLight(0xffd9b8, 0.55));
+const keyLight = new THREE.DirectionalLight(0xfff1da, 1.4); keyLight.position.set(50, 120, 60); scene.add(keyLight);
+const rimLight = new THREE.DirectionalLight(0x1fd0ff, 0.55); rimLight.position.set(-90, -30, -70); scene.add(rimLight);
+const camera = new THREE.PerspectiveCamera(52, wrapper.clientWidth/wrapper.clientHeight, 0.1, 400);
+camera.position.set(0, 48, 64);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.07;
+controls.autoRotate = !prefersReduced;
+controls.autoRotateSpeed = 0.6;
+controls.minDistance = 30;
+controls.maxDistance = 190;
+controls.enablePan = false;
+controls.enableZoom = false;
+controls.minPolarAngle = 0.05;
+controls.maxPolarAngle = Math.PI - 0.05;
+
+/* 鼠标滚轮: 保持页面正常上下滚动, 同时缩放星图相机 */
+renderer.domElement.addEventListener('wheel', e=>{
+  const f = 1 - e.deltaY*0.0009;
+  const d = camera.position.length();
+  const nd = Math.max(controls.minDistance, Math.min(controls.maxDistance, d*f));
+  camera.position.multiplyScalar(nd/d);
+}, {passive:true});
+
+const galaxyGroup = new THREE.Group();
+scene.add(galaxyGroup);
+
+const nodeById = {};
+const meshToNode = new Map();
+
+/* 4 维度定义: 按四象聚簇, 每维纳入对应域 */
+/* capability overview — counts computed from GALAXY, never hardcoded */
+(function renderCapabilities(){
+  const grid = document.getElementById('cap-grid');
+  if(!grid) return;
+  const LABEL = {core:'NT-CORE',mind:'NT-MIND',memory:'NT-MEMORY',world:'NT-WORLD',
+                 act:'NT-ACT',io:'NT-IO',shield:'NT-SHIELD',repair:'NT-REPAIR'};
+  const DESC = {
+    core:'意识核心 · 推理 · 策略 · 审计', mind:'进化 · 吸收 · 自检 · 技能',
+    memory:'KB · VSA · 证据 · 检索', world:'感知 · 抓取 · 世界模型',
+    act:'执行 · 沙箱 · MCP · 多智能体', io:'网关 · 多模态 · 会话',
+    shield:'安全 · 越狱检测 · 策略执行', repair:'因果追溯 · 自愈'
+  };
+  const by = {};
+  GALAXY.nodes.forEach(n=>{(by[n.domain]=by[n.domain]||[]).push(n)});
+  const tN = document.getElementById('t-nodes'), tL = document.getElementById('t-links');
+  if(tN) tN.textContent = GALAXY.nodes.length;
+  if(tL) tL.textContent = GALAXY.edges.length;
+  grid.innerHTML = Object.keys(LABEL).filter(d=>by[d]).map(d=>{
+    const nodes = by[d];
+    const tags = nodes.reduce((a,n)=>a + (n.caps||[]).length, 0);
+    const sample = [...new Set(nodes.flatMap(n=>n.caps||[]))].slice(0,3)
+      .map(c=>'<span class="cap-tag">'+c+'</span>').join('');
+    return '<article class="cap-card"><header><b>'+LABEL[d]+'</b><span>'+nodes.length+' 模块 · '+tags+' 能力</span></header>'+
+           '<p>'+DESC[d]+'</p><div class="cap-tags">'+sample+'</div></article>';
+  }).join('');
+})();
+
+const coreYardNodes = GALAXY.nodes.filter(n=>n.domain==='core').slice(0,10);
+const inYard = new Set(coreYardNodes.map(n=>n.id));
+const DIMENSIONS = DIM_ORDER.map(key=>{
+  const nodes = GALAXY.nodes.filter(n=>!inYard.has(n.id) && DOMAIN_XIANG[n.domain]===key);
+  return { key, meta:XIANG[key], angle:DIM_ANGLES[key], nodes, count:nodes.length, domains:[...new Set(nodes.map(n=>n.domain))] };
+});
+
+/* 意识核心 = ConsciousnessTree at center */
+const core = { data:{ id:'core::consciousness_core', domain:'core', caps:['consciousness_core','phi','coherence'] } };
+{
+  const pos = new THREE.Vector3(0, 0, 0);
+  const geo = new THREE.SphereGeometry(2.4, 40, 40);
+  const mat = new THREE.MeshPhongMaterial({ color:0xffd76a, transparent:true, opacity:0.92, specular:new THREE.Color(0xffffff), shininess:180, emissive:new THREE.Color(0x3a2500) });
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.position.copy(pos);
+  galaxyGroup.add(mesh);
+  const halo = new THREE.Mesh(new THREE.SphereGeometry(4.4, 28, 28),
+    new THREE.MeshBasicMaterial({ color:0xffd76a, transparent:true, opacity:0.1 }));
+  halo.position.copy(pos); galaxyGroup.add(halo);
+  core.mesh = mesh; core.pos = pos; core.ring = null; core.halo = halo;
+  meshToNode.set(mesh, { type:'core', rec:{ data:core.data, domain:'core', mesh, isCore:true } });
+  meshToNode.set(halo, { type:'core', rec:{ data:core.data, domain:'core', mesh:halo, isCore:true } });
+}
+
+/* 意识核心内垣: 10 个关键基础节点紧贴核心 */
+coreYardNodes.forEach((n,i)=>{
+  const color = new THREE.Color(DOMAIN_META.core.color);
+  const a0 = i/coreYardNodes.length*Math.PI*2;
+  const r = 7.6 + (i%2)*2.0;
+  const yOff = (i%2===0?1:-1)*(0.5+(i%2)*0.4);
+  const size = 0.3;
+  const mesh = new THREE.Mesh(new THREE.SphereGeometry(size,16,16),
+    new THREE.MeshLambertMaterial({ map:makeBeanTexture(color, i+7), color:0xffffff, transparent:true, opacity:0.85, emissive:color.clone().multiplyScalar(0.1), emissiveIntensity:0.3 }));
+  galaxyGroup.add(mesh);
+  const rec = { mesh, data:n, domain:n.domain, xiangKey:DOMAIN_XIANG[n.domain], dimKey:DOMAIN_XIANG[n.domain], orbit:{ a0, r, yOff, sp:0.02+ (i%5)*0.004 } };
+  mesh.position.set(Math.cos(a0)*r, yOff, Math.sin(a0)*r);
+  nodeById[n.id]=rec;
+  meshToNode.set(mesh,{type:'node',rec});
+});
+
+const layerSprites = [];
+
+/* 核心层级: L0 意识核心域 外环 */
+{
+  const pts = [];
+  for(let k=0;k<=48;k++){ const a=k/48*Math.PI*2; pts.push(new THREE.Vector3(Math.cos(a)*6.2, 0, Math.sin(a)*6.2)); }
+  const ring = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),
+    new THREE.LineBasicMaterial({ color:0xffd76a, transparent:true, opacity:0.3 }));
+  galaxyGroup.add(ring);
+  const lb = makeLayerSprite(()=>T('l0.label'));
+  layerSprites.push({ spr:lb, getText:()=>T('l0.label') });
+  lb.position.set(6.2*1.45, 0.4, 0);
+  galaxyGroup.add(lb);
+}
+
+/* 4 维度: 每维一条轴光线 + 中心光晕 + 节点星云 (无扇区壳) */
+function layerTex(txt){
+  const c = document.createElement('canvas'); c.width=384; c.height=64;
+  const x = c.getContext('2d');
+  x.clearRect(0,0,384,64);
+  x.textAlign='center'; x.textBaseline='middle';
+  x.font='700 34px "Noto Serif SC","PingFang SC",sans-serif';
+  x.fillStyle='#c9d0e8';
+  x.fillText(typeof txt==='function' ? txt() : txt,192,32);
+  const tex = new THREE.CanvasTexture(c);
+  tex.generateMipmaps=false; tex.minFilter=THREE.LinearFilter; tex.magFilter=THREE.LinearFilter;
+  return tex;
+}
+function makeLayerSprite(txt){
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({map:layerTex(txt), transparent:true, depthWrite:false}));
+  sp.scale.set(4.2,0.7,1);
+  return sp;
+}
+function evoLabelTexture(s){
+  const cvs = document.createElement('canvas'); cvs.width=640; cvs.height=180;
+  const ctx = cvs.getContext('2d');
+  ctx.clearRect(0,0,640,180);
+  ctx.beginPath(); ctx.roundRect(16,18,608,144,26); ctx.fillStyle='rgba(8,6,20,0.8)'; ctx.fill();
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.shadowColor='transparent'; ctx.shadowBlur=0;
+  ctx.font='700 72px "Noto Serif SC","PingFang SC",serif';
+  ctx.fillStyle=DOMAIN_META[s.domain].color;
+  ctx.fillText(lang==='zh' ? s.zh+' · '+s.t : s.t+' · '+s.zh, 320, 92);
+  const tex = new THREE.CanvasTexture(cvs);
+  tex.generateMipmaps = false; tex.minFilter = THREE.LinearFilter; tex.magFilter = THREE.LinearFilter;
+  return tex;
+}
+function refreshSprites(){
+  layerSprites.forEach(({spr,getText})=>{
+    if(spr.material.map) spr.material.map.dispose();
+    spr.material.map = layerTex(getText);
+    spr.material.needsUpdate = true;
+  });
+  evoNodes.forEach(rec=>{
+    const s = EVO_STEPS[rec.step];
+    if(rec.spr.material.map) rec.spr.material.map.dispose();
+    rec.spr.material.map = evoLabelTexture(s);
+    rec.spr.material.needsUpdate = true;
+  });
+  cstTagEls.forEach(({el,dm})=>{ el.innerHTML = cstTagHTML(dm); });
+}
+
+/* 糖豆星球纹理: 哑光糖衣 + 深浅颗粒 + 暖高光, 每颗星球独立 speckle */
+function makeBeanTexture(hex, seed){
+  const c = document.createElement('canvas'); c.width=128; c.height=128;
+  const x = c.getContext('2d');
+  const col = new THREE.Color(hex);
+  col.offsetHSL(((seed%7)-3)*0.004, ((seed%5)-2)*0.02, ((seed%9)-4)*0.02);
+  const hi = col.clone().multiplyScalar(1.42), mid = col.clone(), lo = col.clone().multiplyScalar(0.58);
+  const g = x.createRadialGradient(46,40,4, 64,64,70);
+  g.addColorStop(0, hi.getStyle());
+  g.addColorStop(0.42, mid.getStyle());
+  g.addColorStop(1, lo.getStyle());
+  x.fillStyle = g; x.fillRect(0,0,128,128);
+  let rnd = seed*9301 + 49297;
+  for(let i=0;i<26;i++){
+    rnd = (rnd*233280)%100000; const a = rnd/100000*Math.PI*2;
+    rnd = (rnd*233280)%100000; const d = rnd/100000*56;
+    rnd = (rnd*233280)%100000; const pr = rnd/100000*2.6+1;
+    const px = 64+Math.cos(a)*d, py = 64+Math.sin(a)*d;
+    x.beginPath(); x.arc(px,py,pr,0,Math.PI*2);
+    rnd = (rnd*233280)%100000;
+    x.fillStyle = rnd>50000 ? 'rgba(255,255,255,0.20)' : 'rgba(0,0,0,0.14)';
+    x.fill();
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.anisotropy = 2;
+  return tex;
+}
+const capMeshes = [];
+const DIM_R = 38;      /* 维度中心半径 */
+const DIM_H = { black:13, azure:-13, vermilion:13, white:-13 };  /* 立体鞍形高度差 */
+DIMENSIONS.forEach((dm, di)=>{
+  const cA = dm.angle;
+  dm.center = new THREE.Vector3(DIM_R*Math.cos(cA), DIM_H[dm.key]||0, DIM_R*Math.sin(cA));
+  dm.ci = di;
+
+  /* 轴光束: 核心 → 维度中心的 3D 弧线 + 流动电流 */
+  const ctrl = new THREE.Vector3(0, dm.center.y*0.5, 0).lerpVectors(new THREE.Vector3(0,0,0), dm.center.clone(), 0.5);
+  dm.axCurve = new THREE.QuadraticBezierCurve3(new THREE.Vector3(0,0,0), ctrl, dm.center.clone());
+  dm.axis = new THREE.Line(new THREE.BufferGeometry().setFromPoints(dm.axCurve.getPoints(40)),
+    new THREE.LineBasicMaterial({ color:new THREE.Color(dm.meta.color), transparent:true, opacity:0.18 }));
+  galaxyGroup.add(dm.axis);
+  const flow = new THREE.Mesh(new THREE.SphereGeometry(0.22, 8, 8),
+    new THREE.MeshBasicMaterial({ color:new THREE.Color(dm.meta.color), transparent:true, opacity:0.95 }));
+  galaxyGroup.add(flow);
+  dm.flow = flow; dm.flowT = Math.random(); dm.flowSp = 0.05+Math.random()*0.02;
+
+  /* 维度中心光晕 */
+  dm.glow = new THREE.Mesh(new THREE.SphereGeometry(1.1, 20, 20),
+    new THREE.MeshBasicMaterial({ color:new THREE.Color(dm.meta.color), transparent:true, opacity:0.4 }));
+  dm.glow.position.copy(dm.center); galaxyGroup.add(dm.glow);
+  const ghalo = new THREE.Mesh(new THREE.SphereGeometry(3.0, 18, 18),
+    new THREE.MeshBasicMaterial({ color:new THREE.Color(dm.meta.color), transparent:true, opacity:0.07 }));
+  ghalo.position.copy(dm.center); galaxyGroup.add(ghalo);
+  meshToNode.set(dm.glow, { type:'dimension', dm });
+  meshToNode.set(ghalo,  { type:'dimension', dm });
+
+  /* 维度内节点: 以维度中心为核的 3D 同心分壳星云 (L3内/L2中/L1外) */
+  const SHELLS = [
+    { lyr:'l3domainservice', r0:2.0, r1:4.8, o:0.95, s:0.58 },
+    { lyr:'l2orchestrator',  r0:6.2, r1:9.6, o:0.8,  s:0.44 },
+    { lyr:'l1composite',     r0:11.2, r1:13.8, o:0.6, s:0.3 }
+  ];
+  dm.nodes.forEach((n, idx)=>{
+    const meta = DOMAIN_META[n.domain] || { color:'#ffffff' };
+    const nodeColor = new THREE.Color(meta.color);
+    const sh = SHELLS.find(s=>s.lyr===n.layer) || SHELLS[2];
+    const rho = sh.r0 + Math.random()*(sh.r1-sh.r0);
+    const th = Math.random()*Math.PI*2;
+    const ph = Math.acos(2*Math.random()-1);
+    const base = dm.center.clone().add(new THREE.Vector3(
+      rho*Math.sin(ph)*Math.cos(th),
+      rho*Math.cos(ph)*0.8,
+      rho*Math.sin(ph)*Math.sin(th)));
+    const rr = 0.9 + Math.random()*1.2;
+    const a0 = Math.random()*Math.PI*2;
+    const fx = DOMAIN_FX[n.domain] || DOMAIN_FX.core;
+    const beanTex = makeBeanTexture(nodeColor, hashStr(n.id));
+    const mesh = new THREE.Mesh(new THREE.SphereGeometry(sh.s,22,22),
+      new THREE.MeshLambertMaterial({ map:beanTex, color:0xffffff, transparent:true, opacity:sh.o, emissive:nodeColor.clone().multiplyScalar(0.16), emissiveIntensity:0.3 }));
+    galaxyGroup.add(mesh);
+    const rec = { mesh, halo:null, data:n, domain:n.domain, xiangKey:DOMAIN_XIANG[n.domain], dimKey:dm.key, fx,
+      orbit:{ host:base.clone(), rr, a0, yJ:0, sp:0.04*fx.o+Math.random()*0.05 } };
+    mesh.position.copy(base);
+    capMeshes.push(rec);
+    nodeById[n.id]=rec;
+    meshToNode.set(mesh,{type:'node',rec});
+  });
+  /* 层级壳环: L3内 / L2中 / L1外 三层同心轨道 + 层级标签 (按维度色系着染) */
+  const shellRings = [
+    { r:3.4, o:0.5 },
+    { r:7.9, o:0.34 },
+    { r:12.5, o:0.22 }
+  ];
+  dm.shells = [];
+  shellRings.forEach((sr, si)=>{
+    const pts = [];
+    for(let k=0;k<=48;k++){ const a=k/48*Math.PI*2; pts.push(new THREE.Vector3(dm.center.x+Math.cos(a)*sr.r, dm.center.y, dm.center.z+Math.sin(a)*sr.r)); }
+    const ring = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),
+      new THREE.LineBasicMaterial({ color:new THREE.Color(dm.meta.color), transparent:true, opacity:sr.o }));
+    galaxyGroup.add(ring);
+    dm.shells.push(ring);
+    const getText = ()=> L() ? ['L3 · 领域服务','L2 · 编排器','L1 · 复合'][si] : ['L3 · Domain Service','L2 · Orchestrator','L1 · Composite'][si];
+    const lb = makeLayerSprite(getText);
+    layerSprites.push({ spr:lb, getText });
+    const la = si*0.9 + dm.ci*0.8;
+    lb.position.set(dm.center.x+Math.cos(la)*sr.r*1.45, dm.center.y+0.4, dm.center.z+Math.sin(la)*sr.r*1.45);
+    galaxyGroup.add(lb);
+  });
+});
+
+/* 5. 进化链环 — 7 步围绕核心, 电流沿环流动 (融合进化链进星图) */
+const EVO_STEPS = [
+  { n:'01', t:'Perceive',  zh:'感知', domain:'world'  },
+  { n:'02', t:'Represent', zh:'表征', domain:'memory' },
+  { n:'03', t:'Reason',    zh:'思辨', domain:'core'   },
+  { n:'04', t:'Act',       zh:'行动', domain:'act'    },
+  { n:'05', t:'Evolve',    zh:'进化', domain:'mind'   },
+  { n:'06', t:'Guard',     zh:'守卫', domain:'shield' },
+  { n:'07', t:'Interface', zh:'呈现', domain:'io'     }
+];
+const EVO_R = 18;
+const EVO_TILT = 1.05;              /* 环面绕 X 轴倾斜 → 立体电流环 */
+const ET_S = Math.sin(EVO_TILT), ET_C = Math.cos(EVO_TILT);
+function evoPos(a){
+  return new THREE.Vector3(EVO_R*Math.cos(a), EVO_R*Math.sin(a)*ET_S, EVO_R*Math.sin(a)*ET_C);
+}
+const evoNodes = [];
+const evoCurrents = [];
+const loopCurrents = [];
+const serveCurrents = [];
+const absorbCurrents = [];
+let evoRingMat = null;
+{
+  /* 立体环轨道 (倾斜圆环) */
+  const ringPts = Array.from({length:129},(_,k)=>evoPos(k/128*Math.PI*2));
+  const ring = new THREE.Line(new THREE.BufferGeometry().setFromPoints(ringPts),
+    new THREE.LineBasicMaterial({ color:0xa8c0ff, transparent:true, opacity:0.32 }));
+  evoRingMat = ring.material;
+  galaxyGroup.add(ring);
+  /* 沿环连续流动的电流流 → 自动循环可视化 */
+  for(let i=0;i<22;i++){
+    const p = new THREE.Mesh(new THREE.SphereGeometry(0.15,8,8),
+      new THREE.MeshBasicMaterial({ color:0x1fd0ff, transparent:true, opacity:0.85 }));
+    galaxyGroup.add(p);
+    loopCurrents.push({ p, base:i/22*Math.PI*2, sp:0.2+(i%3)*0.05 });
+  }
+}
+EVO_STEPS.forEach((s, i)=>{
+  const a = i/EVO_STEPS.length*Math.PI*2;
+  const pos = evoPos(a);
+  const dir = pos.clone().normalize();
+  const col = new THREE.Color(DOMAIN_META[s.domain].color);
+  const mesh = new THREE.Mesh(new THREE.SphereGeometry(1.15, 20, 20),
+    new THREE.MeshPhongMaterial({ color:col.clone().multiplyScalar(0.92), transparent:true, opacity:0.9, specular:new THREE.Color(0xffffff), shininess:160, emissive:col.clone().multiplyScalar(0.12) }));
+  mesh.position.copy(pos); galaxyGroup.add(mesh);
+  /* 名称标签: 深底圆角卡 + 大字号高对比 (无辉光) */
+  const spr = new THREE.Sprite(new THREE.SpriteMaterial({map:evoLabelTexture(s), transparent:true, depthWrite:false}));
+  spr.scale.set(7.4, 2.08, 1);
+  spr.position.copy(pos).addScaledVector(dir, 4.4);
+  galaxyGroup.add(spr);
+  const rec = { data:{ id:'evo::'+s.domain, domain:s.domain, caps:[s.t] }, mesh, halo:null, spr, domain:s.domain, pos, step:i };
+  evoNodes.push(rec);
+  meshToNode.set(mesh, { type:'evo', rec });
+  /* 环上电流粒子: 步 i → 步 i+1 */
+  const c0 = a;
+  const c1 = (i+1)/EVO_STEPS.length*Math.PI*2;
+  const p = new THREE.Mesh(new THREE.SphereGeometry(0.3, 10, 10),
+    new THREE.MeshBasicMaterial({color:col, transparent:true, opacity:0.95}));
+  galaxyGroup.add(p);
+  evoCurrents.push({ p, a0:c0, a1:c1, t:Math.random(), sp:0.05+Math.random()*0.05 });
+  /* 服务意识核心: 步 → 核心 金色电流束 (循环为谁服务) */
+  const sCtrl = new THREE.Vector3(pos.x*0.45, pos.y*0.55, pos.z*0.45);
+  const sCurve = new THREE.QuadraticBezierCurve3(pos, sCtrl, new THREE.Vector3(0,0,0));
+  const sLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints(sCurve.getPoints(20)),
+    new THREE.LineBasicMaterial({ color:0xffd76a, transparent:true, opacity:0.13 }));
+  galaxyGroup.add(sLine);
+  const sp = new THREE.Mesh(new THREE.SphereGeometry(0.18,8,8),
+    new THREE.MeshBasicMaterial({ color:0xffd76a, transparent:true, opacity:0.95 }));
+  galaxyGroup.add(sp);
+  serveCurrents.push({ curve:sCurve, p:sp, t:Math.random(), spd:0.07+Math.random()*0.05 });
+  /* 吸收外部知识: 外层虚空 → 步 青色电流束 (循环吸收谁) */
+  const outer = pos.clone().normalize().multiplyScalar(29+Math.random()*6).add(new THREE.Vector3(0,4,0));
+  const aCtrl = pos.clone().add(new THREE.Vector3((Math.random()-0.5)*10, 6, (Math.random()-0.5)*10));
+  const aCurve = new THREE.QuadraticBezierCurve3(outer, aCtrl, pos);
+  const aLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints(aCurve.getPoints(20)),
+    new THREE.LineBasicMaterial({ color:0x1fd0ff, transparent:true, opacity:0.1 }));
+  galaxyGroup.add(aLine);
+  const ap = new THREE.Mesh(new THREE.SphereGeometry(0.15,8,8),
+    new THREE.MeshBasicMaterial({ color:0x1fd0ff, transparent:true, opacity:0.9 }));
+  galaxyGroup.add(ap);
+  absorbCurrents.push({ curve:aCurve, p:ap, t:Math.random(), spd:0.09+Math.random()*0.06 });
+});
+
+/* 6. links (curved) + 电流粒子沿链流动 */
+const linkObjects = [];
+GALAXY.edges.forEach((e, li)=>{
+  const a = nodeById[e[0]], b = nodeById[e[1]];
+  if(!a || !b) return;
+  const curve = new THREE.QuadraticBezierCurve3(
+    a.mesh.position.clone(),
+    a.mesh.position.clone().add(b.mesh.position.clone()).multiplyScalar(0.5).add(new THREE.Vector3((Math.random()-0.5)*9, 5+(Math.random()-0.5)*7, (Math.random()-0.5)*9)),
+    b.mesh.position.clone());
+  const pts = curve.getPoints(24);
+  const col = new THREE.Color(DOMAIN_META[a.domain].color);
+  const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),
+    new THREE.LineBasicMaterial({color:col, transparent:true, opacity:0.12}));
+  galaxyGroup.add(line);
+  /* 电流粒子沿曲线流动 */
+  const cur = new THREE.Mesh(new THREE.SphereGeometry(0.2, 8, 8),
+    new THREE.MeshBasicMaterial({color:col, transparent:true, opacity:0.9}));
+  galaxyGroup.add(cur);
+  linkObjects.push({ line, curve, a, b, color:col, control:new THREE.Vector3((Math.random()-0.5)*9, 5+(Math.random()-0.5)*7, (Math.random()-0.5)*9), cur, t:Math.random(), sp:0.10+Math.random()*0.12 });
+});
+
+/* 链路几何重建 (拖拽/复位时) */
+function rebuildLinksSet(set){
+  linkObjects.forEach(l=>{
+    if(!set.has(l.a) && !set.has(l.b)) return;
+    l.curve = new THREE.QuadraticBezierCurve3(
+      l.a.mesh.position.clone(),
+      l.a.mesh.position.clone().add(l.b.mesh.position.clone()).multiplyScalar(0.5).add(l.control.clone()),
+      l.b.mesh.position.clone());
+    l.line.geometry.setFromPoints(l.curve.getPoints(24));
+    l.cur.position.copy(l.curve.getPoint(l.t));
+  });
+}
+
+/* 拖拽涟漪 */
+const dragRipple = new THREE.Mesh(new THREE.RingGeometry(0.55, 0.72, 32),
+  new THREE.MeshBasicMaterial({ color:0x7fe8ff, transparent:true, opacity:0, side:THREE.DoubleSide, depthWrite:false }));
+dragRipple.rotation.x = -Math.PI/2; dragRipple.visible = false;
+galaxyGroup.add(dragRipple);
+
+/* 7. 维度聚焦 — 聚焦某维度时点亮该维星云 */
+let focusDim = null;
+function applyDim(){
+  if(!focusDim){
+    capMeshes.forEach(r=>{
+      const base = r.data.layer==='l3domainservice'?1.9:r.data.layer==='l2orchestrator'?1.5:1.15;
+      r.mesh.scale.setScalar(base);
+      r.mesh.material.opacity = 1;
+      r.mesh.material.color.set(0xffffff);
+      if(r.halo) r.halo.material.opacity = 0.08;
+    });
+    linkObjects.forEach(l=>{
+      l.line.material.opacity = 0.12;
+      l.line.material.color.copy(DOMAIN_META[l.a.domain].color);
+    });
+    DIMENSIONS.forEach(dm=>{
+      dm.glow.material.opacity = 0.55;
+      dm.axis.material.opacity = 0.22;
+    });
+    return;
+  }
+  DIMENSIONS.forEach(dm=>{
+    const on = (dm.key===focusDim);
+    dm.glow.material.opacity = on?0.95:0.12;
+    dm.axis.material.opacity = on?0.6:0.06;
+  });
+  capMeshes.forEach(r=>{
+    const hit = (r.dimKey===focusDim);
+    const base = r.data.layer==='l3domainservice'?1.9:r.data.layer==='l2orchestrator'?1.5:1.15;
+    if(hit){ r.mesh.scale.setScalar(base*1.4); r.mesh.material.color.set('#ffffff'); }
+    else { r.mesh.scale.setScalar(base*0.55); r.mesh.material.opacity = 0.15; r.mesh.material.transparent = true; }
+  });
+  linkObjects.forEach(l=>{
+    const hit = (l.a.dimKey===focusDim)||(l.b.dimKey===focusDim);
+    l.line.material.opacity = hit?0.5:0.05;
+    l.line.material.color.copy(hit?new THREE.Color(DIMENSIONS.find(d=>d.key===focusDim).meta.color):new THREE.Color(DOMAIN_META[l.a.domain].color));
+  });
+}
+applyDim();
+
+/* 面板聚焦按钮 */
+document.getElementById('detail-panel').addEventListener('click', e=>{
+  const fb = e.target.closest('.dp-focus');
+  if(fb){ focusDim = fb.dataset.d; applyDim(); return; }
+  const ab = e.target.closest('.dp-all');
+  if(ab){ focusDim = null; applyDim(); return; }
+});
+
+/* ═══ 8. TOOLTIP + HOVER ═══ */
+const raycaster = new THREE.Raycaster();
+const pointer = new THREE.Vector2();
+const tooltip = document.getElementById('gtooltip');
+let hoveredMesh = null;
+let hoveredDim = null;
+let dragging = false, dragMoved = false;
+let dragRec = null, dragSet = null, dragBase = null, dragPlane = null, dragStart = null;
+let restoreTimer = null, restoreAnim = null, lastDragSet = null, lastDragOrig = null;
+let rippleT = 0;
+function worldToScreen(v){
+  const p = v.clone().project(camera);
+  return { x:(p.x*0.5+0.5)*wrapper.clientWidth, y:(-p.y*0.5+0.5)*wrapper.clientHeight };
+}
+function showTip(entry, screen){
+  let html='';
+  if(entry.type==='dimension'){
+    const dm = entry.dm;
+    const domains = dm.domains.map(d=>DOMAIN_META[d].label).join(' · ');
+    html = '<div class="gt-title"><span class="gt-domain" style="background:'+dm.meta.color+'22;color:'+dm.meta.color+'">'+(lang==='zh'?dm.meta.zh+'维度':dm.meta.en+' Dimension')+'</span></div>'+
+      '<div class="gt-role">'+domains+'</div>'+
+      '<div class="gt-caps"><span class="gt-cap">'+dm.count+' '+(lang==='zh'?'颗能力星球':'capability planets')+'</span></div>'+
+      '<div class="gt-meta">'+dm.meta.w+' · '+(lang==='zh'?'点击聚焦':'click to focus')+'</div>';
+  } else if(entry.type==='evo'){
+    const s = EVO_STEPS[entry.rec.step];
+    html = '<div class="gt-title"><span class="gt-domain" style="background:'+DOMAIN_META[s.domain].color+'22;color:'+DOMAIN_META[s.domain].color+'">'+DOMAIN_META[s.domain].label+'</span>'+(lang==='zh'?s.zh+' · '+s.t:s.t+' · '+s.zh)+'</div>'+
+      '<div class="gt-role">'+T('tooltip.evoRole')+'</div>'+
+      '<div class="gt-meta">'+T('tooltip.evoMeta')+'</div>';
+  } else {
+    const rec = entry.rec;
+    const meta = DOMAIN_META[rec.domain] || {label:'',color:'#fff'};
+    const caps = rec.data.caps||[];
+    html = '<div class="gt-title"><span class="gt-domain" style="background:'+meta.color+'22;color:'+meta.color+'">'+meta.label+'</span>'+rec.data.id.split('::').pop()+'</div>'+
+      '<div class="gt-caps">'+caps.slice(0,4).map((c,i)=>'<span class="gt-cap'+(i%2?' alt':'')+'">'+c+'</span>').join('')+'</div>'+
+      '<div class="gt-meta">'+rec.data.layer.toUpperCase()+' · '+(lang==='zh'?'属'+XIANG[rec.xiangKey||rec.dimKey].dimZh+'维度':'in '+cap(XIANG[rec.xiangKey||rec.dimKey].dim)+' Dimension')+' · '+rec.data.id+'</div>';
+  }
+  tooltip.innerHTML = html;
+  tooltip.style.left = Math.min(screen.x+16, wrapper.clientWidth-320)+'px';
+  tooltip.style.top = Math.max(screen.y-60, 10)+'px';
+  tooltip.classList.add('show');
+}
+renderer.domElement.addEventListener('pointermove', e=>{
+  const r = wrapper.getBoundingClientRect();
+  pointer.x = ((e.clientX-r.left)/r.width)*2-1;
+  pointer.y = -((e.clientY-r.top)/r.height)*2+1;
+  if(dragging && dragRec && dragPlane){
+    raycaster.setFromCamera(pointer, camera);
+    const q = new THREE.Vector3();
+    if(raycaster.ray.intersectPlane(dragPlane, q)){
+      const dx = q.x-dragStart.x, dy = q.y-dragStart.y, dz = q.z-dragStart.z;
+      if(Math.hypot(dx,dy,dz) > 0.001) dragMoved = true;
+      dragSet.forEach(rec=>{
+        const b = dragBase.get(rec);
+        rec.mesh.position.set(b.x+dx, b.y+dy, b.z+dz);
+        if(rec.orbit) rec.orbit.host = rec.mesh.position.clone();
+        if(rec.halo) rec.halo.position.copy(rec.mesh.position);
+        if(rec.spr){ const dn = rec.mesh.position.clone().normalize(); rec.spr.position.copy(rec.mesh.position).addScaledVector(dn, 4.4); }
+      });
+      rebuildLinksSet(dragSet);
+    }
+    tooltip.classList.remove('show');
+    return;
+  }
+  raycaster.setFromCamera(pointer, camera);
+  const hits = raycaster.intersectObjects(galaxyGroup.children);
+  let found=null;
+  for(const h of hits){ const entry = meshToNode.get(h.object); if(entry){found=entry;break;} }
+  if(hoveredMesh && (!found || (found.rec && hoveredMesh!==found.rec.mesh))){
+    const base = hoveredMesh.userData.baseScale||1;
+    hoveredMesh.userData.springV = 0;
+    hoveredMesh.userData.hoverTarget = base;
+    hoveredMesh.material.color.set(hoveredMesh.userData.baseColor||'#ffffff');
+    hoveredMesh=null; tooltip.classList.remove('show');
+  }
+  if(hoveredDim && !(found && found.type==='dimension')){
+    highlightDim(hoveredDim, false);
+    hoveredDim=null;
+  }
+  if(found){
+    const obj = found.rec?found.rec.mesh:(found.mesh);
+    if(found.type==='dimension'){
+      const dm = found.dm;
+      hoveredDim = dm;
+      highlightDim(dm, true);
+      const screen = worldToScreen(dm.center);
+      showTip(found, screen);
+      return;
+    }
+    if(obj && obj!==hoveredMesh){
+      hoveredMesh=obj;
+      if(obj.userData.baseColor===undefined){
+        obj.userData.baseColor=obj.material.color.getHex();
+        obj.userData.baseScale=obj.scale.x||1;
+      }
+      obj.material.color.set('#ffffff');
+      obj.userData.springV = 0;
+      obj.userData.hoverTarget = (obj.userData.baseScale||1)*1.7;
+    }
+    const screen = found.rec?worldToScreen(found.rec.mesh.position):worldToScreen(found.mesh.position);
+    showTip(found, screen);
+  }
+});
+
+/* ═══ 9. CLICK → DETAIL PANEL ═══ */
+const panel = document.getElementById('detail-panel');
+const dpIcon = document.getElementById('dp-icon');
+const dpTitle = document.getElementById('dp-title');
+const dpSub = document.getElementById('dp-sub');
+const dpBody = document.getElementById('dp-body');
+const dpLive = document.getElementById('dp-live');
+let openType = null;
+
+function renderCoreDetail(){
+  openType = 'core'; corePanelOpen = true;
+  dpLive.style.display = '';
+  dpIcon.style.background = '#ffd76a'; dpIcon.style.color = '#ffd76a';
+  dpTitle.innerHTML = T('core.title')+' <span class="dp-domain" style="background:#ffd76a22;color:#ffd76a">NT-CORE</span>';
+  dpSub.textContent = T('core.sub');
+  dpBody.innerHTML =
+    '<div class="dp-metrics">'+
+    '<div class="dp-m"><div class="m-label">'+T('core.phi')+'</div><div class="m-value gold" id="m-phi">'+CORE.phi.toFixed(3)+'</div><div class="m-note">IIT from 64-dim spectrum</div></div>'+
+    '<div class="dp-m"><div class="m-label">Coherence</div><div class="m-value violet" id="m-coherence">'+CORE.coherence.toFixed(3)+'</div><div class="m-note">cross-domain health</div></div>'+
+    '<div class="dp-m"><div class="m-label">Cycle</div><div class="m-value cyan" id="m-cycle">'+CORE.cycle+'</div><div class="m-note">resonance active</div></div>'+
+    '<div class="dp-m"><div class="m-label">Fruits</div><div class="m-value pink" id="m-fruits">'+CORE.fruits+'</div><div class="m-note">evolution harvest</div></div>'+
+    '<div class="dp-m"><div class="m-label">MARS S1/S2</div><div class="m-value" id="m-mars">'+CORE.mars_s1+' / '+CORE.mars_s2+'</div><div class="m-note">bridge '+CORE.bridge+'</div></div>'+
+    '<div class="dp-m"><div class="m-label">Governance</div><div class="m-value green" id="m-gov">'+CORE.gov.toFixed(3)+'</div><div class="m-note">'+CORE.const+' execs · compliant</div></div>'+
+    '</div>'+
+    '<div class="dp-meta">BRANCHES '+CORE.branches+'/11 · FOG <span id="m-fog">'+CORE.fog.toFixed(3)+'</span> · SHADOWS '+CORE.shadows+' · CONST '+CORE.const+'</div>'+
+    '<div class="dp-actions"><button class="dp-btn dp-all">'+T('core.all')+'</button>'+
+    DIMENSIONS.map(dm=>'<button class="dp-btn dp-focus" data-d="'+dm.key+'"><span class="dp-num">'+(lang==='zh'?dm.meta.zh:dm.meta.en)+'</span></button>').join('')+
+    '</div>';
+  dpSub.innerHTML = dpSub.textContent + ' <span style="color:var(--goldcore)">'+T('core.live')+'</span>';
+  positionPanel(core.pos);
+}
+function renderNodeDetail(rec){
+  openType = 'node'; corePanelOpen = false;
+  dpLive.style.display = 'none';
+  const meta = DOMAIN_META[rec.domain] || {label:'',color:'#fff',cn:'',role:''};
+  dpIcon.style.background = meta.color; dpIcon.style.color = meta.color;
+  dpTitle.innerHTML = '<span class="dp-domain" style="background:'+meta.color+'22;color:'+meta.color+'">'+meta.label+'</span>'+rec.data.id.split('::').pop();
+  dpSub.textContent = (lang==='zh' ? meta.cn : meta.name) + ' — ' + meta.role;
+  const caps = rec.data.caps||[];
+  const dmKey = rec.dimKey||rec.xiangKey;
+  dpBody.innerHTML =
+    '<div class="dp-caps">'+caps.map((c,i)=>'<span class="dp-cap'+(i%2?' alt':'')+'">'+c+'</span>').join('')+'</div>'+
+    '<div class="dp-meta">'+rec.data.layer.toUpperCase()+' · '+(lang==='zh'?'属'+XIANG[dmKey].dimZh+'维度':'in '+cap(XIANG[dmKey].dim)+' Dimension')+' · '+rec.data.id+'</div>'+
+    '<div class="dp-actions"><button class="dp-btn dp-focus" data-d="'+dmKey+'">◉ '+(lang==='zh'?'聚焦'+XIANG[dmKey].dimZh+'维度':'Focus '+cap(XIANG[dmKey].dim)+' Dimension')+'</button><button class="dp-btn dp-all">'+T('dim.all')+'</button></div>';
+  positionPanel(rec.mesh.position);
+}
+function positionPanel(worldPos){
+  const s = worldToScreen(worldPos);
+  const pw = Math.min(420, wrapper.clientWidth-32);
+  let left = s.x + 20;
+  if(left + pw > wrapper.clientWidth-12) left = s.x - pw - 20;
+  left = Math.max(12, Math.min(left, wrapper.clientWidth-pw-12));
+  let top = s.y - 40;
+  top = Math.max(12, Math.min(top, wrapper.clientHeight-340));
+  panel.style.left = left+'px';
+  panel.style.top = top+'px';
+  panel.style.width = pw+'px';
+  panel.classList.add('show');
+}
+function closePanel(){
+  panel.classList.remove('show');
+  corePanelOpen = false;
+  openType = null;
+}
+document.getElementById('dp-close').addEventListener('click', closePanel);
+
+/* ═══ 10. DIMENSION OVERLAY — 四维标签跟随投影 + 弹性交互 ═══ */
+const cstTagsWrap = document.getElementById('cst-tags');
+const cstTagEls = [];
+function cstTagHTML(dm){
+  return '<div class="cst-name"><span class="cst-dot"></span>'+(lang==='zh'?dm.meta.zh:dm.meta.en)+'</div>'+
+    '<div class="cst-cn">'+dm.domains.map(d=>DOMAIN_META[d].label).join(' · ')+'</div>'+
+    '<div class="cst-count"><b>'+dm.count+'</b> '+(lang==='zh'?'颗能力星球':'capability planets')+'</div>';
+}
+DIMENSIONS.forEach((dm, di)=>{
+  const el = document.createElement('div');
+  el.className = 'cst-tag';
+  el.dataset.domain = dm.key;
+  el.style.setProperty('--cst', dm.meta.color);
+  el.style.setProperty('--cstglow', dm.meta.color+'55');
+  el.innerHTML = cstTagHTML(dm);
+  cstTagsWrap.appendChild(el);
+  el.addEventListener('pointerenter', ()=>highlightDim(dm, true));
+  el.addEventListener('pointerleave', ()=>highlightDim(dm, false));
+  el.addEventListener('click', ()=>{ openDimPanel(dm); });
+  cstTagEls.push({ el, dm, di });
+});
+function projectDimTags(){
+  if(cstTagsWrap.dataset.hidden==='1') return;
+  const w = wrapper.clientWidth, h = wrapper.clientHeight;
+  cstTagEls.forEach(({el, dm})=>{
+    const p = dm.center.clone().project(camera);
+    if(p.z > 1 || p.x<-1.2 || p.x>1.2 || p.y<-1.2 || p.y>1.2){
+      el.classList.remove('visible'); return;
+    }
+    const x = (p.x*0.5+0.5)*w;
+    const y = (-p.y*0.5+0.5)*h;
+    el.style.left = x+'px';
+    el.style.top = y+'px';
+    el.classList.add('visible');
+  });
+}
+/* 维度高亮 */
+let highlightDim = null;
+let highlightOn = null;
+function installHighlight(){
+  highlightDim = (dm, on)=>{
+    capMeshes.forEach(r=>{
+      const hit = (r.dimKey===dm.key);
+      const base = r.data.layer==='l3domainservice'?1.9:r.data.layer==='l2orchestrator'?1.5:1.15;
+      if(on){
+        if(hit){ r.mesh.scale.setScalar(base*1.4); r.mesh.material.color.set('#ffffff'); }
+        else { r.mesh.scale.setScalar(base*0.7); r.mesh.material.opacity = 0.25; r.mesh.material.transparent = true; }
+      } else {
+        r.mesh.scale.setScalar(base);
+        r.mesh.material.color.set(0xffffff);
+        r.mesh.material.opacity = 1;
+      }
+    });
+    DIMENSIONS.forEach(d=>{
+      const hit = (d.key===dm.key);
+      if(on && hit){ d.glow.material.color.set('#ffffff'); d.axis.material.color.set('#ffffff'); }
+      else { d.glow.material.color.set(new THREE.Color(d.meta.color)); d.axis.material.color.set(new THREE.Color(d.meta.color)); }
+    });
+    highlightOn = on ? dm.key : null;
+  };
+}
+installHighlight();
+
+/* 维度详情面板 */
+const cstPanel = document.getElementById('cst-panel');
+const cstIcon = document.getElementById('cst-icon');
+const cstTitle = document.getElementById('cst-title');
+const cstSub = document.getElementById('cst-sub');
+const cstStats = document.getElementById('cst-stats');
+const cstPlanets = document.getElementById('cst-planets');
+const cstFoot = document.getElementById('cst-foot');
+function openDimPanel(dm){
+  closePanel(); closeCstPanel();
+  cstIcon.style.background = dm.meta.color; cstIcon.style.color = dm.meta.color;
+  cstTitle.textContent = lang==='zh' ? dm.meta.zh : dm.meta.en;
+  cstTitle.style.color = dm.meta.color;
+  cstSub.textContent = dm.domains.map(d=>DOMAIN_META[d].label+' '+DOMAIN_META[d].role).join(' | ');
+  const layerCount = {};
+  dm.nodes.forEach(n=>{ layerCount[n.layer] = (layerCount[n.layer]||0)+1; });
+  const zh = lang==='zh';
+  cstStats.innerHTML =
+    '<div class="cp-m"><div class="cp-label">'+(zh?'能力星球':'Planets')+'</div><div class="cp-value">'+dm.count+'</div></div>'+
+    '<div class="cp-m"><div class="cp-label">'+(zh?'能力域':'Domains')+'</div><div class="cp-value">'+dm.domains.length+'</div></div>'+
+    '<div class="cp-m"><div class="cp-label">'+(zh?'L1 复合':'L1 Composite')+'</div><div class="cp-value">'+(layerCount.l1composite||0)+'</div></div>'+
+    '<div class="cp-m"><div class="cp-label">'+(zh?'L2 编排':'L2 Orchestrator')+'</div><div class="cp-value">'+(layerCount.l2orchestrator||0)+'</div></div>'+
+    '<div class="cp-m"><div class="cp-label">'+(zh?'L3 服务':'L3 Service')+'</div><div class="cp-value">'+(layerCount.l3domainservice||0)+'</div></div>';
+  cstPlanets.innerHTML = dm.domains.map(d=>{
+    const dn = dm.nodes.filter(n=>n.domain===d);
+    return '<div class="cp-domain" style="color:'+DOMAIN_META[d].color+'">'+DOMAIN_META[d].label+' · '+dn.length+'</div>'+
+      '<div class="cp-planet">'+
+      dn.map(n=>'<span class="cp-p" data-id="'+n.id+'"><span class="cp-pt">●</span>'+n.id.split('::').pop()+'</span>').join('')+
+      '</div>';
+  }).join('');
+  cstFoot.textContent = T('cst.foot');
+  cstPlanets.querySelectorAll('.cp-p').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      const rec = nodeById[b.dataset.id];
+      if(rec){ closeCstPanel(); renderNodeDetail(rec); }
+    });
+  });
+  const s = worldToScreen(dm.center);
+  const pw = Math.min(400, wrapper.clientWidth-32);
+  let left = s.x + 24;
+  if(left + pw > wrapper.clientWidth-12) left = s.x - pw - 24;
+  left = Math.max(12, Math.min(left, wrapper.clientWidth-pw-12));
+  let top = s.y - 60;
+  top = Math.max(12, Math.min(top, wrapper.clientHeight-380));
+  cstPanel.style.left = left+'px';
+  cstPanel.style.top = top+'px';
+  cstPanel.style.width = pw+'px';
+  cstPanel.classList.add('show');
+  cstTagsWrap.dataset.hidden = '1';
+  cstTagEls.forEach(({el})=>el.classList.remove('visible'));
+}
+function closeCstPanel(){
+  cstPanel.classList.remove('show');
+  cstTagsWrap.dataset.hidden = '';
+}
+document.getElementById('cst-close').addEventListener('click', closeCstPanel);
+
+/* ═══ 11. CAPABILITY SEARCH — 搜索能力星球 (Q弹高亮) ═══ */
+const searchInput = document.getElementById('search-input');
+const searchClear = document.getElementById('search-clear');
+const searchCount = document.getElementById('search-count');
+const searchEmpty = document.getElementById('search-empty');
+let lastQuery = '';
+function applySearch(){
+  const q = searchInput.value.trim().toLowerCase();
+  lastQuery = q;
+  searchClear.classList.toggle('show', q.length>0);
+  if(!q){
+    searchCount.classList.remove('show');
+    searchEmpty.classList.remove('show');
+    capMeshes.forEach(r=>{
+      const base = r.data.layer==='l3domainservice'?1.9:r.data.layer==='l2orchestrator'?1.5:1.15;
+      r.mesh.scale.setScalar(base);
+      r.mesh.material.opacity = 1;
+      r.mesh.material.color.set(0xffffff);
+      if(r.halo) r.halo.material.opacity = 0.08;
+    });
+    DIMENSIONS.forEach((dm, di)=>{
+      const el = cstTagEls[di] ? cstTagEls[di].el : null;
+      if(el){
+        el.style.opacity = '1';
+        el.innerHTML = cstTagHTML(dm);
+      }
+    });
+    return;
+  }
+  let matched = 0;
+  DIMENSIONS.forEach((dm, di)=>{
+    const el = cstTagEls[di] ? cstTagEls[di].el : null;
+    if(!el) return;
+    let m = 0;
+    dm.nodes.forEach(n=>{
+      const hay = (n.id+' '+n.caps.join(' ')+' '+n.domain).toLowerCase();
+      if(hay.includes(q)) m++;
+    });
+    el.style.opacity = m>0 ? '1' : '0.22';
+    el.querySelector('.cst-count').innerHTML = '<b>'+m+'</b>/'+dm.count+(lang==='zh'?' 颗匹配':' matched');
+  });
+  capMeshes.forEach(r=>{
+    const hay = (r.data.id+' '+r.data.caps.join(' ')+' '+r.domain).toLowerCase();
+    const hit = hay.includes(q);
+    const base = r.data.layer==='l3domainservice'?1.9:r.data.layer==='l2orchestrator'?1.5:1.15;
+    if(hit){
+      matched++;
+      r.mesh.scale.setScalar(base*2.1);
+      r.mesh.material.color.set('#ffffff');
+      r.mesh.material.opacity = 1;
+      if(r.halo) r.halo.material.opacity = 0.3;
+    } else {
+      r.mesh.scale.setScalar(base*0.5);
+      r.mesh.material.opacity = 0.12;
+      r.mesh.material.transparent = true;
+      if(r.halo) r.halo.material.opacity = 0.02;
+    }
+  });
+  searchCount.innerHTML = lang==='zh' ? ('匹配 <b>'+matched+'</b> 颗能力星球') : ('Matched <b>'+matched+'</b> capability planets');
+  searchCount.classList.toggle('show', matched>0);
+  searchEmpty.classList.toggle('show', matched===0);
+}
+searchInput.addEventListener('input', applySearch);
+searchClear.addEventListener('click', ()=>{ searchInput.value=''; applySearch(); searchInput.focus(); });
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape'){ if(searchInput.value){ searchInput.value=''; applySearch(); } closePanel(); closeCstPanel(); }
+});
+
+/* click: raycast → open detail; drag not treated as click */
+let downPos = null;
+renderer.domElement.addEventListener('pointerdown', e=>{
+  downPos = {x:e.clientX, y:e.clientY};
+  const r = wrapper.getBoundingClientRect();
+  pointer.x = ((e.clientX-r.left)/r.width)*2-1;
+  pointer.y = -((e.clientY-r.top)/r.height)*2+1;
+  raycaster.setFromCamera(pointer, camera);
+  const hits = raycaster.intersectObjects(galaxyGroup.children);
+  let found=null;
+  for(const h of hits){ const entry = meshToNode.get(h.object); if(entry){found=entry;break;} }
+  if(found && found.rec && !found.rec.isCore && !inYard.has(found.rec.data.id)){
+    if(restoreTimer){ clearTimeout(restoreTimer); restoreTimer = null; }
+    if(restoreAnim){ restoreAnim.recs.forEach(rec=>{ rec.locked = false; }); restoreAnim = null; lastDragSet = null; lastDragOrig = null; }
+    restoreAnim = null;
+    dragging = true; dragMoved = false;
+    dragRec = found.rec;
+    dragSet = new Set();
+    dragSet.add(dragRec);
+    linkObjects.forEach(l=>{
+      if(l.a===dragRec || l.b===dragRec){ dragSet.add(l.a); dragSet.add(l.b); }
+    });
+    dragSet.forEach(rec=>{ rec.locked = true; });
+    dragBase = new Map();
+    dragSet.forEach(rec=>dragBase.set(rec, rec.mesh.position.clone()));
+    dragPlane = new THREE.Plane().setFromNormalAndCoplanarPoint(camera.getWorldDirection(new THREE.Vector3()).negate(), dragRec.mesh.position.clone());
+    const q = new THREE.Vector3();
+    raycaster.ray.intersectPlane(dragPlane, q);
+    dragStart = q.clone();
+    e.preventDefault();
+  }
+});
+window.addEventListener('pointerup', e=>{
+  if(dragging){
+    dragging = false; dragRec = null;
+    if(dragSet){
+      dragSet.forEach(rec=>{ rec.locked = false; });
+      if(dragMoved){
+        lastDragSet = dragSet; lastDragOrig = dragBase;
+        if(restoreTimer) clearTimeout(restoreTimer);
+        restoreTimer = setTimeout(()=>{
+          restoreTimer = null;
+          if(!lastDragSet) return;
+          const recs = Array.from(lastDragSet);
+          const from = new Map();
+          recs.forEach(rec=>from.set(rec, rec.mesh.position.clone()));
+          recs.forEach(rec=>{ rec.locked = true; });
+          restoreAnim = { recs, from, to:lastDragOrig, t:0, dur:1.1 };
+        }, 9000);
+      }
+      dragSet = null;
+    }
+    dragBase = null; dragPlane = null; dragStart = null;
+    if(dragMoved){ dragMoved = false; downPos = null; return; }
+  }
+  if(downPos && Math.hypot(e.clientX-downPos.x, e.clientY-downPos.y) > 6){ downPos=null; return; }
+  downPos = null;
+  const r = wrapper.getBoundingClientRect();
+  pointer.x = ((e.clientX-r.left)/r.width)*2-1;
+  pointer.y = -((e.clientY-r.top)/r.height)*2+1;
+  raycaster.setFromCamera(pointer, camera);
+  const hits = raycaster.intersectObjects(galaxyGroup.children);
+  let found=null;
+  for(const h of hits){ const entry = meshToNode.get(h.object); if(entry){found=entry;break;} }
+  if(!found){ closePanel(); closeCstPanel(); return; }
+  if(found.type==='dimension'){ openDimPanel(found.dm); return; }
+  if(found.type==='evo'){
+    const s = EVO_STEPS[found.rec.step];
+    focusDim = DIMENSIONS.find(d=>d.domains.includes(s.domain)).key;
+    applyDim();
+    openDimPanel(DIMENSIONS.find(d=>d.domains.includes(s.domain)));
+    return;
+  }
+  if(found.rec && found.rec.isCore){ renderCoreDetail(); return; }
+  if(found.rec){ renderNodeDetail(found.rec); return; }
+});
+window.addEventListener('pointercancel', ()=>{
+  if(dragging){
+    dragging = false; dragRec = null;
+    if(dragSet){ dragSet.forEach(rec=>{ rec.locked = false; }); dragSet = null; }
+    dragBase = null; dragPlane = null; dragStart = null; downPos = null;
+  }
+});
+
+
+/* ═══ 12. RENDER LOOP — orbits + 电流 + spring ═══ */
+let lastT = null;
+let lastFrameAt = 0;
+let renderErrs = 0;
+function render(t){
+  lastFrameAt = performance.now();
+  try{
+  if (lastT === null) lastT = t;
+  const dt = (t-lastT)/1000; lastT=t;
+
+  /* 进化环电流 (步间) */
+  evoCurrents.forEach(ec=>{
+    ec.t = (ec.t + dt*ec.sp) % 1;
+    ec.p.position.copy(evoPos(ec.a0 + (ec.a1 - ec.a0)*ec.t));
+  });
+
+  /* 进化环连续电流流 → 自动循环 */
+  loopCurrents.forEach(c=>{
+    c.p.position.copy(evoPos(c.base + t*0.00055*c.sp));
+  });
+
+  /* 服务核心电流束 (步→核心) + 吸收电流束 (虚空→步) */
+  serveCurrents.forEach(sc=>{
+    sc.t = (sc.t + dt*sc.spd) % 1;
+    sc.p.position.copy(sc.curve.getPoint(sc.t));
+  });
+  absorbCurrents.forEach(ac=>{
+    ac.t = (ac.t + dt*ac.spd) % 1;
+    ac.p.position.copy(ac.curve.getPoint(ac.t));
+  });
+
+  /* 七步顺序激活脉冲: 亮起沿环周流转 → 每个步子的分工 + 服务核心 */
+  const loopPhase = (t*0.00045) % 1;
+  const evoN = EVO_STEPS.length;
+  EVO_STEPS.forEach((s,i)=>{
+    const off = ((i/evoN - loopPhase) % 1 + 1) % 1;
+    const wave = Math.max(0, Math.cos(off*Math.PI*2));
+    const fx = DOMAIN_FX[s.domain] || DOMAIN_FX.core;
+    evoNodes[i].mesh.material.emissiveIntensity = 0.3 + 0.85*fxWave(fx,t)*(0.35+0.65*wave*wave);
+  });
+  if (evoRingMat) evoRingMat.opacity = 0.26 + 0.12*Math.sin(t*0.0012);
+
+  /* 每域独立律动: 外观贴合功能特性的呼吸 */
+  capMeshes.forEach(r=>{
+    if(!r.mesh.material.emissiveIntensity || r.fx===undefined) return;
+    r.mesh.material.emissiveIntensity = 0.2 + 0.5*fxWave(r.fx, t);
+  });
+
+  /* 维度轴光束电流: 核心 → 维度中心 往复 */
+  DIMENSIONS.forEach(dm=>{
+    if(!dm.axCurve) return;
+    dm.flowT = (dm.flowT + dt*dm.flowSp) % 1;
+    dm.flow.position.copy(dm.axCurve.getPoint(dm.flowT));
+  });
+
+  /* 链路电流粒子沿曲线流动 */
+  linkObjects.forEach(l=>{
+    l.t = (l.t + dt*l.sp) % 1;
+    l.cur.position.copy(l.curve.getPoint(l.t));
+  });
+
+  /* 内垣 core orbit */
+  coreYardNodes.forEach(n=>{
+    const rec = nodeById[n.id];
+    if(!rec || !rec.orbit) return;
+    const o = rec.orbit;
+    const a = o.a0 + t*0.0003*o.sp;
+    rec.mesh.position.set(core.pos.x+Math.cos(a)*o.r, core.pos.y+o.yOff, core.pos.z+Math.sin(a)*o.r);
+  });
+
+  /* capability node orbits around host point */
+  capMeshes.forEach(r=>{
+    if(r.locked) return;
+    const o = r.orbit;
+    const a = o.a0 + t*0.00045*o.sp;
+    r.mesh.position.set(o.host.x+Math.cos(a)*o.rr, o.host.y+o.yJ, o.host.z+Math.sin(a)*o.rr);
+    if(r.halo) r.halo.position.copy(r.mesh.position);
+  });
+
+  /* Q弹: 弹簧阻尼逼近 hover 目标缩放 */
+  const springT = Math.min(dt*12, 1);
+  const visited = new Set();
+
+  /* 维度呼吸: hover 时轴光线脉动 */
+  if(highlightOn){
+    const breathe = 0.5 + 0.5*Math.sin(t*0.004);
+    DIMENSIONS.forEach(dm=>{
+      if(dm.key!==highlightOn) return;
+      dm.axis.material.opacity = 0.3 + breathe*0.4;
+      dm.glow.material.opacity = 0.55 + breathe*0.4;
+    });
+  }
+
+  if(hoveredMesh){
+    const u = hoveredMesh.userData;
+    const cur = hoveredMesh.scale.x||1;
+    const tgt = u.hoverTarget!==undefined?u.hoverTarget:1;
+    const diff = tgt - cur;
+    u.springV = (u.springV||0)*0.82 + diff*0.35;
+    const next = cur + u.springV;
+    hoveredMesh.scale.setScalar(Math.max(0.1, next));
+    if(Math.abs(next-tgt)<0.02 && Math.abs(u.springV)<0.005) u.springV=0;
+    visited.add(hoveredMesh);
+  }
+  capMeshes.forEach(r=>{
+    if(visited.has(r.mesh)||(r.halo&&visited.has(r.halo))) return;
+    const u = r.mesh.userData;
+    if(u.hoverTarget===undefined && u.springV===undefined) return;
+    const cur = r.mesh.scale.x||1;
+    const tgt = u.hoverTarget!==undefined?u.hoverTarget:1;
+    const diff = tgt - cur;
+    u.springV = (u.springV||0)*0.82 + diff*0.35;
+    const next = cur + u.springV;
+    r.mesh.scale.setScalar(Math.max(0.1, next));
+    if(r.halo) r.halo.scale.setScalar(next*1.4);
+  });
+
+  /* core corona slow spin */
+  /* core halo 呼吸 */
+  if(core.halo) core.halo.material.opacity = 0.07 + 0.05*Math.sin(t*0.0015);
+
+  /* dimension tags follow projection */
+  projectDimTags();
+
+  /* 拖拽涟漪 */
+  if(dragging && dragRec){
+    dragRipple.visible = true;
+    rippleT += dt*1.1;
+    if(rippleT > 1) rippleT -= 1;
+    dragRipple.position.copy(dragRec.mesh.position);
+    const rs = 1 + rippleT*2.6;
+    dragRipple.scale.setScalar(rs);
+    dragRipple.material.opacity = 0.45*(1-rippleT);
+  } else {
+    dragRipple.visible = false;
+  }
+
+  /* 拖拽后自动复位 (9s 触发) */
+  if(restoreAnim){
+    const ra = restoreAnim;
+    ra.t += dt/ra.dur;
+    if(ra.t >= 1) ra.t = 1;
+    const e = 1 - Math.pow(1-ra.t, 3);
+    ra.recs.forEach(rec=>{
+      const f = ra.from.get(rec), o = ra.to.get(rec);
+      rec.mesh.position.set(f.x+(o.x-f.x)*e, f.y+(o.y-f.y)*e, f.z+(o.z-f.z)*e);
+      if(rec.orbit) rec.orbit.host = rec.mesh.position.clone();
+      if(rec.halo) rec.halo.position.copy(rec.mesh.position);
+      if(rec.spr){ const dn = rec.mesh.position.clone().normalize(); rec.spr.position.copy(rec.mesh.position).addScaledVector(dn, 4.4); }
+    });
+    rebuildLinksSet(ra.recs);
+    if(ra.t >= 1){
+      ra.recs.forEach(rec=>{ rec.locked = false; });
+      restoreAnim = null; lastDragSet = null; lastDragOrig = null;
+    }
+  }
+
+  controls.update();
+  renderer.render(scene, camera);
+  }catch(err){
+    renderErrs++;
+    if(renderErrs<=5) console.error('[galaxy render]', err);
+    if(renderErrs>1000) renderErrs = 500;
+  }
+  requestAnimationFrame(render);
+}
+
+/* 渲染循环看门狗: 若循环因异常/上下文丢失停止, 自动重启 */
+canvas.addEventListener('webglcontextlost', e=>{ e.preventDefault(); });
+canvas.addEventListener('webglcontextrestored', ()=>{ console.warn('[galaxy] webgl context restored'); lastT = null; });
+setInterval(()=>{
+  if(!document.hidden && (performance.now()-lastFrameAt) > 2500){
+    console.warn('[galaxy] render loop stalled — restarting');
+    lastT = null;
+    requestAnimationFrame(render);
+  }
+}, 2000);
+
+function onResize(){
+  renderer.setSize(wrapper.clientWidth, wrapper.clientHeight);
+  camera.aspect = wrapper.clientWidth/wrapper.clientHeight;
+  camera.updateProjectionMatrix();
+}
+window.addEventListener('resize', onResize);
+
+/* starfield */
+(function starfield(){
+  const c=document.getElementById('star-canvas');
+  const g=c.getContext('2d');
+  let W=0,H=0,stars=[];
+  function rs(){W=innerWidth;H=innerHeight;c.width=W;c.height=H;stars=[];for(let i=0;i<220;i++)stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+0.2,a:Math.random()*0.6+0.1,sp:Math.random()*0.0004+0.0001,ph:Math.random()*Math.PI*2});}
+  rs();addEventListener('resize',rs);
+  if(prefersReduced) return;
+  (function draw(t){g.clearRect(0,0,W,H);stars.forEach(s=>{const tw=0.5+0.5*Math.sin(t*s.sp+s.ph);g.beginPath();g.arc(s.x,s.y,s.r,0,Math.PI*2);g.fillStyle='rgba(255,255,255,'+(s.a*tw)+')';g.fill();});requestAnimationFrame(draw);})(0);
+})();
+
+/* nav scroll */
+const secEls=['top','starmap','loopintro','docs'];
+addEventListener('scroll',()=>{
+  const y=scrollY+120;
+  let cur='top';
+  for(const id of secEls){const el=document.getElementById(id);if(el&&y>=el.offsetTop)cur=id;}
+  document.querySelectorAll('.nav-link').forEach(a=>a.classList.toggle('active',a.dataset.sec===cur));
+},{passive:true});
+
+/* glass mouse light */
+document.querySelectorAll('.glass').forEach(el=>{
+  el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');el.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');});
+});
+
+/* ═══ 中英文全局切换 (液态玻璃开关, 右上角) — 静态文案 + 精灵 + 动态面板全量同步 ═══ */
+(function initLang(){
+  const toggle = document.getElementById('lang-toggle');
+  const optEn = toggle.querySelector('.lt-en');
+  const optZh = toggle.querySelector('.lt-zh');
+  function paintToggle(){
+    toggle.dataset.lang = lang;
+    if(optEn) optEn.classList.toggle('on', lang==='en');
+    if(optZh) optZh.classList.toggle('on', lang==='zh');
+    toggle.setAttribute('aria-pressed', String(lang==='en'));
+  }
+  function apply(){
+    const d = I18N[lang];
+    document.querySelectorAll('[data-i18n]').forEach(el=>{
+      const v = d[el.dataset.i18n];
+      if(v===undefined) return;
+      if(el.tagName==='INPUT') el.placeholder = v;
+      else el.innerHTML = v;
+    });
+    document.title = T('title');
+    const og = document.querySelector('meta[property="og:title"]');
+    if(og) og.setAttribute('content', T('title'));
+    document.documentElement.lang = lang==='zh' ? 'zh-CN' : 'en';
+    paintToggle();
+  }
+  toggle.addEventListener('click', ()=>{
+    lang = lang==='zh' ? 'en' : 'zh';
+    try{ localStorage.setItem('nt-lang', lang); }catch(e){}
+    apply();
+    refreshSprites();
+  });
+  apply();
+  refreshSprites();
+})();
+
+requestAnimationFrame(render);
+})();
+
+</script>
+</body>
+</html>

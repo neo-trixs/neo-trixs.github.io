@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import assert from 'node:assert';
 import { REPO, extractModule } from './lib.mjs';
 
-const html = readFileSync(REPO + 'index.html', 'utf8');
+const html = readFileSync(REPO + 'starmap.html', 'utf8');
 
 // C2-I1: no duplicate element ids
 const ids = [...html.matchAll(/id="([^"]+)"/g)].map(m => m[1]);
@@ -33,5 +33,24 @@ writeFileSync(tmp, body);
 execFileSync(process.execPath, ['--check', tmp], { stdio: 'pipe' });
 console.log('  PASS module body parses (' + body.split('\n').length + ' lines)');
 rmSync(tmp, { force: true });
+
+// ── landing page (index.html): the minimal release page ──
+const landing = readFileSync(REPO + 'index.html', 'utf8');
+{
+  const lids = [...landing.matchAll(/id="([^"]+)"/g)].map(m => m[1]);
+  const dup = [...new Set(lids.filter((id, i) => lids.indexOf(id) !== i))];
+  assert.strictEqual(dup.length, 0, 'landing duplicate ids: ' + dup.join(', '));
+  for (const tag of ['div', 'section', 'main', 'header', 'footer', 'nav', 'table', 'svg']) {
+    const open = (landing.match(new RegExp('<' + tag + '(\\s|>)', 'g')) || []).length;
+    const close = (landing.match(new RegExp('</' + tag + '>', 'g')) || []).length;
+    assert.strictEqual(open, close, 'landing <' + tag + '> unbalanced: ' + open + '/' + close);
+  }
+  for (const anchor of ['release', 'capability', 'next', 'install']) {
+    assert.ok(landing.includes('id="' + anchor + '"'), 'landing missing section #' + anchor);
+  }
+  assert.ok(landing.includes('starmap.html'), 'landing must link the star map');
+  assert.ok(!landing.includes('const GALAXY'), 'star map data belongs in starmap.html, not the landing');
+  console.log('  PASS landing page (ids unique, tags balanced, sections + starmap link present)');
+}
 
 console.log('\nhtml-check.mjs: static gates passed');
