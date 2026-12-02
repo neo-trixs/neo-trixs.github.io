@@ -16,6 +16,8 @@ Two modes:
 Usage:
   python3 tools/build_galaxy.py /path/to/neotrix -o galaxy.js
   python3 tools/build_galaxy.py /path/to/neotrix --check tools/galaxy.expected.json
+  python3 tools/build_galaxy.py /path/to/neotrix --pin tools/galaxy.expected.json
+  python3 tools/build_galaxy.py /path/to/neotrix --publish .
 """
 
 import json
@@ -104,11 +106,48 @@ if __name__ == "__main__":
         pinned = json.load(open(sys.argv[i + 1], encoding="utf-8"))
         if canonical(galaxy) != canonical(pinned):
             a, b = canonical(galaxy), canonical(pinned)
+            an = {n[0]: n for n in a["nodes"]}
+            bn = {n[0]: n for n in b["nodes"]}
+            only_reg = sorted(set(an) - set(bn))
+            only_pin = sorted(set(bn) - set(an))
+            changed = sorted(k for k in set(an) & set(bn) if an[k] != bn[k])
             print(f"DRIFT: registry {len(a['nodes'])} nodes / {len(a['edges'])} edges vs "
                   f"pinned {len(b['nodes'])} / {len(b['edges'])}")
+            for label, items in (("in registry, not in pin", only_reg),
+                                 ("in pin, not in registry", only_pin),
+                                 ("changed fields", changed)):
+                if items:
+                    more = f" (+{len(items) - 5} more)" if len(items) > 5 else ""
+                    print(f"  {label}: {', '.join(items[:5])}{more}")
             sys.exit(1)
         print(f"OK: registry matches {sys.argv[i + 1]} "
               f"({len(galaxy['nodes'])} nodes, {len(galaxy['edges'])} edges)")
+        sys.exit(0)
+
+    if "--pin" in sys.argv:
+        dest = sys.argv[sys.argv.index("--pin") + 1]
+        with open(dest, "w", encoding="utf-8") as f:
+            json.dump(galaxy, f, ensure_ascii=False, indent=1, sort_keys=True)
+            f.write("\n")
+        print(f"pinned {len(galaxy['nodes'])} nodes / {len(galaxy['edges'])} edges -> {dest}")
+        sys.exit(0)
+
+    if "--publish" in sys.argv:
+        site = sys.argv[sys.argv.index("--publish") + 1]
+        line = "const GALAXY = " + json.dumps(galaxy, ensure_ascii=False,
+                                             separators=(",", ":")) + ";"
+        page = os.path.join(site, "index.html")
+        html = open(page, encoding="utf-8").read()
+        new, n = re.subn(r"const GALAXY = \{.*?\};", lambda m: line, html, count=1, flags=re.S)
+        if n != 1:
+            sys.exit(f"no single `const GALAXY = {{...}};` line in {page}")
+        open(page, "w", encoding="utf-8").write(new)
+        with open(os.path.join(site, "tools/galaxy.expected.json"), "w", encoding="utf-8") as f:
+            json.dump(galaxy, f, ensure_ascii=False, indent=1, sort_keys=True)
+            f.write("\n")
+        caps = sum(len(n["caps"]) for n in galaxy["nodes"])
+        print(f"published {len(galaxy['nodes'])} nodes / {len(galaxy['edges'])} edges / "
+              f"{caps} caps -> {page} + tools/galaxy.expected.json")
         sys.exit(0)
 
     out = sys.argv[2] if len(sys.argv) > 2 else None

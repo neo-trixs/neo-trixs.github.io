@@ -28,11 +28,17 @@ topology gate reconciles against real code paths.
 ## The star map is generated, not drawn by hand
 
 ```sh
-# 1. build the capability network from the registry
-python3 tools/build_galaxy.py /path/to/NeoTrix galaxy.js
-# → 373 nodes · 87 edges · 931 capability tags
+# one command: patch index.html's GALAXY line and re-pin the expected export
+python3 tools/build_galaxy.py /path/to/NeoTrix --publish .
+# → published 373 nodes / 87 edges / 931 caps
+```
 
-# 2. paste the one-line `const GALAXY = …` into index.html
+Other modes:
+
+```sh
+python3 tools/build_galaxy.py /path/to/NeoTrix --check tools/galaxy.expected.json  # drift gate
+python3 tools/build_galaxy.py /path/to/NeoTrix --pin  tools/galaxy.expected.json   # re-pin only
+python3 tools/build_galaxy.py /path/to/NeoTrix -o galaxy.js                        # print the JS line
 ```
 
 `tools/build_galaxy.py` maps registry domains to the eight display galaxies and registry
