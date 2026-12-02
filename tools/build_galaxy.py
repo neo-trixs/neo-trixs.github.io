@@ -1,23 +1,15 @@
 #!/usr/bin/env python3
-"""Build the GALAXY capability network for the star map.
+"""Build the GALAXY capability network from the real NeoTrix codebase.
 
-Two modes:
+Scans neotrix-core/src for nt_* modules, maps each to a domain + layer
+using the filename prefix and the impl-layer directory it lives in,
+extracts pub fn names as capability tags (caps), and derives edges from
+real `use crate::nt_*` dependencies between modules.
 
-1. registry mode (default, deterministic and curated):
-   reads `.neo/capability_registry.json` from the NeoTrix repo — the single
-   source of truth for capability nodes, checked against the code tree by
-   `plugins/scripts/ops/nt_capability_topology.py`. Node = capability module,
-   caps = its `provides` tags, edges = requires/dependents links.
+Output: RegistryExport-style JSON consumed by index.html:
+  {"nodes":[{"id","domain","layer","caps"}],"edges":[["a","b"],...]}
 
-2. code mode (fallback):
-   python3 tools/build_galaxy.py --code /path/to/neotrix
-   scans neo-core/src for nt_* modules and derives nodes from filenames.
-
-Usage:
-  python3 tools/build_galaxy.py /path/to/neotrix -o galaxy.js
-  python3 tools/build_galaxy.py /path/to/neotrix --check tools/galaxy.expected.json
-  python3 tools/build_galaxy.py /path/to/neotrix --pin tools/galaxy.expected.json
-  python3 tools/build_galaxy.py /path/to/neotrix --publish .
+Usage: python3 tools/build_galaxy.py /path/to/neotrix [-o galaxy.json]
 """
 
 import json
@@ -26,136 +18,181 @@ import re
 import sys
 from collections import defaultdict
 
-# registry domain -> the four display dimensions used by the star map
-DOMAIN_XIANG = {
-    "core": "core",
-    "memory": "memory",
-    "mind": "mind",
-    "act": "act",
-    "io": "io",
-    "world": "world",
-    "shield": "shield",
-    "repair": "repair",
-    # capability families that live beside the eight code galaxies
-    "file_ability": "io",
-    "meta": "mind",
-    "governance": "core",
-    "nexus": "core",
-    "neobot": "act",
+SRC = "neotrix-core/src"
+
+# prefix -> domain (filename primary signal)
+PREFIX_DOMAIN = {
+    "nt_core": "core",
+    "nt_memory": "memory",
+    "nt_mind": "mind",
+    "nt_io": "io",
+    "nt_world": "world",
+    "nt_shield": "shield",
+    "nt_act": "act",
+    "nt_repair": "repair",
+    "nt_agent": "act",
+    "nt_evidence": "memory",
+    "nt_temporal": "world",
+    "nt_latent": "core",
+    "nt_discovery": "world",
+    "nt_tools": "act",
+    "nt_cap": "core",
+    "nt_multimodal": "io",
+    "nt_http": "io",
+    "nt_file": "io",
+    "nt_normalizer": "world",
+    "nt_pack": "core",
+    "nt_absorb": "mind",
 }
 
-# registry abstraction layer -> the map's three code shells
-LAYER_SHELL = {
-    "primitive": "l1composite",
-    "composite": "l1composite",
-    "orchestrator": "l2orchestrator",
-    "domainservice": "l3domainservice",
-    "capability": "l3domainservice",
-    "cognition": "l3domainservice",
-    "self": "l3domainservice",
-    "world": "l3domainservice",
-    "autonomic": "l3domainservice",
-    "memory": "l3domainservice",
+# impl-layer dir -> domain fallback (when prefix unknown)
+IMPL_DOMAIN = {
+    "l1_body_impl": "shield",
+    "l2_world_impl": "world",
+    "l3_memory_impl": "memory",
+    "l4_cognition_impl": "core",
+    "l5_consciousness_impl": "core",
+    "l6_self_impl": "core",
+    "l7_capability_impl": "mind",
+    "l8_autonomic_impl": "mind",
+    "l9_transcendent_impl": "core",
+    "l10_transcendent_impl": "core",
 }
 
+# impl-layer dir -> layer (file lives here => module is this kind of node)
+IMPL_LAYER = {
+    "l0_substrate": "l0primitive",
+    "l1_body_impl": "l1composite",
+    "l2_world_impl": "l1composite",
+    "l3_memory_impl": "l1composite",
+    "l4_cognition_impl": "l2orchestrator",
+    "l5_consciousness_impl": "l2orchestrator",
+    "l6_self_impl": "l2orchestrator",
+    "l7_capability_impl": "l3domainservice",
+    "l8_autonomic_impl": "l3domainservice",
+    "l9_transcendent_impl": "l3domainservice",
+    "l10_transcendent_impl": "l3domainservice",
+}
 
-def from_registry(root: str) -> dict:
-    path = os.path.join(root, ".neo", "capability_registry.json")
-    reg = json.load(open(path, encoding="utf-8"))
-    raw = [n for n in reg["nodes"] if not n.get("deprecated")]
-    ids = {n["id"] for n in raw}
+CORE_LAYER = "l2orchestrator"  # core/*.rs top-level modules
 
+SKIP_FILES = {"mod.rs", "main.rs", "lib.rs", "kani_proofs.rs"}
+
+PUB_FN = re.compile(r"pub\s+(?:async\s+)?fn\s+([a-z_][a-z0-9_]*)")
+USE_NT = re.compile(r"(?:use|::)\s+(?:crate::[a-z0-9_]+::)*(nt_[a-z0-9_]+)(?:::|\b)")
+FN_TO_CAP = lambda n: re.sub(r"[_]+", "-", n).strip("-")
+
+
+def to_kebab(fn_name: str) -> str:
+    return re.sub(r"_+", "-", fn_name).strip("-")
+
+
+def module_id(mod: str) -> str:
+    """module -> stable id: nt_core_self -> nt_core_self"""
+    return mod
+
+
+def scan_codebase(root: str):
+    """Return (nodes: list[dict], edges: list[tuple], uses: dict mod->set(mod))"""
+    src_dir = os.path.join(root, SRC)
     nodes = []
-    for n in sorted(raw, key=lambda x: x["id"]):
-        domain = DOMAIN_XIANG.get(n.get("domain"), "core")
-        caps = [c for c in (n.get("provides") or []) if c]
-        nodes.append({
-            "id": n["id"],
-            "domain": domain,
-            "layer": LAYER_SHELL.get(n.get("layer"), "l2orchestrator"),
-            "caps": caps,
-        })
+    edge_src: dict[str, set[str]] = defaultdict(set)
+    seen_ids = set()
 
-    links = set()
-    for n in raw:
-        for dep in (n.get("requires") or []) + (n.get("dependents") or []):
-            if dep in ids and dep != n["id"]:
-                links.add(tuple(sorted((n["id"], dep))))
-    edges = [list(e) for e in sorted(links)]
-    return {"nodes": nodes, "edges": edges}
+    def add_file(path, rel):
+        base = os.path.basename(path)
+        if base in SKIP_FILES:
+            return
+        if not base.startswith("nt_") and not base.startswith("nt-"):
+            return
+        mod = base[:-3] if base.endswith(".rs") else base
+        if mod in seen_ids:
+            return
+        # domain: prefix match first, then impl-layer dir
+        domain = None
+        for pref, d in PREFIX_DOMAIN.items():
+            if mod.startswith(pref):
+                domain = d
+                break
+        if domain is None:
+            for impl_dir, d in IMPL_DOMAIN.items():
+                if impl_dir in rel:
+                    domain = d
+                    break
+        if domain is None:
+            domain = "core"
+        # layer: impl-layer dir, else core top-level
+        layer = None
+        for impl_dir, lyr in IMPL_LAYER.items():
+            if impl_dir in rel:
+                layer = lyr
+                break
+        if layer is None:
+            layer = CORE_LAYER
+        # caps: pub fn names (kebab-cased)
+        caps = []
+        try:
+            with open(path, "r", encoding="utf-8", errors="ignore") as f:
+                content = f.read()
+            for m in PUB_FN.finditer(content):
+                cap = to_kebab(m.group(1))
+                if cap and cap not in caps:
+                    caps.append(cap)
+        except OSError:
+            pass
+        if not caps:
+            caps = [to_kebab(mod.replace("nt_", ""))]
+        nodes.append({"id": mod, "domain": domain, "layer": layer, "caps": caps[:8]})
+        seen_ids.add(mod)
+        # dependencies: use crate::nt_*
+        try:
+            with open(path, "r", encoding="utf-8", errors="ignore") as f:
+                content = f.read()
+            for m in USE_NT.finditer(content):
+                dep = m.group(1)
+                if dep != mod:
+                    edge_src[mod].add(dep)
+        except OSError:
+            pass
+
+    def walk(d):
+        for name in sorted(os.listdir(d)):
+            p = os.path.join(d, name)
+            if os.path.isdir(p):
+                walk(p)
+            elif name.endswith(".rs"):
+                rel = os.path.relpath(p, root)
+                add_file(p, rel)
+
+    walk(src_dir)
+
+    # edges: only keep deps where both ends are known nodes
+    edges = []
+    for src, deps in edge_src.items():
+        for dep in sorted(deps):
+            if src in seen_ids and dep in seen_ids:
+                edges.append([src, dep])
+    edges.sort()
+
+    return nodes, edges
 
 
-def canonical(g):
-    """Key-order-independent form, so a re-formatted JSON file is not a false alarm."""
-    return {
-        "nodes": sorted(([n["id"], n["domain"], n["layer"], list(n.get("caps") or [])]
-                         for n in g["nodes"]), key=lambda n: n[0]),
-        "edges": sorted((sorted(e) for e in g["edges"]), key=lambda e: e[0] + e[1]),
-    }
-
-
-if __name__ == "__main__":
+def main():
     if len(sys.argv) < 2:
         print(__doc__)
         sys.exit(1)
     root = sys.argv[1]
-    galaxy = from_registry(root)
-
-    if "--check" in sys.argv:
-        i = sys.argv.index("--check")
-        pinned = json.load(open(sys.argv[i + 1], encoding="utf-8"))
-        if canonical(galaxy) != canonical(pinned):
-            a, b = canonical(galaxy), canonical(pinned)
-            an = {n[0]: n for n in a["nodes"]}
-            bn = {n[0]: n for n in b["nodes"]}
-            only_reg = sorted(set(an) - set(bn))
-            only_pin = sorted(set(bn) - set(an))
-            changed = sorted(k for k in set(an) & set(bn) if an[k] != bn[k])
-            print(f"DRIFT: registry {len(a['nodes'])} nodes / {len(a['edges'])} edges vs "
-                  f"pinned {len(b['nodes'])} / {len(b['edges'])}")
-            for label, items in (("in registry, not in pin", only_reg),
-                                 ("in pin, not in registry", only_pin),
-                                 ("changed fields", changed)):
-                if items:
-                    more = f" (+{len(items) - 5} more)" if len(items) > 5 else ""
-                    print(f"  {label}: {', '.join(items[:5])}{more}")
-            sys.exit(1)
-        print(f"OK: registry matches {sys.argv[i + 1]} "
-              f"({len(galaxy['nodes'])} nodes, {len(galaxy['edges'])} edges)")
-        sys.exit(0)
-
-    if "--pin" in sys.argv:
-        dest = sys.argv[sys.argv.index("--pin") + 1]
-        with open(dest, "w", encoding="utf-8") as f:
-            json.dump(galaxy, f, ensure_ascii=False, indent=1, sort_keys=True)
-            f.write("\n")
-        print(f"pinned {len(galaxy['nodes'])} nodes / {len(galaxy['edges'])} edges -> {dest}")
-        sys.exit(0)
-
-    if "--publish" in sys.argv:
-        site = sys.argv[sys.argv.index("--publish") + 1]
-        line = "const GALAXY = " + json.dumps(galaxy, ensure_ascii=False,
-                                             separators=(",", ":")) + ";"
-        page = os.path.join(site, "index.html")
-        html = open(page, encoding="utf-8").read()
-        new, n = re.subn(r"const GALAXY = \{.*?\};", lambda m: line, html, count=1, flags=re.S)
-        if n != 1:
-            sys.exit(f"no single `const GALAXY = {{...}};` line in {page}")
-        open(page, "w", encoding="utf-8").write(new)
-        with open(os.path.join(site, "tools/galaxy.expected.json"), "w", encoding="utf-8") as f:
-            json.dump(galaxy, f, ensure_ascii=False, indent=1, sort_keys=True)
-            f.write("\n")
-        caps = sum(len(n["caps"]) for n in galaxy["nodes"])
-        print(f"published {len(galaxy['nodes'])} nodes / {len(galaxy['edges'])} edges / "
-              f"{caps} caps -> {page} + tools/galaxy.expected.json")
-        sys.exit(0)
-
     out = sys.argv[2] if len(sys.argv) > 2 else None
-    js = "const GALAXY = " + json.dumps(galaxy, ensure_ascii=False, separators=(",", ":")) + ";\n"
+    nodes, edges = scan_codebase(root)
+    galaxy = {"nodes": nodes, "edges": edges}
+    js = "const GALAXY = " + json.dumps(galaxy, ensure_ascii=False) + ";\n"
     if out:
         with open(out, "w", encoding="utf-8") as f:
             f.write(js)
-        caps = sum(len(n["caps"]) for n in galaxy["nodes"])
-        print(f"wrote {len(galaxy['nodes'])} nodes, {len(galaxy['edges'])} edges, {caps} caps -> {out}")
+        print(f"wrote {len(nodes)} nodes, {len(edges)} edges -> {out}")
     else:
-        print(json.dumps({"nodes": len(galaxy["nodes"]), "edges": len(galaxy["edges"])}, indent=2))
+        print(json.dumps({"nodes": len(nodes), "edges": len(edges)}, indent=2))
+
+
+if __name__ == "__main__":
+    main()

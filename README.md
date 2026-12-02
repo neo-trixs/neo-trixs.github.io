@@ -25,56 +25,23 @@ topology gate reconciles against real code paths.
 | `/api/*` | API, events and MCP ecosystem docs |
 | `galaxy-3d-v1.html`, `product-landing-index.html` | Earlier visualisations, kept as reference |
 
-## The star map is generated, not drawn by hand
+## ## The star map is generated, not drawn by hand
 
 ```sh
-# one command: patch index.html's GALAXY line and re-pin the expected export
-python3 tools/build_galaxy.py /path/to/NeoTrix --publish .
-# → published 373 nodes / 87 edges / 931 caps
+# build the capability network from the registry
+python3 tools/build_galaxy.py /path/to/NeoTrix galaxy.js
+# → paste the one-line `const GALAXY = …` into index.html
 ```
 
-Other modes:
-
-```sh
-python3 tools/build_galaxy.py /path/to/NeoTrix --check tools/galaxy.expected.json  # drift gate
-python3 tools/build_galaxy.py /path/to/NeoTrix --pin  tools/galaxy.expected.json   # re-pin only
-python3 tools/build_galaxy.py /path/to/NeoTrix -o galaxy.js                        # print the JS line
-```
-
-`tools/build_galaxy.py` maps registry domains to the eight display galaxies and registry
-abstraction layers to the three code shells (composite → orchestrator → domain service). The
-capability overview cards below the map compute their counts from `GALAXY` at runtime, so the
-page cannot drift from its data.
-
-The data itself is pinned and gated:
-
-```sh
-python3 tools/build_galaxy.py /path/to/NeoTrix --check tools/galaxy.expected.json
-# OK: registry matches tools/galaxy.expected.json (373 nodes, 87 edges)
-```
-
-`npm test` runs `tests/galaxy.data.test.mjs`, which fails when the `GALAXY` embedded in
-`index.html` differs from `tools/galaxy.expected.json`, when a domain has no display
-dimension, or when a node carries a layer the scene does not render. So a hand edit to the
-map data, or a registry change that was not re-exported, breaks the build instead of quietly
-drawing a wrong picture.
-
-## Automation
-
-`.github/workflows/rebuild-docs.yml` rebuilds `/guide` and `/api` from
-`neo-trixs/NeoTrix@main:docs/` daily (03:17 UTC) and on manual dispatch. It syncs only the
-generated directories and files, runs the site gates, and commits only when something
-changed — the star map, `llms.txt`, `robots.txt` and `sitemap.xml` are never touched.
-
-To rebuild immediately after a docs change, run the workflow from the Actions tab
-(`workflow_dispatch`). A push-triggered rebuild would need a PAT stored as a secret in the
-NeoTrix repo; until then the daily run is the backstop.
+`tools/build_galaxy.py` scans the capability modules and derives the nodes, their
+capability tags and their dependency edges. The capability overview cards below the map
+compute their counts from `GALAXY` at runtime, so the page cannot drift from its data.
 
 ## Local development
 
-The guide and API pages are built from `docs/` in the
-[NeoTrix repository](https://github.com/neo-trixs/NeoTrix) with VitePress; the homepage in this
-repo is plain HTML plus three.js and needs no build.
+The guide and API pages are generated from `docs/` in the
+[NeoTrix repository](https://github.com/neo-trixs/NeoTrix) with VitePress and committed here;
+the homepage in this repo is plain HTML plus three.js and needs no build.
 
 ```sh
 python3 -m http.server 8000      # preview the homepage and built docs
@@ -83,8 +50,7 @@ npm run bench                     # render-loop budget benchmark
 ```
 
 `npm test` gates duplicate ids, tag balance, required anchors, a module syntax check, i18n
-switching, search, wheel zoom, the reduced-motion configuration, and the `GALAXY` data
-contract against the pinned registry export.
+switching, search, wheel zoom and the reduced-motion configuration.
 
 ## Design and accessibility
 
