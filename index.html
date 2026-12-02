@@ -113,7 +113,15 @@ svg,img{display:block;max-width:100%}
 }
 
 /* ── hero ── */
-.hero{position:relative;padding:132px 0 44px;text-align:left;overflow:hidden}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{min-height:46px;display:inline-flex;align-items:center;gap:9px;padding:0 22px;border-radius:999px;
+  font-size:14px;border:1px solid var(--line-2);color:var(--fg);transition:.18s;white-space:nowrap}
+.btn:hover{border-color:var(--gold);background:rgba(214,172,88,.08)}
+.btn.solid{background:var(--fg);color:#15120A;border-color:var(--fg);font-weight:500}
+.btn.solid:hover{background:#fff}
+.btn .arw{font-family:var(--mono);font-size:12px;opacity:.65}
+
+.hero{position:relative;padding:132px 0 24px;text-align:left;overflow:hidden}
 /* 签名：金色光束（不是渐变球）—— 一道斜射的细光，落在演示面板后方 */
 .beam{position:absolute;inset:-12% -14% auto auto;width:min(760px,66vw);height:min(940px,110vh);
   pointer-events:none;z-index:0;
@@ -139,10 +147,7 @@ svg,img{display:block;max-width:100%}
 .hero .actions .txt{font-size:14px;color:var(--ink-2);border-bottom:1px solid var(--line);
   padding-bottom:2px;min-height:44px;display:inline-flex;align-items:center}
 .hero .actions .txt:hover{color:var(--fg);border-color:var(--gold)}
-.shot{grid-column:7/span 6;position:relative;z-index:2;margin:12vh 0 0;max-width:none;padding:0;
-  max-height:clamp(300px,46vh,420px);overflow:hidden;
-  -webkit-mask-image:linear-gradient(180deg,#000 88%,rgba(0,0,0,.35) 96%,rgba(0,0,0,0));
-  mask-image:linear-gradient(180deg,#000 88%,rgba(0,0,0,.35) 96%,rgba(0,0,0,0))}
+.shot{grid-column:7/span 6;position:relative;z-index:2;margin:9vh 0 0;max-width:none;padding:0}
 .window{border:1px solid var(--line-2);border-radius:14px;overflow:hidden;background:#0E0C09;
   box-shadow:0 40px 120px rgba(0,0,0,.7),0 0 0 1px rgba(214,172,88,.06)}
 .titlebar{display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid var(--line-2);
@@ -172,8 +177,8 @@ svg,img{display:block;max-width:100%}
 @media (max-width:760px){.wbody{grid-template-columns:1fr}.wside{display:none}}
 
 /* 回执：三份真实实跑记录慢交叉淡入（运动签名；reduced-motion 只留第一份） */
-.rcpt .rc-set{position:relative;display:block;min-height:3.1em}
-.rcpt .rc{position:absolute;inset:0;opacity:0;animation:rcfade 18s infinite;color:var(--ink-2)}
+.rcpt .rc-set{display:grid}
+.rcpt .rc{grid-area:1/1;opacity:0;animation:rcfade 18s infinite;color:var(--ink-2)}
 .rcpt .rc b{color:var(--gold-soft);font-weight:500}
 .rcpt .r1{animation-delay:0s}
 .rcpt .r2{animation-delay:6s}
@@ -181,8 +186,7 @@ svg,img{display:block;max-width:100%}
 @keyframes rcfade{0%{opacity:0}2%{opacity:1}30%{opacity:1}33.4%{opacity:0}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){
   .rcpt .rc{animation:none;opacity:0}
-  .rcpt .r1{opacity:1;position:static}
-  .rcpt .rc-set{min-height:0}
+  .rcpt .r1{opacity:1}
 }
 
 @media (max-width:900px){
@@ -194,7 +198,7 @@ svg,img{display:block;max-width:100%}
 @media (max-width:760px){.wbody{grid-template-columns:1fr}.wside{display:none}}
 @media (max-width:520px){
   .hero{padding:74px 0 26px}
-  .hero h1{font-size:clamp(25px,6.6vw,34px);letter-spacing:-.02em}
+  .hero h1{font-size:clamp(22px,6.4vw,34px);letter-spacing:-.02em}
   .hero .sub{font-size:14px;line-height:1.72}
 }
 
@@ -223,13 +227,16 @@ h2{font-size:clamp(26px,3.2vw,38px);line-height:1.22;letter-spacing:-.02em;color
 .sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
 
 /* 交付：3×2 卡片 */
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.card{position:relative;background:var(--card);border:1px solid var(--line-2);border-radius:14px;padding:26px 24px 28px;
-  transition:border-color .22s,transform .22s}
-.card:hover{border-color:rgba(214,172,88,.4);transform:translateY(-2px)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:0 56px}
+.card{position:relative;padding:22px 0 30px;border-top:1px solid var(--line-2);
+  transition:border-color .22s}
+.card:hover{border-top-color:rgba(214,172,88,.45)}
+.card::before{content:"";position:absolute;top:-1px;left:0;width:0;height:1px;background:var(--gold);
+  transition:width .4s ease}
+.card:hover::before{width:100%}
 .card .no{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.1em}
 .card h3{margin-top:12px;font-size:16px;color:var(--fg);font-weight:600;letter-spacing:-.005em}
-.card p{margin-top:10px;font-size:14px;line-height:1.72;color:var(--ink-2)}
+.card p{margin-top:10px;font-size:14px;line-height:1.72;color:var(--ink-2);max-width:40ch}
 .card code{font-family:var(--mono);font-size:12px;background:rgba(214,172,88,.12);color:var(--gold-soft);
   padding:1px 5px;border-radius:3px}
 @media (max-width:900px){.grid3{grid-template-columns:1fr 1fr}}
@@ -328,27 +335,6 @@ h2{font-size:clamp(26px,3.2vw,38px);line-height:1.22;letter-spacing:-.02em;color
 }
 
 /* FAQ */
-.faq{display:grid;gap:0;border-top:1px solid var(--line-2)}
-details{border-bottom:1px solid var(--line-2)}
-details summary{cursor:pointer;list-style:none;padding:20px 4px;min-height:44px;display:flex;align-items:center;
-  justify-content:space-between;gap:20px;font-size:16px;color:var(--fg)}
-details summary::-webkit-details-marker{display:none}
-details summary .pm{font-family:var(--mono);color:var(--gold);font-size:14px}
-details[open] summary .pm{transform:rotate(45deg)}
-details p{padding:0 4px 22px;font-size:14px;color:var(--ink-2);max-width:62em}
-
-/* 安装 */
-.install{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.panel{border:1px solid var(--line-2);border-radius:14px;overflow:hidden;background:var(--card)}
-.panel .ph{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;
-  border-bottom:1px solid var(--line-2);font-family:var(--mono);font-size:11px;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--ink-3)}
-.panel .ph .tag{color:var(--gold)}
-.panel.is-planned{background:#100E0B}
-.panel.is-planned .ph .tag{color:var(--ink-3)}
-.panel pre{padding:16px;overflow-x:auto;font-family:var(--mono);font-size:13px;line-height:1.85;color:var(--ink-2)}
-.panel pre .c{color:var(--ink-3)}
-.panel .pf{padding:12px 16px;border-top:1px solid var(--line-2);font-size:13px;color:var(--ink-3)}
 @media (max-width:760px){.install{grid-template-columns:1fr}}
 
 /* footer */
@@ -360,6 +346,55 @@ footer{padding:64px 0 72px;position:relative;overflow:hidden}
 .foot nav a:hover{color:var(--fg)}
 .stamp{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-top:10px}
 .constellation{position:absolute;inset:auto 0 -40px 0;height:220px;opacity:.5;pointer-events:none;z-index:0}
+.cta-block{padding-top:clamp(72px,18vh,180px);max-width:52ch}
+.cta-block .cta-line{margin-top:16px;font-size:20px;line-height:1.55;color:var(--fg);max-width:34ch}
+.cta-block .cta-line code{font-family:var(--mono);font-size:16px;background:rgba(214,172,88,.12);color:var(--gold-soft);padding:1px 5px;border-radius:3px}
+.cta-block .btn{margin-top:26px}
+/* 安装 */
+.install{margin-top:72px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.panel{border:1px solid var(--line-2);border-radius:14px;overflow:hidden;background:var(--card)}
+.panel .ph{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;
+  border-bottom:1px solid var(--line-2);font-family:var(--mono);font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-3)}
+.panel .ph .tag{color:var(--gold)}
+.panel.is-planned{background:#100E0B}
+.panel.is-planned .ph .tag{color:var(--ink-3)}
+.panel pre{padding:16px;overflow-x:auto;font-family:var(--mono);font-size:13px;line-height:1.85;color:var(--ink-2)}
+.panel pre .c{color:var(--ink-3)}
+.panel .pf{padding:12px 16px;border-top:1px solid var(--line-2);font-size:13px;color:var(--ink-3)}
+
+.faqx{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:64px;align-items:start;position:relative}
+.faqx .q{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.qs{list-style:none;margin:0;padding:0}
+.qs li{margin:0}
+.qs label{display:grid;grid-template-columns:14px minmax(0,1fr);gap:12px;align-items:baseline;
+  font-size:17px;line-height:1.5;color:var(--ink-3);padding:9px 0;cursor:pointer;transition:color .18s;
+  min-height:44px}
+.qs label:hover{color:var(--ink-2)}
+.qs .dt{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.55;transform:translateY(-2px)}
+#fq1:checked ~ .qs label[for="fq1"],#fq2:checked ~ .qs label[for="fq2"],
+#fq3:checked ~ .qs label[for="fq3"],#fq4:checked ~ .qs label[for="fq4"],
+#fq5:checked ~ .qs label[for="fq5"]{color:var(--fg)}
+#fq1:checked ~ .qs label[for="fq1"] .dt,#fq2:checked ~ .qs label[for="fq2"] .dt,
+#fq3:checked ~ .qs label[for="fq3"] .dt,#fq4:checked ~ .qs label[for="fq4"] .dt,
+#fq5:checked ~ .qs label[for="fq5"] .dt{background:var(--gold);opacity:1}
+.faqx:has(#fq1:focus-visible) label[for="fq1"],.faqx:has(#fq2:focus-visible) label[for="fq2"],
+.faqx:has(#fq3:focus-visible) label[for="fq3"],.faqx:has(#fq4:focus-visible) label[for="fq4"],
+.faqx:has(#fq5:focus-visible) label[for="fq5"]{outline:2px solid var(--gold);outline-offset:4px;border-radius:4px}
+.as{position:sticky;top:120px;min-height:9em}
+.as .a{display:none;animation:afade .15s ease both}
+.as .a p{font-size:21px;line-height:1.5;color:var(--fg);max-width:34ch;font-weight:400}
+.as .a code{font-family:var(--mono);font-size:15px;background:rgba(214,172,88,.12);color:var(--gold-soft);padding:1px 5px;border-radius:3px}
+#fq1:checked ~ .as .a1,#fq2:checked ~ .as .a2,#fq3:checked ~ .as .a3,
+#fq4:checked ~ .as .a4,#fq5:checked ~ .as .a5{display:block}
+@keyframes afade{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+@media (max-width:900px){
+  .faqx{grid-template-columns:1fr;row-gap:18px}
+  .as{position:static;min-height:0}
+  .as .a p{font-size:17px;max-width:none}
+}
+@media (prefers-reduced-motion:reduce){.as .a{animation:none}}
+
 @media (prefers-contrast:more){:root{--ink-3:#C9C2AE;--line:rgba(214,172,88,.4);--line-2:rgba(242,237,223,.28)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -737,17 +772,26 @@ unsafe 所在：neo-memmap（mmap 包装）· nt-nfi（FFI 边界）
         <span class="mono">05 — 常见问题</span>
         <h2>五个会被真问到的问题</h2>
       </div>
-      <div class="faq">
-        <details open><summary>NeoTrix 和普通的 AI 编程助手有什么不同？<span class="pm">+</span></summary>
-          <p>普通助手把提示词转发给模型再应用补丁；NeoTrix 自己拥有推理、记忆、行动、自我修改与验证。它的能力清单由注册表与拓扑门对账，而不是一份手写特性表。</p></details>
-        <details><summary>12 道架构门到底在检查什么？<span class="pm">+</span></summary>
-          <p>层依赖方向、命名、真值面（声称存在却未编译的代码）、任务台账蜕皮、门判据未生效、装饰符号噪声、未接线规格、能力活体、CI 接线、工具入口、文档漂移、crate 数量裁决。每道门都带探针，证明它在违规时会红；不能失败的门按 bug 处理。</p></details>
-        <details><summary>现在可以安装吗？<span class="pm">+</span></summary>
-          <p>可以从源码构建：<code style="font-family:var(--mono);font-size:13px">cargo build --release</code>，然后 <code style="font-family:var(--mono);font-size:13px">cargo run -- --help</code>。签名二进制、安装脚本与桌面安装包尚未发布，页面上标 \u201cplanned\u201d 的命令请当作路线图。</p></details>
-        <details><summary>neobot 是什么？<span class="pm">+</span></summary>
-          <p>本地优先的个人智能体桌面壳：SQLite 存储、本地网关、失败关闭的审批契约。它与 CLI 共用同一套能力脊柱，桌面上按下的动作与命令行敲的是同一个能力节点。</p></details>
-        <details><summary>许可证？<span class="pm">+</span></summary>
-          <p>MIT，整个 workspace 无专有例外。核心 <code style="font-family:var(--mono);font-size:13px">neo-core</code> 零 unsafe；unsafe 只出现在 mmap、sysctl、FFI、裸机分配器等平台边界 crate。</p></details>
+      <div class="faqx">
+        <input class="q" type="radio" name="faq" id="fq1" checked>
+        <input class="q" type="radio" name="faq" id="fq2">
+        <input class="q" type="radio" name="faq" id="fq3">
+        <input class="q" type="radio" name="faq" id="fq4">
+        <input class="q" type="radio" name="faq" id="fq5">
+        <ol class="qs">
+          <li><label for="fq1"><span class="dt"></span>NeoTrix 和普通的 AI 编程助手有什么不同？</label></li>
+          <li><label for="fq2"><span class="dt"></span>12 道架构门到底在检查什么？</label></li>
+          <li><label for="fq3"><span class="dt"></span>现在可以安装吗？</label></li>
+          <li><label for="fq4"><span class="dt"></span>neobot 是什么？</label></li>
+          <li><label for="fq5"><span class="dt"></span>许可证？</label></li>
+        </ol>
+        <div class="as" aria-live="polite">
+          <div class="a a1"><p>普通助手把提示词转发给模型再应用补丁；NeoTrix 自己拥有推理、记忆、行动、自我修改与验证。它的能力清单由注册表与拓扑门对账，而不是一份手写特性表。</p></div>
+          <div class="a a2"><p>层依赖方向、命名、真值面（声称存在却未编译的代码）、任务台账蜕皮、门判据未生效、装饰符号噪声、未接线规格、能力活体、CI 接线、工具入口、文档漂移、crate 数量裁决。每道门都带探针，证明它在违规时会红；不能失败的门按 bug 处理。</p></div>
+          <div class="a a3"><p>可以从源码构建：<code>cargo build --release</code>，然后 <code>cargo run -- --help</code>。签名二进制、安装脚本与桌面安装包尚未发布，页面上标 “planned” 的命令请当作路线图。</p></div>
+          <div class="a a4"><p>本地优先的个人智能体桌面壳：SQLite 存储、本地网关、失败关闭的审批契约。它与 CLI 共用同一套能力脊柱，桌面上按下的动作与命令行敲的是同一个能力节点。</p></div>
+          <div class="a a5"><p>MIT，整个 workspace 无专有例外。核心 <code>neo-core</code> 零 unsafe；unsafe 只出现在 mmap、sysctl、FFI、裸机分配器等平台边界 crate。</p></div>
+        </div>
       </div>
     </div>
   </section>
@@ -755,10 +799,10 @@ unsafe 所在：neo-memmap（mmap 包装）· nt-nfi（FFI 边界）
   <!-- ───────── INSTALL ───────── -->
   <section id="install" style="border-bottom:0">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="cta-block">
         <span class="mono">06 — 运行</span>
-        <h2>今天就能跑的那条路</h2>
-        <p>二进制还没发。别照抄营销页里的 <code style="font-family:var(--mono);font-size:13px">curl | bash</code>——从源码构建是唯一验证过的路径。</p>
+        <p class="cta-line">二进制还没发。今天能从源码跑通的，只有这一条路——别照抄营销页里的 <code>curl | bash</code>。</p>
+        <a class="btn solid" href="guide/getting-started">看构建步骤 <span class="arw">↗</span></a>
       </div>
       <div class="install">
         <div class="panel">
