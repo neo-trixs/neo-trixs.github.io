@@ -4,7 +4,7 @@
 > an L0–L6 layered kernel with a consciousness core (ConsciousnessTree), an ntOS no_std
 > microkernel with capability tokens and a bare-metal boot gate, a 21,280-byte INT8 reflex
 > decision model with zero floats, E8 64-state deterministic reasoning, 4096-dimensional VSA
-> hypercube memory, the SEAL self-evolution loop, and 13 architecture gates. Zero unsafe code
+> hypercube memory, the SEAL self-evolution loop, and 12 architecture gates. Zero unsafe code
 > in the core. Version 0.30.0 — MIT licensed.
 
 Current state (2026-12): 33 crates · 3,440 Rust files · ~1.4M lines of Rust · 23,329 test
@@ -15,7 +15,7 @@ functions · 373 registered capability modules · 931 capability tags · 87 depe
 
 - **Not an LLM wrapper.** NeoTrix owns reasoning (E8 64-state hexagram axis router), memory
   (VSA hypercube + SQLite FTS5/BM25 KB), action (sandboxed tools, MCP gateway, multi-agent),
-  self-modification (SEAL loop, autofixer, evolution daemon) and verification (13 gates that
+  self-modification (SEAL loop, autofixer, evolution daemon) and verification (12 gates that
   audit the architecture, not just the tests).
 - **A capability graph, not a feature list.** Every capability is a registry node reconciled
   against real code paths by the topology gate; the star map on the homepage renders exactly
