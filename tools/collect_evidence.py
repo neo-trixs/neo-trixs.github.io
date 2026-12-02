@@ -75,15 +75,18 @@ def trend(prev, cur):
         return ((g.get("arch_audit") or {}).get("verdicts") or {}).get("PASS", 0)
 
     def boot(g):
-        return sum(1 for v in ((g.get("boot_gate") or {}).get("checks") or {}).values()
-                   if v == "PASS")
+        checks = (g.get("boot_gate") or {}).get("checks")
+        if not checks:
+            return None  # 没跑 ≠ 跑挂了；缺席记 None，不记 0
+        return sum(1 for v in checks.values() if v == "PASS")
 
     def cap(g, key):
         return (g.get("capability") or {}).get(key)
 
+    pb, cb = boot(pg), boot(cg)
     out = {"prev_at": prev.get("at"), "prev_commit": prev.get("commit"),
            "gates_delta": passed(cg) - passed(pg),
-           "boot_delta": boot(cg) - boot(pg)}
+           "boot_delta": None if (pb is None or cb is None) else cb - pb}
     for key in ("modules", "edges", "caps_entries"):
         a, b = cap(pg, key), cap(cg, key)
         out[key + "_delta"] = None if (a is None or b is None) else b - a
@@ -96,7 +99,42 @@ def fmt_delta(n):
     return ("+" if n > 0 else "−" if n < 0 else "±") + str(abs(n))
 
 
-def stamp(page, entry):
+def spark(runs, width=600, height=64, pad=10):
+    """Mini SVG of gates-passed over the recorded runs. Static markup: no fetch, no JS."""
+    pts = []
+    for r in runs[-20:]:
+        g = (r.get("gates") or {}).get("arch_audit") or {}
+        pts.append(((g.get("verdicts") or {}).get("PASS", 0), g.get("gates", 0) or 0))
+    if not pts:
+        return ""
+    top = max([t for _, t in pts] + [1])
+    lo = min([p for p, _ in pts] + [0])
+    span = max(top - lo, 1)
+    n = len(pts)
+    def xy(i, v):
+        x = pad + (width - 2 * pad) * (i / max(n - 1, 1) if n > 1 else 0.5)
+        y = height - pad - (height - 2 * pad) * ((v - lo) / span)
+        return round(x, 1), round(y, 1)
+    coords = [xy(i, p) for i, (p, _) in enumerate(pts)]
+    path = " ".join(("M" if i == 0 else "L") + "%s %s" % c for i, c in enumerate(coords))
+    dots = "".join('<circle cx="%s" cy="%s" r="2.6" fill="%s"/>' %
+                   (x, y, "#D6AC58" if p >= t and t else "#C98B6B")
+                   for (x, y), (p, t) in zip(coords, pts))
+    last = pts[-1]
+    label = "最近 %d 次实跑的门通过数：" % n + "、".join(str(p) for p, _ in pts) +             "（满值 %d，最新 %d）" % (last[1] or top, last[0])
+    return ('<div class="ev-spark">'
+            '<svg viewBox="0 0 %d %d" role="img" aria-label="%s">'
+            '<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="#2A2519" stroke-width="1"/>'
+            '<path d="%s" fill="none" stroke="#D6AC58" stroke-width="1.4" stroke-linejoin="round"/>'
+            '%s</svg>'
+            '<span class="cap">最近 %d 次实跑 · 门通过数 <b>%s</b></span>'
+            '</div>') % (width, height, label, pad, height - pad, width - pad, height - pad,
+                         path, dots, n,
+                         " / ".join(str(p) for p, _ in (pts if n <= 8 else pts[-4:])))
+
+
+def stamp(page, entry, runs):
+    """"""
     """Rewrite the one-line provenance stamp in index.html (no JS, no fetch)."""
     html = open(page, encoding="utf-8").read()
     g = entry["gates"]["arch_audit"]
@@ -118,17 +156,36 @@ def stamp(page, entry):
     new, n = re.subn(r'[ \t]*<p class="ev-stamp".*?</p>\n', line, html, count=1, flags=re.S)
     if n == 0:
         sys.exit("no <p class=\"ev-stamp\"> placeholder in index.html")
+    block = spark(runs)
+    new, m2 = re.subn(r'<!-- ev-spark:start -->.*?<!-- ev-spark:end -->',
+                      "<!-- ev-spark:start -->\n        " + block + "\n        <!-- ev-spark:end -->",
+                      new, count=1, flags=re.S)
+    if m2 == 0:
+        sys.exit('no <!-- ev-spark:start --> marker in index.html')
     open(page, "w", encoding="utf-8").write(new)
     return line.strip()
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--neo", required=True, help="path to the NeoTrix checkout")
+    ap.add_argument("--neo", default=None, help="path to the NeoTrix checkout")
+    ap.add_argument("--refresh-page", action="store_true",
+                    help="re-render index.html from evidence.json without running any gate")
     ap.add_argument("--skip-boot", action="store_true", help="skip make boot-gate (needs qemu)")
     ap.add_argument("--since", default=None,
                     help="baseline: a recorded commit sha prefix or timestamp prefix (default: last run)")
     a = ap.parse_args()
+
+    if a.refresh_page:
+        history = json.load(open(EVIDENCE, encoding="utf-8"))
+        latest = history.get("latest") or (history.get("runs") or [])[-1]
+        print(stamp(os.path.join(SITE, "index.html"), latest, history.get("runs") or []))
+        print("page refreshed from evidence.json (%d runs), nothing executed"
+              % len(history.get("runs") or []))
+        return
+
+    if not a.neo:
+        ap.error("--neo is required unless --refresh-page is used")
     neo = os.path.abspath(a.neo)
 
     now = datetime.datetime.now().astimezone()
@@ -170,7 +227,7 @@ def main():
         json.dump(history, f, ensure_ascii=False, indent=1)
         f.write("\n")
 
-    print(stamp(os.path.join(SITE, "index.html"), entry))
+    print(stamp(os.path.join(SITE, "index.html"), entry, history["runs"]))
     print("wrote evidence.json (%d runs)" % len(history["runs"]))
     print(json.dumps(gates, ensure_ascii=False))
     print("trend:", json.dumps(entry["trend"], ensure_ascii=False))

@@ -104,11 +104,83 @@
     "edges_delta": 0,
     "caps_entries_delta": 0
    }
+  },
+  {
+   "at": "2026-12-02T19:15:02+08:00",
+   "at_display": "2026-12-02 19:15",
+   "commit": "4dcb7512a",
+   "repo": "neo-trixs/NeoTrix",
+   "gates": {
+    "arch_audit": {
+     "verdict": "PASS",
+     "rc": 0,
+     "gates": 12,
+     "verdicts": {
+      "PASS": 12
+     }
+    },
+    "capability": {
+     "modules": 373,
+     "edges": 87,
+     "caps_entries": 931,
+     "caps_unique": 896
+    }
+   },
+   "trend": {
+    "prev_at": "2026-12-02T19:04:28+08:00",
+    "prev_commit": "4dcb7512a",
+    "gates_delta": 0,
+    "boot_delta": -4,
+    "modules_delta": 0,
+    "edges_delta": 0,
+    "caps_entries_delta": 0
+   }
+  },
+  {
+   "at": "2026-12-02T19:17:04+08:00",
+   "at_display": "2026-12-02 19:17",
+   "commit": "4dcb7512a",
+   "repo": "neo-trixs/NeoTrix",
+   "gates": {
+    "arch_audit": {
+     "verdict": "PASS",
+     "rc": 0,
+     "gates": 12,
+     "verdicts": {
+      "PASS": 12
+     }
+    },
+    "boot_gate": {
+     "verdict": "PASS",
+     "rc": 0,
+     "checks": {
+      "G-BOOT": "PASS",
+      "G-BOOT-RUN": "PASS",
+      "G-BOOT-PERF": "PASS",
+      "G-BOOT-SMP": "PASS"
+     }
+    },
+    "capability": {
+     "modules": 373,
+     "edges": 87,
+     "caps_entries": 931,
+     "caps_unique": 896
+    }
+   },
+   "trend": {
+    "prev_at": "2026-12-02T19:15:02+08:00",
+    "prev_commit": "4dcb7512a",
+    "gates_delta": 0,
+    "boot_delta": null,
+    "modules_delta": 0,
+    "edges_delta": 0,
+    "caps_entries_delta": 0
+   }
   }
  ],
  "latest": {
-  "at": "2026-12-02T19:04:28+08:00",
-  "at_display": "2026-12-02 19:04",
+  "at": "2026-12-02T19:17:04+08:00",
+  "at_display": "2026-12-02 19:17",
   "commit": "4dcb7512a",
   "repo": "neo-trixs/NeoTrix",
   "gates": {
@@ -138,10 +210,10 @@
    }
   },
   "trend": {
-   "prev_at": "2026-12-02T18:50:27+08:00",
-   "prev_commit": "7cb4fb447",
+   "prev_at": "2026-12-02T19:15:02+08:00",
+   "prev_commit": "4dcb7512a",
    "gates_delta": 0,
-   "boot_delta": 0,
+   "boot_delta": null,
    "modules_delta": 0,
    "edges_delta": 0,
    "caps_entries_delta": 0
