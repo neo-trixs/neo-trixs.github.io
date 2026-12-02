@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <em>The agent that learns to think</em><br>
+  <em>The cognitive OS that draws its own capability map</em><br>
   <code>neo-trixs.github.io</code> — the NeoTrix homepage
 </p>
 
@@ -11,41 +11,54 @@
 
 ## What this is
 
-This is the GitHub Pages site for **NeoTrix** — an open-source AI-native developer toolkit with self-evolving reasoning.
-
-- **`index.html`** — the Liquid Glass galaxy homepage (interactive E8 visualization, glassmorphism panels, live telemetry)
-- **`/guide/*`** — VitePress documentation (getting started, CLI reference, architecture)
-- **`/api/*`** — API and integration documentation
-- **`product-landing-index.html`** — archived single-page narrative landing (kept as reference)
-
-## Local development
-
-The site is built from `docs/` in the [NeoTrix](https://github.com/neo-trixs/NeoTrix) repository with VitePress.
-
-```sh
-cd docs
-npm install
-npm run dev      # live preview at localhost:5173
-npm run build    # output → docs/.vitepress/dist
-```
-
-The built output is committed to this repo's `main` branch and served by GitHub Pages.
-
-## Structure
+The GitHub Pages site for **NeoTrix** — an open-source, self-evolving cognitive operating
+system in Rust (v0.30.0). The homepage is a live capability star map, not a marketing shell:
+every planet is a capability module from `.neo/capability_registry.json`, the same registry the
+topology gate reconciles against real code paths.
 
 | Path | Content |
 |------|---------|
-| `/` | Liquid Glass galaxy homepage |
-| `/guide/getting-started` | Install & first session |
-| `/guide/cli` | CLI command reference |
-| `/guide/rules-system` | Architecture rules (R-P1 …) |
-| `/guide/user` | User manual |
-| `/api/overview` | API overview |
-| `/api/events` | Event bus reference |
-| `/api/mcp-2026-ecosystem` | MCP ecosystem notes |
+| `index.html` | Capability star map: consciousness core, 8 code galaxies, 4 dimension nebulae, SEAL ring |
+| `llms.txt` | Machine-readable summary for AI crawlers and answer engines |
+| `robots.txt` / `sitemap.xml` | Crawl policy (AI agents explicitly allowed) and 21-page sitemap |
+| `/guide/*` | Documentation built from the NeoTrix repo (getting started, CLI, desktop, rules) |
+| `/api/*` | API, events and MCP ecosystem docs |
+| `galaxy-3d-v1.html`, `product-landing-index.html` | Earlier visualisations, kept as reference |
 
-## Links
+## The star map is generated, not drawn by hand
 
-- [NeoTrix repository](https://github.com/neo-trixs/NeoTrix)
-- [NeoTrix profile](https://github.com/neo-trixs)
-- [NeoTrix releases](https://github.com/neo-trixs/NeoTrix/releases)
+```sh
+# 1. build the capability network from the registry
+python3 tools/build_galaxy.py /path/to/NeoTrix galaxy.js
+# → 373 nodes · 87 edges · 931 capability tags
+
+# 2. paste the one-line `const GALAXY = …` into index.html
+```
+
+`tools/build_galaxy.py` maps registry domains to the eight display galaxies and registry
+abstraction layers to the three code shells (composite → orchestrator → domain service). The
+capability overview cards below the map compute their counts from `GALAXY` at runtime, so the
+page cannot drift from its data.
+
+## Local development
+
+The guide and API pages are built from `docs/` in the
+[NeoTrix repository](https://github.com/neo-trixs/NeoTrix) with VitePress; the homepage in this
+repo is plain HTML plus three.js and needs no build.
+
+```sh
+python3 -m http.server 8000      # preview the homepage and built docs
+npm test                          # static gates + galaxy module tests
+npm run bench                     # render-loop budget benchmark
+```
+
+`npm test` gates duplicates ids, tag balance, required anchors, a module syntax check, i18n
+switching, search, wheel zoom and the reduced-motion configuration.
+
+## Design and accessibility
+
+The page follows Apple's Human Interface Guidelines where they apply to the web: an 11 px type
+floor for functional labels, ≥ 4.5:1 contrast for body text (measured, not assumed), 44 px hit
+targets, visible keyboard focus, a skip link, `prefers-reduced-motion`, `prefers-contrast` and
+`prefers-reduced-transparency` fallbacks, and glass only on the floating functional layer — never
+behind body text.

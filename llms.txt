@@ -1,0 +1,55 @@
+# NeoTrix
+
+> NeoTrix (Neo) is an open-source self-evolving cognitive operating system written in Rust:
+> an L0–L6 layered kernel with a consciousness core (ConsciousnessTree), an ntOS no_std
+> microkernel with capability tokens and a bare-metal boot gate, a 21,280-byte INT8 reflex
+> decision model with zero floats, E8 64-state deterministic reasoning, 4096-dimensional VSA
+> hypercube memory, the SEAL self-evolution loop, and 12 architecture gates. Zero unsafe code
+> in the core. Version 0.30.0 — MIT licensed.
+
+Current state (2026-12): 33 crates · 3,440 Rust files · ~1.4M lines of Rust · 23,329 test
+functions · 373 registered capability modules · 931 capability tags · 87 dependency links ·
+881k-node SQLite knowledge base · desktop app on Tauri v2 · CLI with 32 `nt-*` binaries.
+
+## What it is, precisely
+
+- **Not an LLM wrapper.** NeoTrix owns reasoning (E8 64-state hexagram axis router), memory
+  (VSA hypercube + SQLite FTS5/BM25 KB), action (sandboxed tools, MCP gateway, multi-agent),
+  self-modification (SEAL loop, autofixer, evolution daemon) and verification (12 gates that
+  audit the architecture, not just the tests).
+- **A capability graph, not a feature list.** Every capability is a registry node reconciled
+  against real code paths by the topology gate; the star map on the homepage renders exactly
+  that registry.
+- **Bare metal to desktop.** The same capability spine drives a no_std x86_64 microkernel
+  (ntOS: NeoKernel, capability tokens, NFI v1 ABI), a CLI, and a Tauri desktop app.
+
+## Docs
+
+- [Homepage — capability star map](https://neo-trixs.github.io/): interactive map of the 373
+  capability modules in 8 galaxies; click a planet for its capabilities.
+- [Getting started](https://neo-trixs.github.io/guide/getting-started): install and first session.
+- [CLI reference](https://neo-trixs.github.io/guide/cli): command surface.
+- [Desktop app](https://neo-trixs.github.io/guide/desktop): Tauri v2 client.
+- [Rules system](https://neo-trixs.github.io/guide/rules-system): the R-P canon that governs
+  self-modification.
+- [API overview](https://neo-trixs.github.io/api/overview) and
+  [events](https://neo-trixs.github.io/api/events).
+- [MCP ecosystem](https://neo-trixs.github.io/api/mcp-2026-ecosystem).
+
+## Source
+
+- [Repository](https://github.com/neo-trixs/NeoTrix): Rust workspace, 33 crates.
+- [Design docs](https://github.com/neo-trixs/NeoTrix/tree/main/docs): architecture, standards,
+  absorption records.
+- [llms.txt in the repo](https://github.com/neo-trixs/NeoTrix/blob/main/llms.txt): the
+  agent-facing entry point to the codebase (pointer discipline, one source of truth).
+
+## Optional
+
+- [Knowledge graph viewer](https://neo-trixs.github.io/assets/knowledge_graph_viewer.html)
+- [Galaxy visualisation (v1)](https://neo-trixs.github.io/galaxy-3d-v1.html)
+
+## Citation
+
+NeoTrix — self-evolving cognitive OS (v0.30.0), neo-trixs/NeoTrix, MIT.
+Homepage: https://neo-trixs.github.io/ · Source: https://github.com/neo-trixs/NeoTrix
