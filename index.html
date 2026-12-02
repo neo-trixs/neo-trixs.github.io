@@ -249,7 +249,55 @@ h2{font-size:clamp(26px,3.2vw,38px);line-height:1.22;letter-spacing:-.02em;color
 .cap td:first-child{font-family:var(--mono);font-size:13px;color:var(--gold-soft)}
 .cap td.num{text-align:right;font-family:var(--mono);color:var(--ink-2)}
 .cap tfoot td{border-top:1px solid var(--line);color:var(--fg)}
-.cap-wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:44px;align-items:start}
+.galx{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);column-gap:64px;align-items:start}
+.galx .q{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.gal{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-2)}
+.gal li{border-bottom:1px solid var(--line-2)}
+.gal label{display:grid;grid-template-columns:14px minmax(0,120px) minmax(0,1fr) auto;gap:14px;
+  align-items:baseline;padding:13px 0;min-height:44px;cursor:pointer;color:var(--ink-3);
+  transition:color .18s}
+.gal label:hover{color:var(--ink-2)}
+.gal .dt{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.5;transform:translateY(-2px)}
+.gal .code{font-family:var(--mono);font-size:13px;letter-spacing:.02em}
+.gal .job{font-size:14.5px}
+.gal .figs{font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums;color:var(--ink-3)}
+.gal .figs .sl{opacity:.4;padding:0 3px}
+#g1:checked ~ div label[for="g1"],#g2:checked ~ div label[for="g2"],#g3:checked ~ div label[for="g3"],
+#g4:checked ~ div label[for="g4"],#g5:checked ~ div label[for="g5"],#g6:checked ~ div label[for="g6"],
+#g7:checked ~ div label[for="g7"],#g8:checked ~ div label[for="g8"]{color:var(--fg)}
+#g1:checked ~ div label[for="g1"] .dt,#g2:checked ~ div label[for="g2"] .dt,
+#g3:checked ~ div label[for="g3"] .dt,#g4:checked ~ div label[for="g4"] .dt,
+#g5:checked ~ div label[for="g5"] .dt,#g6:checked ~ div label[for="g6"] .dt,
+#g7:checked ~ div label[for="g7"] .dt,#g8:checked ~ div label[for="g8"] .dt{background:var(--gold);opacity:1}
+.galx:has(#g1:focus-visible) label[for="g1"],.galx:has(#g2:focus-visible) label[for="g2"],
+.galx:has(#g3:focus-visible) label[for="g3"],.galx:has(#g4:focus-visible) label[for="g4"],
+.galx:has(#g5:focus-visible) label[for="g5"],.galx:has(#g6:focus-visible) label[for="g6"],
+.galx:has(#g7:focus-visible) label[for="g7"],.galx:has(#g8:focus-visible) label[for="g8"]{
+  outline:2px solid var(--gold);outline-offset:3px;border-radius:3px}
+.gal-total{margin-top:18px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--ink-3)}
+.gal-total b{color:var(--ink-2);font-weight:400}
+.gal-pane{position:sticky;top:120px;padding-top:13px}
+.gal-pane .a{display:none;animation:afade .15s ease both}
+.gal-pane h3{font-family:var(--mono);font-size:13px;letter-spacing:.1em;color:var(--gold-soft);font-weight:400}
+.gal-pane .big{display:flex;align-items:baseline;gap:10px;margin-top:10px}
+.gal-pane .m{font-family:var(--mono);font-size:40px;line-height:1;color:var(--fg);font-variant-numeric:tabular-nums}
+.gal-pane .lb{font-size:12px;color:var(--ink-3);margin-right:14px}
+.gal-pane .share{margin-top:14px;height:3px;background:var(--line-2);border-radius:2px;overflow:hidden}
+.gal-pane .share span{display:block;height:100%;background:var(--gold);border-radius:2px}
+.gal-pane p{margin-top:12px;font-size:14px;line-height:1.7;color:var(--ink-2);max-width:30ch}
+.gal-pane .btn{margin-top:20px}
+.gal-note{margin-top:28px;padding-top:18px;border-top:1px solid var(--line-2);font-size:13px;
+  line-height:1.7;color:var(--ink-3);max-width:32ch}
+#g1:checked ~ .gal-pane .a1,#g2:checked ~ .gal-pane .a2,#g3:checked ~ .gal-pane .a3,
+#g4:checked ~ .gal-pane .a4,#g5:checked ~ .gal-pane .a5,#g6:checked ~ .gal-pane .a6,
+#g7:checked ~ .gal-pane .a7,#g8:checked ~ .gal-pane .a8{display:block}
+@media (max-width:900px){
+  .galx{grid-template-columns:1fr;row-gap:26px}
+  .gal label{grid-template-columns:14px minmax(0,96px) minmax(0,1fr) auto;gap:10px}
+  .gal .job{font-size:13.5px}
+  .gal-pane{position:static}
+  .gal-pane .m{font-size:32px}
+}
 .cap-aside{border:1px solid var(--line);border-radius:14px;padding:26px;background:linear-gradient(160deg,rgba(214,172,88,.08),transparent 60%)}
 .cap-aside h3{font-size:15px;color:var(--fg);font-weight:600}
 .cap-aside p{margin-top:10px;font-size:14px;color:var(--ink-2)}
@@ -535,25 +583,63 @@ footer{padding:64px 0 72px;position:relative;overflow:hidden}
         <h2>八座星系，一张能对账的表</h2>
         <p>数字不是手写的：来自能力注册表，被拓扑门逐条对到真实源码路径后才允许出现在这里。</p>
       </div>
-      <div class="cap-wrap">
-        <table class="cap">
-          <thead><tr><th scope="col">星系</th><th scope="col">职责</th><th scope="col" style="text-align:right">模块</th><th scope="col" style="text-align:right">能力</th></tr></thead>
-          <tbody>
-            <tr><td>NT-CORE</td><td>意识核心 · 推理 · 策略 · 审计</td><td class="num">53</td><td class="num">130</td></tr>
-            <tr><td>NT-MIND</td><td>进化 · 吸收 · 自检 · 技能</td><td class="num">71</td><td class="num">180</td></tr>
-            <tr><td>NT-MEMORY</td><td>知识库 · VSA · 证据 · 检索</td><td class="num">49</td><td class="num">132</td></tr>
-            <tr><td>NT-WORLD</td><td>感知 · 抓取 · 世界模型</td><td class="num">38</td><td class="num">85</td></tr>
-            <tr><td>NT-ACT</td><td>执行 · 沙箱 · MCP · 多智能体</td><td class="num">42</td><td class="num">83</td></tr>
-            <tr><td>NT-IO</td><td>网关 · 多模态 · 会话</td><td class="num">81</td><td class="num">221</td></tr>
-            <tr><td>NT-SHIELD</td><td>安全 · 越狱检测 · 策略执行</td><td class="num">28</td><td class="num">72</td></tr>
-            <tr><td>NT-REPAIR</td><td>因果追溯 · 自愈</td><td class="num">11</td><td class="num">28</td></tr>
-          </tbody>
-          <tfoot><tr><td colspan="2">合计 · 87 条依赖边</td><td class="num">373</td><td class="num">931</td></tr></tfoot>
-        </table>
-        <div class="cap-aside">
-          <h3>同一份数据的两种画法</h3>
-          <p>星图把 373 个模块排成四维星云（每维两座星系），点击任意星球可看到它提供的能力与所属层。形状与表格来自同一个注册表导出。</p>
-          <a class="btn" style="margin-top:18px" href="starmap.html">打开星图 <span class="arw">↗</span></a>
+      <div class="galx">
+        <input class="q" type="radio" name="gal" id="g1" checked>
+        <input class="q" type="radio" name="gal" id="g2">
+        <input class="q" type="radio" name="gal" id="g3">
+        <input class="q" type="radio" name="gal" id="g4">
+        <input class="q" type="radio" name="gal" id="g5">
+        <input class="q" type="radio" name="gal" id="g6">
+        <input class="q" type="radio" name="gal" id="g7">
+        <input class="q" type="radio" name="gal" id="g8">
+        <div>
+          <ol class="gal">
+          <li><label for="g1"><span class="dt"></span><span class="code">NT-CORE</span><span class="job">意识核心 · 推理 · 策略 · 审计</span><span class="figs">53<span class="sl">/</span>130</span></label></li>
+          <li><label for="g2"><span class="dt"></span><span class="code">NT-MIND</span><span class="job">进化 · 吸收 · 自检 · 技能</span><span class="figs">71<span class="sl">/</span>180</span></label></li>
+          <li><label for="g3"><span class="dt"></span><span class="code">NT-MEMORY</span><span class="job">知识库 · VSA · 证据 · 检索</span><span class="figs">49<span class="sl">/</span>132</span></label></li>
+          <li><label for="g4"><span class="dt"></span><span class="code">NT-WORLD</span><span class="job">感知 · 抓取 · 世界模型</span><span class="figs">38<span class="sl">/</span>85</span></label></li>
+          <li><label for="g5"><span class="dt"></span><span class="code">NT-ACT</span><span class="job">执行 · 沙箱 · MCP · 多智能体</span><span class="figs">42<span class="sl">/</span>83</span></label></li>
+          <li><label for="g6"><span class="dt"></span><span class="code">NT-IO</span><span class="job">网关 · 多模态 · 会话</span><span class="figs">81<span class="sl">/</span>221</span></label></li>
+          <li><label for="g7"><span class="dt"></span><span class="code">NT-SHIELD</span><span class="job">安全 · 越狱检测 · 策略执行</span><span class="figs">28<span class="sl">/</span>72</span></label></li>
+          <li><label for="g8"><span class="dt"></span><span class="code">NT-REPAIR</span><span class="job">因果追溯 · 自愈</span><span class="figs">11<span class="sl">/</span>28</span></label></li>
+          </ol>
+          <p class="gal-total">合计 <b>373</b> 模块 · <b>931</b> 能力标注 · <b>87</b> 条依赖边</p>
+        </div>
+        <div class="gal-pane" aria-live="polite">
+          <div class="a a1"><h3>NC · NT-CORE</h3>
+            <div class="big"><span class="m">53</span><span class="lb">模块</span><span class="m">130</span><span class="lb">能力</span></div>
+            <div class="share"><span style="width:14%"></span></div>
+            <p>占 373 个模块的 14%；意识核心 · 推理 · 策略 · 审计。</p></div>
+          <div class="a a2"><h3>NM · NT-MIND</h3>
+            <div class="big"><span class="m">71</span><span class="lb">模块</span><span class="m">180</span><span class="lb">能力</span></div>
+            <div class="share"><span style="width:19%"></span></div>
+            <p>占 373 个模块的 19%；进化 · 吸收 · 自检 · 技能。</p></div>
+          <div class="a a3"><h3>NMEM · NT-MEMORY</h3>
+            <div class="big"><span class="m">49</span><span class="lb">模块</span><span class="m">132</span><span class="lb">能力</span></div>
+            <div class="share"><span style="width:13%"></span></div>
+            <p>占 373 个模块的 13%；知识库 · VSA · 证据 · 检索。</p></div>
+          <div class="a a4"><h3>NW · NT-WORLD</h3>
+            <div class="big"><span class="m">38</span><span class="lb">模块</span><span class="m">85</span><span class="lb">能力</span></div>
+            <div class="share"><span style="width:10%"></span></div>
+            <p>占 373 个模块的 10%；感知 · 抓取 · 世界模型。</p></div>
+          <div class="a a5"><h3>NA · NT-ACT</h3>
+            <div class="big"><span class="m">42</span><span class="lb">模块</span><span class="m">83</span><span class="lb">能力</span></div>
+            <div class="share"><span style="width:11%"></span></div>
+            <p>占 373 个模块的 11%；执行 · 沙箱 · MCP · 多智能体。</p></div>
+          <div class="a a6"><h3>NIO · NT-IO</h3>
+            <div class="big"><span class="m">81</span><span class="lb">模块</span><span class="m">221</span><span class="lb">能力</span></div>
+            <div class="share"><span style="width:22%"></span></div>
+            <p>占 373 个模块的 22%；网关 · 多模态 · 会话。</p></div>
+          <div class="a a7"><h3>NS · NT-SHIELD</h3>
+            <div class="big"><span class="m">28</span><span class="lb">模块</span><span class="m">72</span><span class="lb">能力</span></div>
+            <div class="share"><span style="width:8%"></span></div>
+            <p>占 373 个模块的 8%；安全 · 越狱检测 · 策略执行。</p></div>
+          <div class="a a8"><h3>NR · NT-REPAIR</h3>
+            <div class="big"><span class="m">11</span><span class="lb">模块</span><span class="m">28</span><span class="lb">能力</span></div>
+            <div class="share"><span style="width:3%"></span></div>
+            <p>占 373 个模块的 3%；因果追溯 · 自愈。</p></div>
+          <a class="btn" href="starmap.html">打开能力星图 <span class="arw">↗</span></a>
+          <p class="gal-note">星图把 373 个模块排成四维星云（每维两座星系），点击任意星球可看到它提供的能力与所属层。形状与这张索引来自同一份注册表导出。</p>
         </div>
       </div>
     </div>
