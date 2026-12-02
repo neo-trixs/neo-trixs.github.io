@@ -40,6 +40,17 @@ abstraction layers to the three code shells (composite → orchestrator → doma
 capability overview cards below the map compute their counts from `GALAXY` at runtime, so the
 page cannot drift from its data.
 
+## Automation
+
+`.github/workflows/rebuild-docs.yml` rebuilds `/guide` and `/api` from
+`neo-trixs/NeoTrix@main:docs/` daily (03:17 UTC) and on manual dispatch. It syncs only the
+generated directories and files, runs the site gates, and commits only when something
+changed — the star map, `llms.txt`, `robots.txt` and `sitemap.xml` are never touched.
+
+To rebuild immediately after a docs change, run the workflow from the Actions tab
+(`workflow_dispatch`). A push-triggered rebuild would need a PAT stored as a secret in the
+NeoTrix repo; until then the daily run is the backstop.
+
 ## Local development
 
 The guide and API pages are built from `docs/` in the
