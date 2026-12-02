@@ -100,10 +100,11 @@ def fmt_delta(n):
 
 
 def spark(runs, width=600, height=76, pad=12):
-    """Two series over the recorded runs: gates passed and boot checks passed.
+    """Two series over the recorded runs, each in its own band and scaled to its own max.
 
-    Each series is scaled to its own maximum and sits in its own band, so a boot check
-    falling off is visible without pretending both share one axis. Static markup only.
+    Every point carries a native <title> (time · commit · counts) behind a transparent
+    hit circle, and a run where the boot gate did not execute gets a hollow marker instead
+    of a silent gap — a missing run is inspectable, not invisible.
     """
     sel = runs[-20:]
     if not sel:
@@ -120,42 +121,56 @@ def spark(runs, width=600, height=76, pad=12):
             return None, 0
         return sum(1 for v in checks.values() if v == "PASS"), len(checks)
 
+    def head(r):
+        return "%s · %s" % (r.get("at_display") or (r.get("at") or "")[:16],
+                            (r.get("commit") or "?")[:7])
+
     series = [
-        ("门", "#D6AC58", [(10, 34), gates(sel[0])[1]], [gates(r) for r in sel]),
-        ("启动", "#8FA98B", [(44, 64), boot(sel[0])[1]], [boot(r) for r in sel]),
+        ("门", "#D6AC58", (10, 34), [gates(r) for r in sel]),
+        ("启动", "#8FA98B", (44, 64), [boot(r) for r in sel]),
     ]
 
     n = len(sel)
-    def xy(i, v, top, bottom, vmax):
-        x = pad + (width - 2 * pad) * (i / max(n - 1, 1) if n > 1 else 0.5)
-        y = bottom - (bottom - top) * (v / max(vmax, 1))
-        return round(x, 1), round(y, 1)
+    def x_at(i):
+        return pad + (width - 2 * pad) * (i / max(n - 1, 1) if n > 1 else 0.5)
 
-    parts, legend = [], []
-    for label, colour, ((top, bottom), vmax), pts in series:
-        known = [(i, p) for i, (p, _) in enumerate(pts)]
-        known = [(i, p) for i, p in known if pts[i][1] or p is not None]
+    parts = []
+    for label, colour, (top, bottom), pts in series:
+        vmax = max([m for _, m in pts] + [0]) or 1
         parts.append('<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="#2A2519" stroke-width="1"/>'
                      % (pad, bottom, width - pad, bottom))
-        if len(known) == 1:
-            x, y = xy(known[0][0], known[0][1], top, bottom, vmax)
-            parts.append('<circle cx="%s" cy="%s" r="2.6" fill="%s"/>' % (x, y, colour))
-        elif len(known) > 1:
-            coords = [xy(i, p, top, bottom, vmax) for i, p in known]
+        runs_known = [(i, v) for i, (v, m) in enumerate(pts) if v is not None]
+        if len(runs_known) > 1:
+            coords = [(round(x_at(i), 1),
+                       round(bottom - (bottom - top) * (v / vmax), 1)) for i, v in runs_known]
             path = " ".join(("M" if k == 0 else "L") + "%s %s" % c for k, c in enumerate(coords))
             parts.append('<path d="%s" fill="none" stroke="%s" stroke-width="1.4" '
                          'stroke-linejoin="round"/>' % (path, colour))
-            for (x, y), (i, p) in zip(coords, known):
-                full = p >= (pts[i][1] or vmax)
+        for i, (v, m) in enumerate(pts):
+            x, y = round(x_at(i), 1), round(bottom - (bottom - top) * ((v or 0) / vmax), 1)
+            if v is None:
+                tip = "%s · %s 未运行" % (head(sel[i]), label)
+                parts.append('<circle cx="%s" cy="%.1f" r="2.6" fill="none" stroke="%s" '
+                             'stroke-width="1.2" stroke-dasharray="2 2"/>'
+                             % (x, bottom - 2, colour))
+            else:
+                filled = (v >= (m or vmax))
+                tip = "%s · %s %d/%d" % (head(sel[i]), label, v, m or vmax)
                 parts.append('<circle cx="%s" cy="%s" r="2.5" fill="%s"/>'
-                             % (x, y, colour if full else "#C98B6B"))
-        last = next((p for p in reversed(pts) if p[1] or p is not None), (0, 0))
-        legend.append("%s %d/%d" % (label, last[0], last[1] or vmax))
+                             % (x, y, colour if filled else "#C98B6B"))
+            parts.append('<circle cx="%s" cy="%s" r="8" fill="transparent"><title>%s</title></circle>'
+                         % (x, y, tip))
+
+    legend = []
+    for label, colour, (top, bottom), pts in series:
+        vmax = max([m for _, m in pts] + [0]) or 1
+        last = next(((v, m) for (v, m) in reversed(pts) if v is not None), (0, 0))
+        legend.append("%s %s/%d" % (label, "—" if last[0] is None else last[0], last[1] or vmax))
 
     label = ("最近 %d 次实跑：门通过数 %s；启动检查通过数 %s"
              % (n,
                 "、".join(str(gates(r)[0]) for r in sel),
-                "、".join(("—" if boot(r)[0] is None else str(boot(r)[0])) for r in sel)))
+                "、".join(("未运行" if boot(r)[0] is None else str(boot(r)[0])) for r in sel)))
     swatches = ('<span class="lg"><i style="background:#D6AC58"></i>门</span>'
                 '<span class="lg"><i style="background:#8FA98B"></i>启动</span>')
     return ('<div class="ev-spark">'
