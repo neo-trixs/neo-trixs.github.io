@@ -236,14 +236,41 @@ h2{font-size:clamp(26px,3.2vw,38px);line-height:1.22;letter-spacing:-.02em;color
 .t1{background-color:#C9A961}.t2{background-color:#9DB394}.t3{background-color:#D8A585}.t4{background-color:#94A9C4}
 @media (max-width:900px){.two-col{grid-template-columns:1fr;gap:34px}}
 
-/* 对比表 */
-.cmp{width:100%;border-collapse:collapse;font-size:13.5px}
-.cmp th,.cmp td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line-2);vertical-align:top}
-.cmp th{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:400}
-.cmp td:first-child{color:var(--fg);width:26%}
-.cmp td.neo{color:var(--gold-soft)}
-.cmp td.other{color:var(--ink-3)}
-@media (max-width:640px){.cmp{font-size:12.5px}.cmp td,.cmp th{padding:11px 6px}}
+/* 对比：可展开的证据行 */
+.ev{border-top:1px solid var(--line-2)}
+.ev-head,.ev summary{display:grid;grid-template-columns:minmax(96px,.7fr) minmax(0,1.9fr) minmax(0,1.2fr) 28px;
+  gap:18px;align-items:center}
+.ev-head{padding:12px 4px;border-bottom:1px solid var(--line-2);
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.ev details{border-bottom:1px solid var(--line-2)}
+.ev summary{cursor:pointer;list-style:none;padding:17px 4px;min-height:56px;transition:background .18s}
+.ev summary::-webkit-details-marker{display:none}
+.ev summary:hover{background:rgba(214,172,88,.04)}
+.ev summary:hover .pm{border-color:var(--gold)}
+.ev .k{font-size:14.5px;color:var(--fg);font-weight:500}
+.ev .a{font-size:13.5px;color:var(--gold-soft)}
+.ev .b{font-size:13px;color:#B0A88F}  /* 8.6:1 · 与 NeoTrix 列区分但不发虚 */
+.ev .pm{font-family:var(--mono);color:var(--gold);text-align:center;font-size:16px;line-height:1;
+  width:26px;height:26px;border:1px solid var(--line);border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;transition:border-color .18s}
+.ev details[open] summary .pm{transform:rotate(45deg)}
+.ev-body{padding:0 4px 22px}
+.ev-body pre{margin-top:4px;background:#0E0C09;border:1px solid var(--line-2);border-radius:10px;
+  padding:14px 16px;overflow-x:auto;font-family:var(--mono);font-size:12px;line-height:1.8;color:var(--ink-2)}
+.ev-body pre .c{color:var(--ink-3)}
+.ev-cmd{margin-top:10px;font-size:12.5px;color:var(--ink-3)}
+.ev-cmd code{font-family:var(--mono);font-size:12px;background:rgba(214,172,88,.1);color:var(--gold-soft);
+  padding:1px 5px;border-radius:3px}
+.ev a{color:var(--gold-soft);text-decoration:underline;text-decoration-color:rgba(214,172,88,.4)}
+@media (max-width:820px){
+  .ev-head{display:none}
+  .ev summary{grid-template-columns:1fr 24px;gap:6px 12px;padding:16px 2px}
+  .ev .k{grid-column:1;font-size:14px}
+  .ev .a{grid-column:1;font-size:13px}
+  .ev .b{grid-column:1;font-size:12.5px}
+  .ev .b::before{content:"典型 agent：";color:var(--ink-3)}
+  .ev .pm{grid-column:2;grid-row:1}
+}
 
 /* FAQ */
 .faq{display:grid;gap:0;border-top:1px solid var(--line-2)}
@@ -478,20 +505,167 @@ footer{padding:64px 0 72px;position:relative;overflow:hidden}
       <div class="sec-head">
         <span class="mono">04 — 对比</span>
         <h2>和「把提示词转发出去」有什么不同</h2>
+        <p>每一行都能点开看证据，并给出复现命令——不是口号对号。</p>
       </div>
-      <table class="cmp">
-        <thead><tr><th scope="col">维度</th><th scope="col">NeoTrix</th><th scope="col">典型 agent</th></tr></thead>
-        <tbody>
-          <tr><td>推理</td><td class="neo">E8 64 态确定性路由 + Observer 逐步分类</td><td class="other">静态提示词 → 响应</td></tr>
-          <tr><td>自我改进</td><td class="neo">SEAL 环 + 进化守护 + 自动修复</td><td class="other">人工改提示词</td></tr>
-          <tr><td>自我验证</td><td class="neo">12 道架构门，每道带探针</td><td class="other">只有测试套件</td></tr>
-          <tr><td>知识</td><td class="neo">4096 维 VSA + 881k 节点知识库</td><td class="other">无持久记忆</td></tr>
-          <tr><td>裸机</td><td class="neo">ntOS <code>no_std</code> 微内核 + 能力令牌 + 启动门</td><td class="other">必须有宿主系统</td></tr>
-          <tr><td>反射</td><td class="neo">21,280 字节 INT8 模型，零浮点，热替换</td><td class="other">无</td></tr>
-          <tr><td>能力清单</td><td class="neo">373 个注册表节点，拓扑门对账代码</td><td class="other">手写特性表</td></tr>
-          <tr><td>unsafe</td><td class="neo">核心 0，仅平台边界 crate</td><td class="other">视实现而定</td></tr>
-        </tbody>
-      </table>
+
+      <div class="ev">
+        <div class="ev-head" aria-hidden="true">
+          <span>维度</span><span>NeoTrix</span><span>典型 agent</span><span></span>
+        </div>
+
+        <details>
+          <summary>
+            <span class="k">自我验证</span>
+            <span class="a">12 道架构门，每道带探针</span>
+            <span class="b">只有测试套件</span>
+            <span class="pm">+</span>
+          </summary>
+          <div class="ev-body">
+            <pre><span class="c">$ make arch-audit</span>
+  OK   层依赖（1.6s）：PASS
+  OK   命名（4.1s）：PASS
+  OK   真值面（11.2s）：PASS
+  OK   台账蜕皮（0.1s）：PASS
+  OK   门判据未生效审计（0.3s）：PASS
+  OK   装饰符号（5.0s）：PASS
+  OK   未接线规格棘轮（0.2s）：PASS
+  OK   能力活体（3.0s）：PASS
+  OK   CI 腿登记（0.1s）：PASS
+  OK   工具入口（2.8s）：PASS
+  OK   文档 claims（9.7s）：PASS
+  OK   文档漂移（40.8s）：PASS
+裁决分布 {'PASS': 12}</pre>
+            <div class="ev-cmd">复现：<code>make arch-audit</code> · 判据：<code>plugins/scripts/ops/nt_arch_audit.py</code></div>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <span class="k">裸机</span>
+            <span class="a">ntOS <code>no_std</code> 微内核 + 能力令牌 + 启动门</span>
+            <span class="b">必须有宿主系统</span>
+            <span class="pm">+</span>
+          </summary>
+          <div class="ev-body">
+            <pre><span class="c">$ make boot-gate</span>
+G-BOOT — nt-boot32.elf (87224 B, ELF32, 6 phdrs)
+  [PASS] 魔数在前 8KiB: offset=4096
+  [PASS] 入口落在可执行 PT_LOAD: e_entry=0x100010
+  [PASS] PT_LOAD paddr ∈ [1MiB,4GiB): 5 段
+G-BOOT: PASS
+G-BOOT-SMP — 4 种 vCPU 配置摘要逐字节相同
+  -smp 1/2/4/8: vectors=500 matched=500 digest=8e92092f8431bf7a
+  [PASS] 金标向量逐位命中 500/500
+G-BOOT-SMP: PASS</pre>
+            <div class="ev-cmd">复现：<code>make boot-gate</code>（需 qemu-system-x86_64）· CI job：<code>ntos-boot</code></div>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <span class="k">推理</span>
+            <span class="a">E8 64 态确定性路由 + Observer 逐步分类</span>
+            <span class="b">静态提示词 → 响应</span>
+            <span class="pm">+</span>
+          </summary>
+          <div class="ev-body">
+            <pre><span class="c">// neo-core/src/l0_substrate/math/nt_core_hex.rs</span>
+6 Reasoning Axes (bit positions)
+  5  Abstraction  Concrete | Abstract
+  4  Scope        Focused  | Broad
+  3  Method       Analytical | Generative
+  2  Depth        Deep     | Fast
+  1  Mode         Solo     | Collaborative
+  0  Stance       Certain  | Exploratory
+→ 64 态 + 2 meta-bit（observer 自定位）= 256 态导航空间</pre>
+            <div class="ev-cmd">判据：六轴位定义在该文件头，Observer 分类在 <code>nt_core_observer</code></div>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <span class="k">反射</span>
+            <span class="a">21,280 字节 INT8 模型，零浮点，热替换</span>
+            <span class="b">无</span>
+            <span class="pm">+</span>
+          </summary>
+          <div class="ev-body">
+            <pre><span class="c">// crates/nt-reflex/tools/convert_real_jpack.py</span>
+assert len(blob) == 21280, f"weights must be 21280 B, got {len(blob)}"
+
+// crates/nt-reflex/Cargo.toml
+description = "ntOS reflex layer: 21,280-byte INT8 recurrent decision model,
+  zero floats, atomic hot-swap, offline .jpack parity gate."</pre>
+            <div class="ev-cmd">判据：权重长度写死为断言，长度不符即失败，不允许悄悄换模型</div>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <span class="k">知识</span>
+            <span class="a">4096 维 VSA + 881k 节点知识库</span>
+            <span class="b">无持久记忆</span>
+            <span class="pm">+</span>
+          </summary>
+          <div class="ev-body">
+            <pre>SELECT count(*) FROM nodes      → 881013     <span class="c">// 2026-11-12 实测</span>
+SELECT count(*) FROM nodes_fts  → 881013     <span class="c">// FTS5 索引与主表一致</span>
+
+VSA：4096 维 MAP 操作（bind / bundle / permute）
+KB：SQLite + FTS5 + BM25 + 向量，质量排序带撤回语义</pre>
+            <div class="ev-cmd">说明：仅 «数量相等» 已被验证，未逐 ID 核对；这类口径差别本页不做粉饰</div>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <span class="k">能力清单</span>
+            <span class="a">373 个注册表节点，拓扑门对账代码</span>
+            <span class="b">手写特性表</span>
+            <span class="pm">+</span>
+          </summary>
+          <div class="ev-body">
+            <pre><span class="c">$ python3 tools/build_galaxy.py . galaxy.js</span>
+wrote 373 nodes, 87 edges, 931 caps
+
+<span class="c">$ python3 plugins/scripts/ops/nt_capability_topology.py --check</span>
+UNMAPPED_PATH / GHOST_MODULE 为红判据：节点指向不存在的模块即失败</pre>
+            <div class="ev-cmd">同一份导出同时驱动本页表格与 <a href="starmap.html">星图</a>，不各写一套</div>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <span class="k">自我改进</span>
+            <span class="a">SEAL 七步环 + 进化守护 + 自动修复</span>
+            <span class="b">人工改提示词</span>
+            <span class="pm">+</span>
+          </summary>
+          <div class="ev-body">
+            <pre>SEAL：感知 → 表征 → 思辨 → 行动 → 进化 → 守卫 → 呈现
+每次改动：先快照 → 再评分 → 够好才留下，不好就回滚
+回滚本身有账本（谁改的、为什么、改到哪一版）</pre>
+            <div class="ev-cmd">相关：<code>nt_mind_evolution_loop</code> · <code>nt_mind_autofixer</code> · <code>nt_consciousness</code></div>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <span class="k">unsafe</span>
+            <span class="a">核心 0，仅平台边界 crate</span>
+            <span class="b">视实现而定</span>
+            <span class="pm">+</span>
+          </summary>
+          <div class="ev-body">
+            <pre><span class="c"># neo-core/src 里真正的 unsafe 块/fn/impl/trait</span>
+0 处（grep 命中的 3 处均在测试字符串与注释中）
+
+unsafe 所在：neo-memmap（mmap 包装）· nt-nfi（FFI 边界）
+            neo-sysctl（sysctl）· nt-bare-check / nt-bare-smoke（裸机分配器）</pre>
+            <div class="ev-cmd">口径：核心零 unsafe ≠ 全仓零 unsafe；边界 crate 如实列出，不合并口径</div>
+          </div>
+        </details>
+      </div>
     </div>
   </section>
 
