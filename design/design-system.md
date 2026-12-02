@@ -52,3 +52,30 @@ italic** — only for the tagline "The agent that learns to think".
 Load `tokens.css` or `tokens.json`, read this manifest, then generate. Components land in
 the repo as editable source (registry model). Verify every surface against the checklist in
 §10 of the full spec before shipping.
+
+## Accessibility floor (Apple HIG, added 2026-12)
+
+Applies to every surface, light or dark. Measured against the real surface colour, not estimated.
+
+| Rule | Value | Source |
+|------|-------|--------|
+| Functional type | ≥ 11 px (chips 12 px) | `typography.md › Minimum sizes` |
+| Body contrast | ≥ 4.5:1; ≥ 3:1 at 18 px or bold | `color.md › Contrast` |
+| Hit targets | 44 × 44 default, 28 × 28 minimum | `accessibility.md › Controls` |
+| Focus | visible ring, 2 px, 3 px offset | `accessibility.md › Keyboard` |
+| Motion | all animation ≤ 1 ms under `prefers-reduced-motion` | `motion.md › Reduce motion` |
+| Glass | floating functional layer only; opaque under `prefers-contrast` / `prefers-reduced-transparency` | `liquid-glass.md` |
+
+Dark star-map surface tokens (the map is dark-only by design):
+
+| Role | Token | Hex | Contrast on `#020108` |
+|------|-------|-----|----------------------|
+| Ink | `--ink` | `#e8e6f2` | 16.86:1 |
+| Secondary | `--ink2` | `#a49cc0` | 8.01:1 |
+| Tertiary | `--ink3` | `#8f87b5` | 6.24:1 |
+| Accent text | `--violet-text` | `#9a7bff` | 6.58:1 |
+| Chip text | `.cap-tag` | `#b39dff` | 9.09:1 |
+| Focus ring | `--goldcore` | `#ffd76a` | 15.02:1 |
+
+The full audit, including what was fixed and what was deliberately left alone, is in
+`apple-hig-review-2026-12.md`.
