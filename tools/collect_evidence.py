@@ -99,38 +99,70 @@ def fmt_delta(n):
     return ("+" if n > 0 else "−" if n < 0 else "±") + str(abs(n))
 
 
-def spark(runs, width=600, height=64, pad=10):
-    """Mini SVG of gates-passed over the recorded runs. Static markup: no fetch, no JS."""
-    pts = []
-    for r in runs[-20:]:
-        g = (r.get("gates") or {}).get("arch_audit") or {}
-        pts.append(((g.get("verdicts") or {}).get("PASS", 0), g.get("gates", 0) or 0))
-    if not pts:
+def spark(runs, width=600, height=76, pad=12):
+    """Two series over the recorded runs: gates passed and boot checks passed.
+
+    Each series is scaled to its own maximum and sits in its own band, so a boot check
+    falling off is visible without pretending both share one axis. Static markup only.
+    """
+    sel = runs[-20:]
+    if not sel:
         return ""
-    top = max([t for _, t in pts] + [1])
-    lo = min([p for p, _ in pts] + [0])
-    span = max(top - lo, 1)
-    n = len(pts)
-    def xy(i, v):
+
+    def gates(r):
+        g = (r.get("gates") or {}).get("arch_audit") or {}
+        return (g.get("verdicts") or {}).get("PASS", 0), (g.get("gates") or 0)
+
+    def boot(r):
+        b = (r.get("gates") or {}).get("boot_gate") or {}
+        checks = b.get("checks") or {}
+        if not checks:
+            return None, 0
+        return sum(1 for v in checks.values() if v == "PASS"), len(checks)
+
+    series = [
+        ("门", "#D6AC58", [(10, 34), gates(sel[0])[1]], [gates(r) for r in sel]),
+        ("启动", "#8FA98B", [(44, 64), boot(sel[0])[1]], [boot(r) for r in sel]),
+    ]
+
+    n = len(sel)
+    def xy(i, v, top, bottom, vmax):
         x = pad + (width - 2 * pad) * (i / max(n - 1, 1) if n > 1 else 0.5)
-        y = height - pad - (height - 2 * pad) * ((v - lo) / span)
+        y = bottom - (bottom - top) * (v / max(vmax, 1))
         return round(x, 1), round(y, 1)
-    coords = [xy(i, p) for i, (p, _) in enumerate(pts)]
-    path = " ".join(("M" if i == 0 else "L") + "%s %s" % c for i, c in enumerate(coords))
-    dots = "".join('<circle cx="%s" cy="%s" r="2.6" fill="%s"/>' %
-                   (x, y, "#D6AC58" if p >= t and t else "#C98B6B")
-                   for (x, y), (p, t) in zip(coords, pts))
-    last = pts[-1]
-    label = "最近 %d 次实跑的门通过数：" % n + "、".join(str(p) for p, _ in pts) +             "（满值 %d，最新 %d）" % (last[1] or top, last[0])
+
+    parts, legend = [], []
+    for label, colour, ((top, bottom), vmax), pts in series:
+        known = [(i, p) for i, (p, _) in enumerate(pts)]
+        known = [(i, p) for i, p in known if pts[i][1] or p is not None]
+        parts.append('<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="#2A2519" stroke-width="1"/>'
+                     % (pad, bottom, width - pad, bottom))
+        if len(known) == 1:
+            x, y = xy(known[0][0], known[0][1], top, bottom, vmax)
+            parts.append('<circle cx="%s" cy="%s" r="2.6" fill="%s"/>' % (x, y, colour))
+        elif len(known) > 1:
+            coords = [xy(i, p, top, bottom, vmax) for i, p in known]
+            path = " ".join(("M" if k == 0 else "L") + "%s %s" % c for k, c in enumerate(coords))
+            parts.append('<path d="%s" fill="none" stroke="%s" stroke-width="1.4" '
+                         'stroke-linejoin="round"/>' % (path, colour))
+            for (x, y), (i, p) in zip(coords, known):
+                full = p >= (pts[i][1] or vmax)
+                parts.append('<circle cx="%s" cy="%s" r="2.5" fill="%s"/>'
+                             % (x, y, colour if full else "#C98B6B"))
+        last = next((p for p in reversed(pts) if p[1] or p is not None), (0, 0))
+        legend.append("%s %d/%d" % (label, last[0], last[1] or vmax))
+
+    label = ("最近 %d 次实跑：门通过数 %s；启动检查通过数 %s"
+             % (n,
+                "、".join(str(gates(r)[0]) for r in sel),
+                "、".join(("—" if boot(r)[0] is None else str(boot(r)[0])) for r in sel)))
+    swatches = ('<span class="lg"><i style="background:#D6AC58"></i>门</span>'
+                '<span class="lg"><i style="background:#8FA98B"></i>启动</span>')
     return ('<div class="ev-spark">'
-            '<svg viewBox="0 0 %d %d" role="img" aria-label="%s">'
-            '<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="#2A2519" stroke-width="1"/>'
-            '<path d="%s" fill="none" stroke="#D6AC58" stroke-width="1.4" stroke-linejoin="round"/>'
-            '%s</svg>'
-            '<span class="cap">最近 %d 次实跑 · 门通过数 <b>%s</b></span>'
-            '</div>') % (width, height, label, pad, height - pad, width - pad, height - pad,
-                         path, dots, n,
-                         " / ".join(str(p) for p, _ in (pts if n <= 8 else pts[-4:])))
+            '<svg viewBox="0 0 %d %d" role="img" aria-label="%s">%s</svg>'
+            '<span class="cap">%s 最近 %d 次实跑 · <b>%s</b></span>'
+            '</div>') % (width, height, label, "".join(parts), swatches, n,
+                         " · ".join(legend))
 
 
 def stamp(page, entry, runs):
