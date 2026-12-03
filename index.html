@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NeoTrix v0.30.0 — 一个会验证自己的认知操作系统</title>
-<meta name="description" content="NeoTrix v0.30.0：33 个 crate、373 个能力模块、23,329 个测试、12 道机器判据的架构门、核心零 unsafe、MIT。从 no_std 微内核（能力令牌 + 裸机启动门）到桌面智能体 neobot，共用一条能力脊柱。">
+<meta name="description" content="NeoTrix v0.30.0：33 个 crate、373 个能力模块、1,758 个 #[test]、12 道机器判据的架构门、核心零 unsafe、MIT。从 no_std 微内核（能力令牌 + 裸机启动门）到桌面智能体 neobot，共用一条能力脊柱。">
 <meta name="keywords" content="NeoTrix, Neo, cognitive OS, 认知操作系统, ntOS, microkernel, capability tokens, reflex model, E8, VSA, SEAL, architecture gates, neobot, Rust, MIT, llms.txt">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0B0A08">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://neo-trixs.github.io/">
 <meta property="og:title" content="NeoTrix v0.30.0 — 一个会验证自己的认知操作系统">
-<meta property="og:description" content="33 crates · 373 能力模块 · 23,329 测试 · 12 道架构门 · 核心零 unsafe。下一步：把内核交付成桌面智能体 neobot。">
+<meta property="og:description" content="33 crates · 373 能力模块 · 1,758 #[test] · 12 道架构门 · 核心零 unsafe。下一步：把内核交付成桌面智能体 neobot。">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="NeoTrix v0.30.0">
 <meta name="twitter:description" content="A self-verifying cognitive OS in Rust. 33 crates, 373 capability modules, 12 architecture gates, zero unsafe in core. Next: shipping neobot.">
@@ -35,7 +35,7 @@
 "21,280-byte INT8 reflex model: zero floats, atomic hot-swap, offline parity gate",
 "E8 64-state deterministic reasoning over six binary axes",
 "4096-dim VSA hypercube memory over an 881k-node knowledge base",
-"12 machine-checked architecture gates and 23,329 test functions",
+"12 machine-checked architecture gates and 1,758 #[test] functions",
 "373 capability modules in 8 galaxies, reconciled against code by the topology gate"]}
 </script>
 <script type="application/ld+json">
@@ -484,7 +484,7 @@ footer{padding:64px 0 72px;position:relative;overflow:hidden}
           <em>会验证自己的</em>认知操作系统
         </h1>
         <p class="sub">
-          33 个 crate、373 个能力模块、23,329 个测试、<b>12 道机器判据的架构门</b>，核心零 unsafe。
+          33 个 crate、373 个能力模块、1,758 个 #[test]、<b>12 道机器判据的架构门</b>，核心零 unsafe。
           它给自己出题、打分、驳回，而不是把提示词转发出去等好运。
         </p>
         <div class="data" aria-label="核心引擎">
@@ -542,10 +542,10 @@ footer{padding:64px 0 72px;position:relative;overflow:hidden}
       <ul>
         <li><div class="n">33</div><div class="k">crates · 单一 workspace</div></li>
         <li><div class="n">373</div><div class="k">能力模块 · 931 项标注</div></li>
-        <li><div class="n">23,329</div><div class="k">测试函数</div></li>
+        <li><div class="n">1,758</div><div class="k">测试 · #[test] 计数</div></li>
         <li><div class="n">12</div><div class="k">架构门禁</div></li>
         <li><div class="n">0</div><div class="k">核心 unsafe</div></li>
-        <li><div class="n">1.4M</div><div class="k">行 Rust · 3,440 文件</div></li>
+        <li><div class="n">1.47M</div><div class="k">行 Rust · 3,558 文件</div></li>
       </ul>
     </div>
   </div>

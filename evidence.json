@@ -1,5 +1,5 @@
 {
- "schema": "nt-evidence/1",
+ "schema": "nt-evidence/2",
  "runs": [
   {
    "at": "2026-12-02T18:48:50+08:00",
@@ -26,9 +26,10 @@
      }
     },
     "capability": {
-     "nodes": 373,
      "edges": 87,
-     "caps": 896
+     "modules": 373,
+     "caps_entries": null,
+     "caps_unique": 896
     }
    }
   },
@@ -217,6 +218,20 @@
    "modules_delta": 0,
    "edges_delta": 0,
    "caps_entries_delta": 0
+  },
+  "inventory": {
+   "crates": 33,
+   "rust_files": 3558,
+   "tests": 1758,
+   "loc": 1467154,
+   "at": "2026-12-03T11:20:31+08:00",
+   "commit": "4dcb7512a",
+   "method": {
+    "crates": "Cargo.toml [workspace] members 条数",
+    "rust_files": "git ls-tree -r '*.rs' 条数",
+    "tests": "git grep -E '^\\s*#\\[(test|tokio::test)\\]'（计数口径，非编译展开）",
+    "loc": "git grep -c -E '^' '*.rs' 合计行数"
+   }
   }
  }
 }

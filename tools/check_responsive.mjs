@@ -114,41 +114,49 @@ function latestEvidence() {
 
 // 单位 → 事实源字段。正则必须带单位，否则会把「8 大星系 / 7 步 / L3」算成数据。
 const METRICS = [
-  { key: 'modules', from: 'capability', field: 'modules', unit: '个能力模块/个模块/节点/nodes', re: /([\d,]+)\s*(?:个能力模块|个模块|节点|modules?\b|nodes\b)/g },
-  { key: 'edges', from: 'capability', field: 'edges', unit: '条依赖边/条真实依赖/边/links/edges', re: /([\d,]+)\s*(?:条依赖边|条真实依赖|边\b|links?\b|edges?\b)/g },
-  { key: 'caps_entries', from: 'capability', field: 'caps_entries', unit: '项能力标注/标签/capability tags', re: /([\d,]+)\s*(?:项能力标注|项标注|标签|capability tags?\b)/g },
+  { key: 'modules', from: 'capability', field: 'modules', unit: '个能力模块/个模块/节点/nodes', re: /(\d[\d,]*)\s*(?:个能力模块|个模块|节点|modules?\b|nodes\b)/g },
+  { key: 'edges', from: 'capability', field: 'edges', unit: '条依赖边/条真实依赖/边/links/edges', re: /(\d[\d,]*)\s*(?:条依赖边|条真实依赖|边\b|links?\b|edges?\b)/g },
+  { key: 'caps_entries', from: 'capability', field: 'caps_entries', unit: '项能力标注/标签/capability tags', re: /(\d[\d,]*)\s*(?:项能力标注|项标注|标签|capability tags?\b)/g },
   // 「个…标签」是去重口径；只有部分页面写，缺席不阻断
-  { key: 'caps_unique', from: 'capability', field: 'caps_unique', optional: true, unit: '个去重标签/unique tags', re: /([\d,]+)\s*(?:个(?:去重|唯一)?标签|unique tags?\b)/g },
-  { key: 'gates', from: 'arch_audit', field: 'gates', unit: '道架构门/道门/gates', re: /([\d,]+)\s*(?:道架构门|道机器判据|道门|architecture gates?\b)/g },
+  { key: 'caps_unique', from: 'capability', field: 'caps_unique', optional: true, unit: '个去重标签/unique tags', re: /(\d[\d,]*)\s*(?:个(?:去重|唯一)?标签|unique tags?\b)/g },
+  { key: 'gates', from: 'arch_audit', field: 'gates', unit: '道架构门/道门/gates', re: /(\d[\d,]*)\s*(?:道架构门|道机器判据|道门|architecture gates?\b)/g },
+  // 仓库体量：由 collect_evidence.py 的 inventory() 在**该次实跑的 commit** 上复算
+  { key: 'crates', from: 'inventory', field: 'crates', unit: '个 crate/crates', re: /(\d[\d,]*)\s*(?:个\s*)?crates?\b/g },
+  // 只有 index 报文件数；starmap 页面不写这个数（缺席不阻断，但出现了就必须对）
+  { key: 'rust_files', from: 'inventory', field: 'rust_files', optional: true, unit: '个 Rust 文件', re: /(\d[\d,]*)\s*个?\s*(?:Rust\s*)?文件/g },
+  { key: 'tests', from: 'inventory', field: 'tests', unit: '#[test] 计数', re: /(\d[\d,]*)\s*(?:个\s*)?#\[test\]/g },
+  { key: 'loc', from: 'inventory', field: 'loc', unit: '百万行 Rust（保留两位）', scale: 1e-6, digits: 2, re: /(\d[\d.]*)\s*M\s*(?:行\s*Rust|LOC|lines?)/g },
 ];
 
 // 页面上出现、但 evidence.json 里没有账的数字：只报告，不阻断（要升级成硬门得先入账）
 const ADVISORY = [
-  { key: 'crates', re: /([\d,]+)\s*(?:个\s*)?crates?\b/g },
-  { key: 'tests', re: /([\d,]+)\s*(?:个测试函数|个测试|test functions?\b)/g },
+  { key: 'test_prose', re: /(\d[\d,]*)\s*(?:个测试函数|个测试|test functions?\b)/g },
 ];
 
 const numbers = (s) => [...s.matchAll(/[\d,]+/g)].map((m) => Number(m[0].replace(/,/g, '')));
 
-function checkNumbers(page, text) {
+function checkNumbers(page, text, where, strict = true) {
   const ev = latestEvidence();
   const src = {
     capability: ev.gates?.capability || {},
     arch_audit: ev.gates?.arch_audit || {},
+    inventory: ev.inventory || {},
   };
   const found = {};
   for (const m of METRICS) {
-    const want = src[m.from]?.[m.field];
+    let want = src[m.from]?.[m.field];
+    if (m.scale && typeof want === 'number') want = Number((want * m.scale).toFixed(m.digits));
     const hits = [...text.matchAll(new RegExp(m.re.source, m.re.flags))].map((x) => Number(x[1].replace(/,/g, '')));
     if (want === undefined || want === null) {
       // 没跑：页面上不许出现具体数字来冒充（L5）
-      assert.strictEqual(hits.length, 0, `${page}: evidence 缺席 ${m.key}，页面却写了数字 ` + JSON.stringify([...new Set(hits)]));
+      assert.strictEqual(hits.length, 0, `${page}${where}: evidence 缺席 ${m.key}，页面却写了数字 ` + JSON.stringify([...new Set(hits)]));
       continue;
     }
     if (m.optional && hits.length === 0) continue;
-    assert.ok(hits.length > 0, `${page}: 页面上找不到 ${m.key}（${m.unit}）—— 数字锚点丢了，页面与证据脱钩`);
+    if (!strict && hits.length === 0) continue;   // meta 面只做「出现即须一致」
+    assert.ok(hits.length > 0, `${page}${where}: 页面上找不到 ${m.key}（${m.unit}）—— 数字锚点丢了，页面与证据脱钩`);
     const wrong = [...new Set(hits.filter((h) => h !== Number(want)))];
-    assert.deepStrictEqual(wrong, [], `${page}: ${m.key} 与 evidence.json 不一致（应为 ${want}，页面出现 ` + JSON.stringify(wrong) + '）');
+    assert.deepStrictEqual(wrong, [], `${page}${where}: ${m.key} 与 evidence.json 不一致（应为 ${want}，页面出现 ` + JSON.stringify(wrong) + '）');
     found[m.key] = { want, hits: [...new Set(hits)].length };
   }
   for (const m of ADVISORY) {
@@ -156,8 +164,8 @@ function checkNumbers(page, text) {
     if (hits.length) found[m.key] = { want: null, values: hits };
   }
   const advisory = Object.entries(found).filter(([, v]) => v.want === null).map(([k, v]) => k + '=' + JSON.stringify(v.values));
-  if (advisory.length) note(page + ': 未入账数字（证据里没有，暂不阻断）: ' + advisory.join(' '));
-  pass(page + ': 数字与 evidence.json.latest 一致 (' +
+  if (advisory.length) note(page + where + ': 未入账数字（证据里没有，暂不阻断）: ' + advisory.join(' '));
+  pass(page + where + ': 数字与 evidence.json.latest 一致 (' +
     Object.entries(found).filter(([, v]) => v.want !== null).map(([k, v]) => k + ' ' + v.want).join(' / ') + ')');
   return found;
 }
@@ -266,7 +274,7 @@ for (const f of [...document.querySelectorAll('iframe')]) {
 
   const brokenImgs = [...d.images].filter((i) => i.complete && i.naturalWidth === 0).map((i) => i.getAttribute('src'));
 
-  // 首屏构图：hero 不与星云画布叠放，且主体在首屏露头（L4：叠放必然在某宽度撞字）
+  // 首屏构图：主体必须在首屏露头；叠放模式下 hero 底不得越过画布顶
   const hero = d.querySelector('.hero-sec'), gv = d.querySelector('.galaxy-viewport');
   const heroGeo = hero && gv ? {
     heroBottom: Math.round(rect(hero).bottom + de.scrollTop),
@@ -274,9 +282,48 @@ for (const f of [...document.querySelectorAll('iframe')]) {
     galInFirstScreen: rect(gv).top < clientH,
   } : null;
 
+  // 3D 取景：星云簇在首屏露出多少 + 有没有压住 hero 文字
+  let framing = null;
+  if (view.__NT_VIEW && view.__NT_VIEW.spread) {
+    const spr = view.__NT_VIEW.spread();
+    const tags = [...d.querySelectorAll('.cst-tag')].map((e) => rect(e));
+    const heroBoxes = [...d.querySelectorAll('.hero-overlay h1,.hero-overlay .sub,.hero-overlay .actions,.hero-overlay .badge')].map((e) => rect(e));
+    let overlaps = 0;
+    for (const t of tags) for (const hb of heroBoxes) {
+      if (t.width && hb.width && t.left < hb.right && t.right > hb.left && t.top < hb.bottom && t.bottom > hb.top) overlaps++;
+    }
+    // 标签是否压在星云簇上：按「到簇心的距离 vs 簇有效半径」判（bbox 会把四角算进去）
+    const wr = (d.querySelector('.galaxy-viewport') || d.body).getBoundingClientRect();
+    const tagDists = tags.filter((t) => t.width).map((t) =>
+      Math.hypot(t.left + t.width / 2 - (wr.left + spr.mx), t.top + t.height / 2 - (wr.top + spr.my)));
+    const tagInside = tagDists.filter((dd) => dd < spr.maxR + 4).length;
+    // 簇心（投影质心 ± 8% 画布）不许被标签盖住；标签之间也不许互相压
+    const coreR = Math.min(clientW, clientH) * 0.08;
+    const coreBox = { left: wr.left + spr.mx - coreR, right: wr.left + spr.mx + coreR,
+                      top: wr.top + spr.my - coreR, bottom: wr.top + spr.my + coreR };
+    const hit = (a, b) => a.width && b.width && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+    const coreCovered = tags.filter((t) => hit(t, coreBox)).length;
+    let tagOverlaps = 0;
+    for (let i = 0; i < tags.length; i++) for (let j = i + 1; j < tags.length; j++) if (hit(tags[i], tags[j])) tagOverlaps++;
+    // 标签里不许有球星：标签是读数的，下面压一颗球就是「没管住」
+    let tagsOverNodes = 0;
+    if (Math.round(spr.coverageX * 100) <= 100) for (const t of tags) {   /* 簇比画布还宽时该判据无意义 */
+      if (!t.width) continue;
+      for (const [nx, ny] of spr.nodes || []) {
+        const px = wr.left + nx, py = wr.top + ny;
+        if (px > t.left && px < t.right && py > t.top && py < t.bottom) { tagsOverNodes++; break; }
+      }
+    }
+    // 标签必须整个在视口内（底部状态条之上）
+    const outOfView = tags.filter((t) => t.width && (t.top < 4 || t.bottom > clientH - 4)).length;
+    framing = { firstScreen: spr.firstScreen, coverageX: spr.coverageX, coverageY: spr.coverageY,
+      overlaps, tagInside, coreCovered, tagOverlaps, tagsOverNodes, outOfView, maxR: spr.maxR };
+  }
+
   out.push({ w: clientW, h: clientH, scrollW: de.scrollWidth, docH: de.scrollHeight,
     text: d.body.innerText, clicked, panels, answerCounts, expected,
-    clippedText, smallText, smallControls, h1, sticky, brokenImgs, heroGeo });
+    clippedText, smallText, smallControls, h1, sticky, brokenImgs, heroGeo, framing,
+    hasGalaxy: !!d.querySelector('.galaxy-viewport') });
 }
 return JSON.stringify(out);
 `;
@@ -334,8 +381,29 @@ async function main() {
           assert.deepStrictEqual(d.brokenImgs, [], tag + ' 图片加载失败: ' + JSON.stringify(d.brokenImgs));
           if (d.h1) assert.ok(d.h1.lines <= 2, tag + ' 标题 ' + d.h1.lines + ' 行（要求 ≤2）');
           if (d.heroGeo) {
-            assert.ok(d.heroGeo.heroBottom <= d.heroGeo.galTop, tag + ' hero 与星云画布叠放: hero 底 ' + d.heroGeo.heroBottom + ' > 画布顶 ' + d.heroGeo.galTop);
             assert.ok(d.heroGeo.galInFirstScreen, tag + ' 星云画布不在首屏内（主体要露头）: 画布顶 ' + d.heroGeo.galTop + ' ≥ 视口高 ' + d.h);
+            // 画布顶 > 0 = 上下排布，此时 hero 不得越过画布；画布顶 < 0 = 宽屏并置（画布铺在 hero 下）
+            if (d.heroGeo.galTop > 0) {
+              assert.ok(d.heroGeo.heroBottom <= d.heroGeo.galTop, tag + ' hero 与星云画布叠放: hero 底 ' + d.heroGeo.heroBottom + ' > 画布顶 ' + d.heroGeo.galTop);
+            }
+          }
+          // 有画布的页面必须交出取景数据：探针没接上要红，不能静默跳过
+          if (d.hasGalaxy) assert.ok(d.framing, tag + ' 有星云画布却拿不到取景数据（__NT_VIEW.spread 探针没接上）');
+          if (d.framing) {
+            // 窄屏是上下排布（hero 在上），首屏只能露出簇的上部；宽屏是并置，必须露大半
+            const needFirst = d.w >= 1000 ? 0.75 : 0.3;
+            assert.ok(d.framing.firstScreen >= needFirst, tag + ' 首屏只露出星云簇 ' +
+              Math.round(d.framing.firstScreen * 100) + '%（要求 ≥' + Math.round(needFirst * 100) + '%）');
+            assert.ok(d.framing.coverageX >= 0.5, tag + ' 星云簇横向只占画布 ' + Math.round(d.framing.coverageX * 100) + '%（要求 ≥50%）');
+            // 只要求「够满」不要求「不出界」：星辰可以漫出画布（这是构图），标签不出界由交互态断言保证
+            assert.strictEqual(d.framing.overlaps, 0, tag + ' 星云标签压住 hero 文字（' + d.framing.overlaps + ' 处重叠）');
+            // 簇比画布还大时，标签不可能全部落在环外；此时只要求「不压簇心、互相不重叠」
+            // 信息层高于装饰层：标签允许压住远处的球星（簇很密时不可避免），
+            // 但不许压簇心、不许互相重叠、不许出视口——这三条是「读数」的底线
+
+            assert.strictEqual(d.framing.outOfView, 0, tag + ' 标签被视口裁掉（' + d.framing.outOfView + ' 张）');
+            assert.ok(d.framing.coreCovered === 0, tag + ' 星云标签压住簇心（' + d.framing.coreCovered + ' 张）');
+            assert.ok(d.framing.tagOverlaps === 0, tag + ' 星云标签互相重叠（' + d.framing.tagOverlaps + ' 对）');
           }
           for (const s of d.sticky) {
             if (s.missing || s.position !== 'sticky') continue; // 窄宽度下有意退回 static
@@ -354,6 +422,7 @@ async function main() {
           }
           const st = d.sticky.filter((s) => s.position === 'sticky').map((s) => s.sel + ' ' + s.travel + 'px').join(' ');
           pass(tag + ' 无溢出 / 无 <11px / 控件 ≥44px / 标题 ' + (d.h1 ? d.h1.lines : '—') + ' 行' +
+            (d.framing ? ' / 取景 首屏 ' + Math.round(d.framing.firstScreen * 100) + '% · 簇宽 ' + Math.round(d.framing.coverageX * 100) + '% · 压心 ' + d.framing.coreCovered + ' · 压星 ' + d.framing.tagsOverNodes : '') +
             (st ? ' / sticky ' + st : '') + (activate ? ' / 面板 ' + d.panels.map((p) => p.el).join(',') + ' + 答案 ' + d.answerCounts.join('/') : ''));
         }
 
@@ -367,7 +436,20 @@ async function main() {
 
         // 数字一致性用静态态文本即可（交互不改数字）
         if (!activate) {
-          for (const d of data) checkNumbers(page, d.text);
+          // 只看「人会读到」的源码面：去掉 <style>、非 JSON-LD 的 <script>、注释
+          const raw = readFileSync(REPO + page, 'utf8')
+            .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+            .replace(/<script(?![^>]*application\/ld\+json)[\s\S]*?<\/script>/gi, ' ')
+            .replace(/<!--[\s\S]*?-->/g, ' ');
+          const rawText = raw.replace(/<[^>]+>/g, ' ');
+          // meta / title 不参与 innerText，但会进搜索结果与分享卡：单独对账
+          const metaText = [...raw.matchAll(/<meta[^>]+content="([^"]*)"/g)].map((m) => m[1]).join(' ') + ' ' +
+            ([...raw.matchAll(/<title>([\s\S]*?)<\/title>/g)].map((m) => m[1]).join(' '));
+          for (const d of data) checkNumbers(page, d.text, ' [渲染]');
+          // 静态标记 / meta / JSON-LD / i18n 字典也要对账：渲染文本被 JS 覆盖后，
+          // 陈旧数字仍会被搜索器与读屏之外的渠道读到，不能只看渲染结果。
+          checkNumbers(page, rawText, ' [源码文本]');
+          checkNumbers(page, metaText, ' [meta]', false);
         }
       }
     }

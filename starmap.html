@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;600;700&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"NeoTrix","alternateName":["Neo","NEO TRIX"],"applicationCategory":"DeveloperApplication","applicationSubCategory":"Cognitive Architecture","operatingSystem":"macOS, Linux, Windows","softwareVersion":"0.30.0","description":"An open-source self-evolving cognitive operating system in Rust: L0-L6 layered kernel, consciousness core, ntOS no_std microkernel with capability tokens and bare-metal boot, a 21,280-byte INT8 reflex decision model, E8 64-state deterministic reasoning, 4096-dim VSA hypercube memory, SEAL self-evolution loop and 12 architecture gates. Zero unsafe in the core.","url":"https://neo-trixs.github.io","sameAs":["https://github.com/neo-trixs/NeoTrix","https://neo-trixs.github.io/llms.txt"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"NeoTrix","url":"https://neo-trixs.github.io"},"featureList":["ConsciousnessTree consciousness core with a 6-stage self-evolution loop","ntOS no_std x86_64 microkernel: capability tokens, NFI v1 ABI, bare-metal boot gate","21,280-byte INT8 recurrent reflex model: zero floats, atomic hot-swap","E8 64-state deterministic reasoning over 6 binary axes","4096-dimensional VSA hypercube memory with 881k-node knowledge base","SEAL self-evolution loop (Perceive-Represent-Reason-Act-Evolve-Guard-Interface)","373 registered capability modules, 931 capability tags, 87 dependency links","12 architecture gates plus 23,329 test functions, zero unsafe Rust"]}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"NeoTrix","alternateName":["Neo","NEO TRIX"],"applicationCategory":"DeveloperApplication","applicationSubCategory":"Cognitive Architecture","operatingSystem":"macOS, Linux, Windows","softwareVersion":"0.30.0","description":"An open-source self-evolving cognitive operating system in Rust: L0-L6 layered kernel, consciousness core, ntOS no_std microkernel with capability tokens and bare-metal boot, a 21,280-byte INT8 reflex decision model, E8 64-state deterministic reasoning, 4096-dim VSA hypercube memory, SEAL self-evolution loop and 12 architecture gates. Zero unsafe in the core.","url":"https://neo-trixs.github.io","sameAs":["https://github.com/neo-trixs/NeoTrix","https://neo-trixs.github.io/llms.txt"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"NeoTrix","url":"https://neo-trixs.github.io"},"featureList":["ConsciousnessTree consciousness core with a 6-stage self-evolution loop","ntOS no_std x86_64 microkernel: capability tokens, NFI v1 ABI, bare-metal boot gate","21,280-byte INT8 recurrent reflex model: zero floats, atomic hot-swap","E8 64-state deterministic reasoning over 6 binary axes","4096-dimensional VSA hypercube memory with 881k-node knowledge base","SEAL self-evolution loop (Perceive-Represent-Reason-Act-Evolve-Guard-Interface)","373 registered capability modules, 931 capability tags, 87 dependency links","12 architecture gates plus 1,758 #[test] functions, zero unsafe Rust"]}
 </script>
 <style>
 /* ═══════════════════════════════════════════════════════════
@@ -103,11 +103,12 @@ svg,img{display:block;max-width:100%}
 @keyframes pulse{0%,100%{opacity:.9}50%{opacity:.35}}
 
 /* ═══ 星云主体：几何不动，只去装饰 ═══ */
-.hero-sec{position:relative;min-height:clamp(420px,62vh,660px);display:flex;flex-direction:column;justify-content:center;
-  padding:104px clamp(16px,4vw,56px) 40px;z-index:2;overflow:hidden}
+
+.hero-sec{position:relative;min-height:clamp(320px,38vh,440px);display:flex;flex-direction:column;justify-content:center;
+  padding:104px clamp(16px,4vw,56px) 40px;z-index:4;overflow:hidden}
 /* 画布层要压在 hero 之上：详情面板是它的子元素，若本层 z-index 低于 hero，
    面板一伸进 hero 的地盘就被整层盖住（@390 实测 opacity 1 但屏幕上什么都没有） */
-.galaxy-viewport{position:relative;width:100%;height:100vh;height:100dvh;z-index:3;overflow:visible;scroll-margin-top:0}
+.galaxy-viewport{position:relative;width:100%;height:100vh;height:min(100dvh,760px);z-index:3;overflow:visible;scroll-margin-top:0}
 #starmap,#docs,#loopintro{scroll-margin-top:70px}
 #galaxy-3d{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
 #galaxy-3d:active{cursor:grabbing}
@@ -357,6 +358,11 @@ footer{padding:40px 24px 96px;border-top:1px solid var(--line3)}
 .telemetry .t-v{color:var(--goldcore);font-variant-numeric:tabular-nums}
 .telemetry .t-sep{opacity:.25}
 
+@media(min-width:1000px){
+  /* 索引在左、主体在右：画布上移一屏，hero 文字压在左侧空场之上（hero 本身 pointer-events:none） */
+  .hero-sec{min-height:100vh;min-height:100dvh;padding-right:46vw}
+  .galaxy-viewport{height:100vh;height:100dvh;margin-top:-100vh;margin-top:-100dvh}
+}
 @media(max-width:900px){
   .nav{top:8px;left:8px;right:96px;transform:none;max-width:none;padding:2px 8px;justify-content:flex-start;
     flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
@@ -538,7 +544,7 @@ footer{padding:40px 24px 96px;border-top:1px solid var(--line3)}
       <a href="https://github.com/neo-trixs/NeoTrix/issues">ISSUES</a>
     </div>
   </div>
-  <div class="foot-signal">Rust · 0 unsafe · 23,329 tests · 1.4M LOC · 33 crates · 12 道架构门禁 · 意识核心在线</div>
+  <div class="foot-signal">Rust · 0 unsafe · 1,758 #[test] · 1.47M LOC · 33 crates · 12 道架构门禁 · 意识核心在线</div>
 </footer>
 
 <!-- ═══ TELEMETRY ═══ -->
@@ -729,6 +735,7 @@ controls.autoRotate = !prefersReduced;
 controls.autoRotateSpeed = 0.6;
 controls.minDistance = 30;
 controls.maxDistance = 190;
+controls.target.set(-9, -4, 0);
 controls.enablePan = false;
 controls.enableZoom = false;
 controls.minPolarAngle = 0.05;
@@ -743,6 +750,12 @@ renderer.domElement.addEventListener('wheel', e=>{
 }, {passive:true});
 
 const galaxyGroup = new THREE.Group();
+/* 窄屏把整簇缩小：否则簇比画布还宽，左右节点被裁（@390 实测覆盖 242%） */
+function fitGalaxy(){
+  const w = wrapper.clientWidth || innerWidth || 1280;
+  galaxyGroup.scale.setScalar(w < 600 ? 0.34 : w < 1000 ? 0.58 : 0.63);
+}
+fitGalaxy();
 scene.add(galaxyGroup);
 
 const nodeById = {};
@@ -998,7 +1011,9 @@ const EVO_STEPS = [
   { n:'06', t:'Guard',     zh:'守卫', domain:'shield' },
   { n:'07', t:'Interface', zh:'呈现', domain:'io'     }
 ];
-const EVO_R = 18;
+/* 星云半径随视口：窄屏簇比画布还宽就会被左右裁掉（@390 实测覆盖 236%） */
+const EVO_R = (typeof innerWidth === 'number' ? innerWidth : 1280) < 600 ? 17
+            : (typeof innerWidth === 'number' ? innerWidth : 1280) < 1000 ? 22 : 26;
 const EVO_TILT = 1.05;              /* 环面绕 X 轴倾斜 → 立体电流环 */
 const ET_S = Math.sin(EVO_TILT), ET_C = Math.cos(EVO_TILT);
 function evoPos(a){
@@ -1320,14 +1335,61 @@ function placePanel(el, x, y, offsetX, offsetY){
   el.classList.add('show');               // 先显示，再量真实高度
   const ph = el.offsetHeight || 0;
   const anchor = el.offsetParent || wrapper;
-  const ar = anchor.getBoundingClientRect ? anchor.getBoundingClientRect() : {top:0};
+  const ar = anchor.getBoundingClientRect ? anchor.getBoundingClientRect() : { top:0, left:0 };
+  const wr = wrapper.getBoundingClientRect ? wrapper.getBoundingClientRect() : { top:0, left:0 };
+  /* x/y 是画布坐标；换算到「面板定位祖先」坐标（面板可能挂在 body 上） */
+  const dx = (wr.left || 0) - (ar.left || 0), dy = (wr.top || 0) - (ar.top || 0);
   const vh = (typeof innerHeight === 'number' && innerHeight) ? innerHeight : 800;
   const yTop = 12 - (ar.top || 0);                    // 视口顶（留 12px）
   const yBottom = vh - (ar.top || 0) - 12;            // 视口底（留 12px）
+  x += dx; y += dy;
   const maxTop = Math.max(yTop, yBottom - ph);
   const top = Math.max(yTop, Math.min(y + offsetY, maxTop));
   el.style.top = top+'px';
 }
+/* 测试钩子：只读，给 tools/check_responsive.mjs 量「星云在画布上占多大」 */
+window.__NT_VIEW = {
+  spread(){
+    const w = wrapper.clientWidth, h = wrapper.clientHeight;
+    const b = { w, h, count:0, x0:1e9, x1:-1e9, y0:1e9, y1:-1e9, mx:0, my:0 };
+    capMeshes.forEach(r=>{
+      if(!r.mesh || !r.mesh.position) return;
+      /* 必须用世界坐标：position 是局部坐标，忽略祖先 group 的缩放/位移 */
+      const p = r.mesh.getWorldPosition(new THREE.Vector3()).project(camera);
+      if(p.z > 1) return;
+      const x = (p.x*0.5+0.5)*w, y = (-p.y*0.5+0.5)*h;
+      b.count++; b.x0=Math.min(b.x0,x); b.x1=Math.max(b.x1,x); b.y0=Math.min(b.y0,y); b.y1=Math.max(b.y1,y);
+      b.mx += x; b.my += y;
+    });
+    if(b.count){ b.mx /= b.count; b.my /= b.count; }
+    // 簇的「有效半径」：节点到质心的最远距离（比 bbox 更贴近观感）
+    b.maxR = 0;
+    capMeshes.forEach(r=>{
+      if(!r.mesh || !r.mesh.position) return;
+      const p = r.mesh.getWorldPosition(new THREE.Vector3()).project(camera);
+      if(p.z > 1) return;
+      const x = (p.x*0.5+0.5)*w, y = (-p.y*0.5+0.5)*h;
+      b.maxR = Math.max(b.maxR, Math.hypot(x-b.mx, y-b.my));
+    });
+    b.nodes = [];
+    capMeshes.forEach(r=>{
+      if(!r.mesh || !r.mesh.position) return;
+      const p = r.mesh.getWorldPosition(new THREE.Vector3()).project(camera);
+      if(p.z > 1) return;
+      b.nodes.push([(p.x*0.5+0.5)*w, (-p.y*0.5+0.5)*h]);
+    });
+    b.maxR = Math.round(b.maxR*10)/10;
+    b.mx = Math.round(b.mx*10)/10; b.my = Math.round(b.my*10)/10;
+    b.coverageX = b.count ? Math.round((b.x1-b.x0)/w*1000)/1000 : 0;
+    b.coverageY = b.count ? Math.round((b.y1-b.y0)/h*1000)/1000 : 0;
+    // 首屏（scrollY=0）能看见星云簇的多大一块：画布本身 100vh，但首屏只露出上面一截
+    const top = wrapper.getBoundingClientRect().top + (window.scrollY || 0);
+    const visY0 = Math.max(b.y0, -top), visY1 = Math.min(b.y1, window.innerHeight - top);
+    const visH = Math.max(0, visY1 - visY0), bboxH = b.y1 - b.y0 || 1;
+    b.firstScreen = Math.round(visH / bboxH * 1000) / 1000;
+    return b;
+  }
+};
 function positionPanel(worldPos){
   const s = worldToScreen(worldPos);
   placePanel(panel, s.x, s.y, 20, -40);
@@ -1338,14 +1400,17 @@ function closePanel(){
   openType = null;
 }
 document.getElementById('dp-close').addEventListener('click', closePanel);
+/* 面板脱离画布层：画布为了不被裁切改成 overflow:visible + z-index:3，
+   面板若留在层内，宽屏会被 hero 文字（z-index:4）盖住、窄屏会被画布盒裁掉。 */
+if(panel && panel.parentElement !== document.body) document.body.appendChild(panel);
 
 /* ═══ 10. DIMENSION OVERLAY — 四维标签跟随投影 + 弹性交互 ═══ */
 const cstTagsWrap = document.getElementById('cst-tags');
 const cstTagEls = [];
 function cstTagHTML(dm){
+  /* 悬浮标签只留名字 + 计数：域行放在面板里，卡越小越不容易压星云 */
   return '<div class="cst-name"><span class="cst-dot"></span>'+(lang==='zh'?dm.meta.zh:dm.meta.en)+'</div>'+
-    '<div class="cst-cn">'+dm.domains.map(d=>DOMAIN_META[d].label).join(' · ')+'</div>'+
-    '<div class="cst-count"><b>'+dm.count+'</b> '+(lang==='zh'?'颗能力星球':'capability planets')+'</div>';
+    '<div class="cst-count"><b>'+dm.count+'</b> '+(lang==='zh'?'颗':'planets')+'</div>';
 }
 DIMENSIONS.forEach((dm, di)=>{
   const el = document.createElement('div');
@@ -1363,16 +1428,44 @@ DIMENSIONS.forEach((dm, di)=>{
 function projectDimTags(){
   if(cstTagsWrap.dataset.hidden==='1') return;
   const w = wrapper.clientWidth, h = wrapper.clientHeight;
-  cstTagEls.forEach(({el, dm})=>{
+  cstTagEls.forEach(({el, dm, di})=>{
     const p = dm.center.clone().project(camera);
     if(p.z > 1 || p.x<-1.2 || p.x>1.2 || p.y<-1.2 || p.y>1.2){
       el.classList.remove('visible'); return;
     }
     /* 标签随星云投影走，但要被夹在视口内：外圈星系在窄屏会投影到画布外 */
     const halfW = (el.offsetWidth || 0)/2, halfH = (el.offsetHeight || 0)/2, pad = 8;
-    const cx = (p.x*0.5+0.5)*w, cy = (-p.y*0.5+0.5)*h;
+    let cx = (p.x*0.5+0.5)*w, cy = (-p.y*0.5+0.5)*h;
+    const spr = window.__NT_VIEW && window.__NT_VIEW.spread ? window.__NT_VIEW.spread() : null;
+    if(w < 600){
+      /* 窄屏：簇比画布还宽，投影贴标签必然压球星 ⇒ 改成左缘图例，按**视口可见带**排，
+         否则按画布排会把最后一条顶出屏幕。读数优先于「贴着自己的星系」。 */
+      const vr = wrapper.getBoundingClientRect ? wrapper.getBoundingClientRect() : { top:0 };
+      const visTop = Math.max(0, -(vr.top || 0));
+      const visH = Math.max(220, (typeof innerHeight === 'number' ? innerHeight : h) - (vr.top || 0));
+      const step = Math.min(halfH*2 + 8, Math.max(40, (visH - 24) / 4));
+      cx = halfW + 12;
+      cy = visTop + 12 + di * step + halfH;
+    } else {
+      /* 宽屏：沿离心方向外推到簇的可见半径之外 —— 标签跟着自己的星系走，但不压簇心 */
+      const bcx = spr ? spr.mx : w/2, bcy = spr ? spr.my : h/2;
+      const vx = cx - bcx, vy = cy - bcy, vd = Math.hypot(vx, vy) || 1;
+      const push = Math.min((spr ? spr.maxR : Math.min(w, h) * 0.3) * 0.55 + Math.max(halfW, halfH),
+                            Math.min(w, h) * 0.42);
+      cx += vx/vd * push; cy += vy/vd * push;
+      if(w >= 1000) cx = Math.max(cx, w*0.52 + halfW);   /* hero 文字占左栏：绝不压字 */
+    }
     const x = halfW ? Math.min(Math.max(cx, halfW+pad), Math.max(halfW+pad, w-halfW-pad)) : cx;
-    const y = halfH ? Math.min(Math.max(cy, halfH+pad), Math.max(halfH+pad, h-halfH-pad)) : cy;
+    /* 纵向夹取要按**视口**（画布比视口高，按画布夹会把标签放到屏幕外） */
+    const vr2 = wrapper.getBoundingClientRect ? wrapper.getBoundingClientRect() : { top:0 };
+    const vh2 = (typeof innerHeight === 'number' && innerHeight) ? innerHeight : h;
+    const visTop = Math.max(0, -(vr2.top || 0)) + pad, visBottom = Math.min(h, vh2 - (vr2.top || 0)) - pad;
+    let y = cy;
+    if (halfH && visBottom - visTop > halfH*2) {
+      y = Math.min(Math.max(cy, visTop + halfH), visBottom - halfH);
+    } else if (halfH) {
+      y = Math.min(Math.max(cy, halfH+pad), Math.max(halfH+pad, h-halfH-pad));
+    }
     el.style.left = x+'px';
     el.style.top = y+'px';
     el.classList.add('visible');
@@ -1452,6 +1545,7 @@ function closeCstPanel(){
   cstTagsWrap.dataset.hidden = '';
 }
 document.getElementById('cst-close').addEventListener('click', closeCstPanel);
+if(cstPanel && cstPanel.parentElement !== document.body) document.body.appendChild(cstPanel);
 
 /* ═══ 11. CAPABILITY SEARCH — 搜索能力星球 (Q弹高亮) ═══ */
 const searchInput = document.getElementById('search-input');

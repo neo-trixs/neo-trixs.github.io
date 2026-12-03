@@ -41,8 +41,53 @@ def registry_counts(repo):
              for n in nodes
              for d in (n.get("requires") or []) + (n.get("dependents") or [])
              if d in ids and d != n["id"]}
+    # 唯一口径（runs[] 与 latest 同形）：modules / edges / caps_entries / caps_unique
     return {"modules": len(nodes), "edges": len(links),
             "caps_entries": entries, "caps_unique": len(unique)}
+
+
+INVENTORY_METHOD = {
+    "crates": "Cargo.toml [workspace] members 条数",
+    "rust_files": "git ls-tree -r '*.rs' 条数",
+    "tests": "git grep -E '^\\s*#\\[(test|tokio::test)\\]'（计数口径，非编译展开）",
+    "loc": "git grep -c -E '^' '*.rs' 合计行数",
+}
+
+
+def inventory(repo, commit="HEAD"):
+    """页面上的「仓库体量」数字，全部可在**指定 commit**上复算，且带计数口径。
+
+    不跑 cargo（编译可能失败/极慢），只数 git 对象；口径写进 dump，页面引用时同口径。
+    """
+    def g(args, timeout=600):
+        rc, out = run(["git"] + args, repo, timeout)
+        return (out if rc == 0 else "")
+
+    files = g(["ls-tree", "-r", "--name-only", commit]).splitlines()
+    rs = [f for f in files if f.endswith(".rs")]
+    manifest = g(["show", commit + ":Cargo.toml"])
+    crates = 0
+    in_members = False
+    for line in manifest.splitlines():
+        if line.strip().startswith("members"):
+            in_members = not line.rstrip().endswith("]")
+            if "[" in line and "]" in line:
+                crates += line.count('"') // 2
+            continue
+        if in_members:
+            crates += line.count('"') // 2
+            if line.strip().endswith("]"):
+                in_members = False
+    tests = len([l for l in g(["grep", "-h", "-E", r"^\s*#\[(test|tokio::test)\]", commit, "--", "*.rs"]).splitlines() if l.strip()])
+    loc = 0
+    for line in g(["grep", "-c", "-E", "^", commit, "--", "*.rs"]).splitlines():
+        try:
+            loc += int(line.rsplit(":", 1)[1])
+        except (IndexError, ValueError):
+            pass
+    return {"crates": crates, "rust_files": len(rs), "tests": tests, "loc": loc,
+            "at": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
+            "commit": commit, "method": INVENTORY_METHOD}
 
 
 def arch_audit(repo):
@@ -238,12 +283,44 @@ def stamp(page, entry, runs):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--neo", default=None, help="path to the NeoTrix checkout")
+    ap.add_argument("--migrate", action="store_true",
+                    help="统一 evidence.json 的 capability 口径，并给 latest 补 inventory（不跑任何门）")
     ap.add_argument("--refresh-page", action="store_true",
                     help="re-render index.html from evidence.json without running any gate")
     ap.add_argument("--skip-boot", action="store_true", help="skip make boot-gate (needs qemu)")
+    ap.add_argument("--neo-at", nargs=2, metavar=("REPO", "COMMIT"),
+                    help="--migrate 时用：在该仓库的该 commit 上复算 inventory")
     ap.add_argument("--since", default=None,
                     help="baseline: a recorded commit sha prefix or timestamp prefix (default: last run)")
     a = ap.parse_args()
+
+    if a.migrate:
+        history = json.load(open(EVIDENCE, encoding="utf-8"))
+        runs = history.get("runs") or []
+        latest = history.get("latest") or (runs[-1] if runs else None)
+        changed = []
+        # 旧口径 {nodes, edges, caps} → {modules, edges, caps_entries, caps_unique}
+        for r in runs + ([latest] if latest else []):
+            cap = ((r.get("gates") or {}).get("capability")) or {}
+            if not cap:
+                continue
+            if "nodes" in cap or "caps" in cap:
+                if "caps_unique" in cap:          # 已是新口径，只删旧别名
+                    cap.pop("nodes", None)
+                    cap.pop("caps", None)
+                else:
+                    cap["modules"] = cap.pop("nodes", cap.get("modules"))
+                    cap["caps_entries"] = cap["caps_entries"] if "caps_entries" in cap else cap.pop("caps")
+                changed.append(r.get("at"))
+        if latest is not None and a.neo_at:
+            latest["inventory"] = inventory(a.neo_at[0], a.neo_at[1])
+        history["schema"] = "nt-evidence/2"
+        with open(EVIDENCE, "w", encoding="utf-8") as f:
+            json.dump(history, f, ensure_ascii=False, indent=1)
+            f.write("\n")
+        print("migrated runs:", len(changed), "| schema ->", history["schema"],
+              "| inventory:", "yes" if latest and latest.get("inventory") else "no")
+        return
 
     if a.refresh_page:
         history = json.load(open(EVIDENCE, encoding="utf-8"))
@@ -272,6 +349,9 @@ def main():
         "repo": "neo-trixs/NeoTrix",
         "gates": gates,
     }
+    inv = inventory(neo, entry["commit"])
+    if inv.get("crates") or inv.get("tests"):
+        entry["inventory"] = inv
 
     history = {"schema": "nt-evidence/1", "runs": []}
     if os.path.exists(EVIDENCE):
