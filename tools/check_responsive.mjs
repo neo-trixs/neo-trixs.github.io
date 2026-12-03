@@ -157,10 +157,18 @@ for (const f of [...document.querySelectorAll('iframe')]) {
 
   const brokenImgs = [...d.images].filter((i) => i.complete && i.naturalWidth === 0).map((i) => i.getAttribute('src'));
 
+  // 首屏构图：hero 不与星云画布叠放，且主体在首屏露头（L4：叠放必然在某宽度撞字）
+  const hero = d.querySelector('.hero-sec'), gv = d.querySelector('.galaxy-viewport');
+  const heroGeo = hero && gv ? {
+    heroBottom: Math.round(rect(hero).bottom + de.scrollTop),
+    galTop: Math.round(rect(gv).top + de.scrollTop),
+    galInFirstScreen: rect(gv).top < clientH,
+  } : null;
+
   out.push({
     w: clientW, h: clientH,
     scrollW: de.scrollWidth, scrollH: de.scrollHeight,
-    clippedText, smallText, smallControls, h1, sticky, brokenImgs,
+    clippedText, smallText, smallControls, h1, sticky, brokenImgs, heroGeo,
   });
 }
 return JSON.stringify(out);
@@ -175,34 +183,41 @@ async function main() {
     return;
   }
 
-  const page = process.env.NT_PAGE || 'index.html';
-  const frames = WIDTHS.map(([w, h], i) => `<iframe id="f${i}" src="/${page}" width="${w}" height="${h}"></iframe>`).join('');
-  const srv = await serve(REPO, {
-    virtual: {
-      [PROBE]: `<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:#111}
-        body{display:flex;gap:8px}iframe{flex:none;border:0;display:block}</style>${frames}`,
-    },
-  });
+  // 每个公开页都过一遍；NT_PAGE 可只跑一个
+  const loginPages = process.env.NT_PAGE ? [process.env.NT_PAGE] : PAGES;
+  const srv = await serve(REPO);
   const browser = await launch();
+  let first = true;
   try {
-    await browser.page.goto(srv.url + PROBE);
-    await new Promise((r) => setTimeout(r, 600)); // 字体 / 首帧动画稳定
-    const data = JSON.parse(await browser.page.evaluate(MEASURE));
-    for (const d of data) {
-      const tag = `@${d.w}×${d.h}`;
-      assert.strictEqual(d.scrollW, d.w, tag + ' 页面级横向溢出: scrollWidth ' + d.scrollW + ' > ' + d.w);
-      assert.deepStrictEqual(d.clippedText, [], tag + ' 文本被裁切（非滚动容器内）: ' + JSON.stringify(d.clippedText));
-      assert.deepStrictEqual(d.smallText, [], tag + ' 文本 < 11px: ' + JSON.stringify(d.smallText));
-      assert.deepStrictEqual(d.smallControls, [], tag + ' 控件高度 < 44px: ' + JSON.stringify(d.smallControls));
-      assert.deepStrictEqual(d.brokenImgs, [], tag + ' 图片加载失败: ' + JSON.stringify(d.brokenImgs));
-      if (d.h1) assert.ok(d.h1.lines <= 2, tag + ' 标题 ' + d.h1.lines + ' 行（要求 ≤2）');
-      for (const s of d.sticky) {
-        if (s.missing || s.position !== 'sticky') continue; // 窄宽度下有意退回 static
-        assert.ok(s.travel > 0, tag + ' ' + s.sel + ' sticky 贴附行程 ' + s.travel + 'px（<=0 意味着永远不吸附）');
-        assert.ok(s.fits, tag + ' ' + s.sel + ' 吸附后高 ' + (s.top + s.paneH) + 'px 超出视口 ' + d.w + '×' + d.h);
+    for (const page of loginPages) {
+      const frames = WIDTHS.map(([w, h], i) => `<iframe id="f${i}" src="/${page}" width="${w}" height="${h}"></iframe>`).join('');
+      srv.virtual(PROBE, `<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:#111}
+        body{display:flex;gap:8px}iframe{flex:none;border:0;display:block}</style>` + frames);
+      await browser.page.goto(srv.url + PROBE + (first ? '' : '?' + page));
+      first = false;
+      await new Promise((r) => setTimeout(r, 800)); // 字体 / 首帧动画 / 3D 首屏稳定
+      const data = JSON.parse(await browser.page.evaluate(MEASURE));
+      assert.strictEqual(data.length, WIDTHS.length, page + ': 探针 iframe 数量不符（' + data.length + '）');
+      for (const d of data) {
+        const tag = page + ' @' + d.w + '×' + d.h;
+        assert.strictEqual(d.scrollW, d.w, tag + ' 页面级横向溢出: scrollWidth ' + d.scrollW + ' > ' + d.w);
+        assert.deepStrictEqual(d.clippedText, [], tag + ' 文本被裁切（非滚动容器内）: ' + JSON.stringify(d.clippedText));
+        assert.deepStrictEqual(d.smallText, [], tag + ' 文本 < 11px: ' + JSON.stringify(d.smallText));
+        assert.deepStrictEqual(d.smallControls, [], tag + ' 控件高度 < 44px: ' + JSON.stringify(d.smallControls));
+        assert.deepStrictEqual(d.brokenImgs, [], tag + ' 图片加载失败: ' + JSON.stringify(d.brokenImgs));
+        if (d.heroGeo) {
+          assert.ok(d.heroGeo.heroBottom <= d.heroGeo.galTop, tag + ' hero 与星云画布叠放: hero 底 ' + d.heroGeo.heroBottom + ' > 画布顶 ' + d.heroGeo.galTop);
+          assert.ok(d.heroGeo.galInFirstScreen, tag + ' 星云画布不在首屏内（主体要露头）: 画布顶 ' + d.heroGeo.galTop + ' ≥ 视口高 ' + d.h);
+        }
+        if (d.h1) assert.ok(d.h1.lines <= 2, tag + ' 标题 ' + d.h1.lines + ' 行（要求 ≤2）');
+        for (const s of d.sticky) {
+          if (s.missing || s.position !== 'sticky') continue; // 窄宽度下有意退回 static
+          assert.ok(s.travel > 0, tag + ' ' + s.sel + ' sticky 贴附行程 ' + s.travel + 'px（<=0 意味着永远不吸附）');
+          assert.ok(s.fits, tag + ' ' + s.sel + ' 吸附后高 ' + (s.top + s.paneH) + 'px 超出视口 ' + d.w + '×' + d.h);
+        }
+        const st = d.sticky.filter((s) => s.position === 'sticky').map((s) => s.sel + ' ' + s.travel + 'px').join(' ');
+        pass(tag + ' 无溢出 / 无 <11px 文本 / 控件 ≥44px / 标题 ' + (d.h1 ? d.h1.lines : '—') + ' 行 / sticky ' + (st || '—'));
       }
-      const st = d.sticky.filter((s) => s.position === 'sticky').map((s) => s.sel + ' ' + s.travel + 'px').join(' ');
-      pass(tag + ' 无溢出 / 无 <11px 文本 / 控件 ≥44px / 标题 ' + (d.h1 ? d.h1.lines : '—') + ' 行 / sticky ' + (st || '—'));
     }
   } finally {
     await browser.close();

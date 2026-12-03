@@ -60,7 +60,13 @@ export async function serve(root, { virtual = {} } = {}) {
   });
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   const { port } = server.address();
-  return { url: `http://127.0.0.1:${port}`, close: () => new Promise((r) => server.close(r)) };
+  return {
+    url: `http://127.0.0.1:${port}`,
+    close: () => new Promise((r) => server.close(r)),
+    virtual: (path, html) => {
+      virtual[path] = html;
+    },
+  };
 }
 
 class CdpConnection {
@@ -114,6 +120,8 @@ export async function launch() {
       '--no-default-browser-check',
       '--disable-extensions',
       '--hide-scrollbars',
+      // 外链字体（Google Fonts）会让 load 事件拖到超时：解析到黑洞地址，请求立即失败
+      '--host-resolver-rules=MAP fonts.googleapis.com 127.0.0.1:9,MAP fonts.gstatic.com 127.0.0.1:9',
       '--window-size=1600,1200',
       'about:blank',
     ],
@@ -164,7 +172,8 @@ export async function launch() {
         });
       });
       await cdp.send('Page.navigate', { url });
-      await loaded;
+      // 兜底：外链资源再慢也不让门挂住（DOM 已经可用，测量不依赖字体加载完成）
+      await Promise.race([loaded, new Promise((r) => setTimeout(r, 8000))]);
     },
     async evaluate(expression) {
       const res = await cdp.send('Runtime.evaluate', {
