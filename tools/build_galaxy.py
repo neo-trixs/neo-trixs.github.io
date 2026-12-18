@@ -1,197 +1,87 @@
 #!/usr/bin/env python3
-"""Build the GALAXY capability network from the real NeoTrix codebase.
+"""Build the GALAXY capability network from the **capability registry**.
 
-Scans neotrix-core/src for nt_* modules, maps each to a domain + layer
-using the filename prefix and the impl-layer directory it lives in,
-extracts pub fn names as capability tags (caps), and derives edges from
-real `use crate::nt_*` dependencies between modules.
+Source of truth: `<repo>/.neo/capability_registry.json` — the same file the topology
+gate reconciles against real code paths. The landing page describes every planet as
+"a capability module from .neo/capability_registry.json", so the map must be derived
+from that file and not from a filesystem scan.
 
-Output: RegistryExport-style JSON consumed by index.html:
+That was the earlier bug (fixed 2026-12-18): the script walked `neotrix-core/src`
+and mapped filenames to domains, which silently drifted from the registry —
+the page showed 373 planets / 931 tags / 87 edges while the registry held
+416 modules / 998 tags / 94 edges. A map built from a different source than the
+number printed next to it is worse than no map: it looks authoritative.
+
+Output: RegistryExport-style JSON consumed by index.html and starmap.html:
   {"nodes":[{"id","domain","layer","caps"}],"edges":[["a","b"],...]}
 
-Usage: python3 tools/build_galaxy.py /path/to/neotrix [-o galaxy.json]
+Usage:
+    python3 tools/build_galaxy.py /path/to/Neo [out.js]
+
+With no out path it prints the counts only (a cheap check).
 """
 
 import json
 import os
-import re
 import sys
-from collections import defaultdict
 
-SRC = "neotrix-core/src"
-
-# prefix -> domain (filename primary signal)
-PREFIX_DOMAIN = {
-    "nt_core": "core",
-    "nt_memory": "memory",
-    "nt_mind": "mind",
-    "nt_io": "io",
-    "nt_world": "world",
-    "nt_shield": "shield",
-    "nt_act": "act",
-    "nt_repair": "repair",
-    "nt_agent": "act",
-    "nt_evidence": "memory",
-    "nt_temporal": "world",
-    "nt_latent": "core",
-    "nt_discovery": "world",
-    "nt_tools": "act",
-    "nt_cap": "core",
-    "nt_multimodal": "io",
-    "nt_http": "io",
-    "nt_file": "io",
-    "nt_normalizer": "world",
-    "nt_pack": "core",
-    "nt_absorb": "mind",
-}
-
-# impl-layer dir -> domain fallback (when prefix unknown)
-IMPL_DOMAIN = {
-    "l1_body_impl": "shield",
-    "l2_world_impl": "world",
-    "l3_memory_impl": "memory",
-    "l4_cognition_impl": "core",
-    "l5_consciousness_impl": "core",
-    "l6_self_impl": "core",
-    "l7_capability_impl": "mind",
-    "l8_autonomic_impl": "mind",
-    "l9_transcendent_impl": "core",
-    "l10_transcendent_impl": "core",
-}
-
-# impl-layer dir -> layer (file lives here => module is this kind of node)
-IMPL_LAYER = {
-    "l0_substrate": "l0primitive",
-    "l1_body_impl": "l1composite",
-    "l2_world_impl": "l1composite",
-    "l3_memory_impl": "l1composite",
-    "l4_cognition_impl": "l2orchestrator",
-    "l5_consciousness_impl": "l2orchestrator",
-    "l6_self_impl": "l2orchestrator",
-    "l7_capability_impl": "l3domainservice",
-    "l8_autonomic_impl": "l3domainservice",
-    "l9_transcendent_impl": "l3domainservice",
-    "l10_transcendent_impl": "l3domainservice",
-}
-
-CORE_LAYER = "l2orchestrator"  # core/*.rs top-level modules
-
-SKIP_FILES = {"mod.rs", "main.rs", "lib.rs", "kani_proofs.rs"}
-
-PUB_FN = re.compile(r"pub\s+(?:async\s+)?fn\s+([a-z_][a-z0-9_]*)")
-USE_NT = re.compile(r"(?:use|::)\s+(?:crate::[a-z0-9_]+::)*(nt_[a-z0-9_]+)(?:::|\b)")
-FN_TO_CAP = lambda n: re.sub(r"[_]+", "-", n).strip("-")
+REGISTRY = ".neo/capability_registry.json"
 
 
-def to_kebab(fn_name: str) -> str:
-    return re.sub(r"_+", "-", fn_name).strip("-")
+def load_registry(repo):
+    path = os.path.join(repo, REGISTRY)
+    try:
+        reg = json.load(open(path, encoding="utf-8"))
+    except OSError as exc:
+        sys.exit("cannot read %s: %s" % (path, exc))
+    return [n for n in reg.get("nodes", []) if not n.get("deprecated")]
 
 
-def module_id(mod: str) -> str:
-    """module -> stable id: nt_core_self -> nt_core_self"""
-    return mod
+def build(repo):
+    nodes = load_registry(repo)
+    ids = {n["id"] for n in nodes}
 
+    planets = [
+        {
+            "id": n["id"],
+            "domain": n.get("domain") or "unknown",
+            "layer": n.get("layer") or "unknown",
+            "caps": [c for c in (n.get("provides") or []) if c],
+        }
+        for n in nodes
+    ]
 
-def scan_codebase(root: str):
-    """Return (nodes: list[dict], edges: list[tuple], uses: dict mod->set(mod))"""
-    src_dir = os.path.join(root, SRC)
-    nodes = []
-    edge_src: dict[str, set[str]] = defaultdict(set)
-    seen_ids = set()
+    # 与 tools/collect_evidence.py 的 registry_counts 用**同一条**边口径：
+    # requires + dependents 双向去重成无向对，且两端都必须是活着的节点。
+    # 口径分叉过一次（星图 87 条 vs 证据 94 条），所以这里照抄而不是"再想一遍"。
+    links = {
+        tuple(sorted((n["id"], d)))
+        for n in nodes
+        for d in (n.get("requires") or []) + (n.get("dependents") or [])
+        if d in ids and d != n["id"]
+    }
+    edges = sorted([a, b] for a, b in links)
 
-    def add_file(path, rel):
-        base = os.path.basename(path)
-        if base in SKIP_FILES:
-            return
-        if not base.startswith("nt_") and not base.startswith("nt-"):
-            return
-        mod = base[:-3] if base.endswith(".rs") else base
-        if mod in seen_ids:
-            return
-        # domain: prefix match first, then impl-layer dir
-        domain = None
-        for pref, d in PREFIX_DOMAIN.items():
-            if mod.startswith(pref):
-                domain = d
-                break
-        if domain is None:
-            for impl_dir, d in IMPL_DOMAIN.items():
-                if impl_dir in rel:
-                    domain = d
-                    break
-        if domain is None:
-            domain = "core"
-        # layer: impl-layer dir, else core top-level
-        layer = None
-        for impl_dir, lyr in IMPL_LAYER.items():
-            if impl_dir in rel:
-                layer = lyr
-                break
-        if layer is None:
-            layer = CORE_LAYER
-        # caps: pub fn names (kebab-cased)
-        caps = []
-        try:
-            with open(path, "r", encoding="utf-8", errors="ignore") as f:
-                content = f.read()
-            for m in PUB_FN.finditer(content):
-                cap = to_kebab(m.group(1))
-                if cap and cap not in caps:
-                    caps.append(cap)
-        except OSError:
-            pass
-        if not caps:
-            caps = [to_kebab(mod.replace("nt_", ""))]
-        nodes.append({"id": mod, "domain": domain, "layer": layer, "caps": caps[:8]})
-        seen_ids.add(mod)
-        # dependencies: use crate::nt_*
-        try:
-            with open(path, "r", encoding="utf-8", errors="ignore") as f:
-                content = f.read()
-            for m in USE_NT.finditer(content):
-                dep = m.group(1)
-                if dep != mod:
-                    edge_src[mod].add(dep)
-        except OSError:
-            pass
-
-    def walk(d):
-        for name in sorted(os.listdir(d)):
-            p = os.path.join(d, name)
-            if os.path.isdir(p):
-                walk(p)
-            elif name.endswith(".rs"):
-                rel = os.path.relpath(p, root)
-                add_file(p, rel)
-
-    walk(src_dir)
-
-    # edges: only keep deps where both ends are known nodes
-    edges = []
-    for src, deps in edge_src.items():
-        for dep in sorted(deps):
-            if src in seen_ids and dep in seen_ids:
-                edges.append([src, dep])
-    edges.sort()
-
-    return nodes, edges
+    planets.sort(key=lambda p: p["id"])
+    return {"nodes": planets, "edges": edges}
 
 
 def main():
     if len(sys.argv) < 2:
         print(__doc__)
         sys.exit(1)
-    root = sys.argv[1]
+    repo = sys.argv[1]
     out = sys.argv[2] if len(sys.argv) > 2 else None
-    nodes, edges = scan_codebase(root)
-    galaxy = {"nodes": nodes, "edges": edges}
-    js = "const GALAXY = " + json.dumps(galaxy, ensure_ascii=False) + ";\n"
+    galaxy = build(repo)
+    caps = sum(len(p["caps"]) for p in galaxy["nodes"])
+    unique = {c for p in galaxy["nodes"] for c in p["caps"]}
     if out:
         with open(out, "w", encoding="utf-8") as f:
-            f.write(js)
-        print(f"wrote {len(nodes)} nodes, {len(edges)} edges -> {out}")
-    else:
-        print(json.dumps({"nodes": len(nodes), "edges": len(edges)}, indent=2))
+            f.write("const GALAXY = " + json.dumps(galaxy, ensure_ascii=False) + ";\n")
+    print(
+        "nodes %d, edges %d, caps %d (%d unique)"
+        % (len(galaxy["nodes"]), len(galaxy["edges"]), caps, len(unique))
+    )
 
 
 if __name__ == "__main__":

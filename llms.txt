@@ -8,7 +8,7 @@
 > in the core. Version 0.34.0 — MIT licensed.
 
 Current state (2026-12): 33 crates · 3,697 Rust files · ~1.51M lines of Rust · 24,385 test
-functions · 373 registered capability modules · 931 capability tags · 87 dependency links ·
+functions · 416 registered capability modules · 998 capability tags · 94 dependency links ·
 881k-node SQLite knowledge base · desktop app on Tauri v2 · CLI with 32 `nt-*` binaries.
 
 ## What it is, precisely
@@ -27,8 +27,8 @@ functions · 373 registered capability modules · 931 capability tags · 87 depe
 
 - [Homepage](https://neo-trixs.github.io/): the v0.34.0 release page — what shipped, the
   capability table, and what comes next (neobot).
-- [Capability star map](https://neo-trixs.github.io/starmap.html): interactive map of the 373
-  capability modules in 8 galaxies; click a planet for its capabilities.
+- [Capability star map](https://neo-trixs.github.io/starmap.html): interactive map of the 416
+  capability modules in 13 galaxies; click a planet for its capabilities.
 - [Getting started](https://neo-trixs.github.io/guide/getting-started): install and first session.
 - [CLI reference](https://neo-trixs.github.io/guide/cli): command surface.
 - [Desktop app](https://neo-trixs.github.io/guide/desktop): Tauri v2 client.

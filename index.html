@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NeoTrix v0.34.0 — 一个会验证自己的认知操作系统</title>
-<meta name="description" content="NeoTrix v0.34.0：33 个 crate、373 个能力模块、24,385 个 #[test]、12 道机器判据的架构门、核心零 unsafe、MIT。从 no_std 微内核（能力令牌 + 裸机启动门）到桌面智能体 neobot，共用一条能力脊柱。">
+<meta name="description" content="NeoTrix v0.34.0：33 个 crate、416 个能力模块、24,385 个 #[test]、14 道机器判据的架构门、核心零 unsafe、MIT。从 no_std 微内核（能力令牌 + 裸机启动门）到桌面智能体 neobot，共用一条能力脊柱。">
 <meta name="keywords" content="NeoTrix, Neo, cognitive OS, 认知操作系统, ntOS, microkernel, capability tokens, reflex model, E8, VSA, SEAL, architecture gates, neobot, Rust, MIT, llms.txt">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0B0A08">
@@ -14,10 +14,10 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://neo-trixs.github.io/">
 <meta property="og:title" content="NeoTrix v0.34.0 — 一个会验证自己的认知操作系统">
-<meta property="og:description" content="33 crates · 373 能力模块 · 24,385 #[test] · 12 道架构门 · 核心零 unsafe。下一步：把内核交付成桌面智能体 neobot。">
+<meta property="og:description" content="33 crates · 416 能力模块 · 24,385 #[test] · 14 道架构门 · 核心零 unsafe。下一步：把内核交付成桌面智能体 neobot。">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="NeoTrix v0.34.0">
-<meta name="twitter:description" content="A self-verifying cognitive OS in Rust. 33 crates, 373 capability modules, 12 architecture gates, zero unsafe in core. Next: shipping neobot.">
+<meta name="twitter:description" content="A self-verifying cognitive OS in Rust. 33 crates, 416 capability modules, 14 architecture gates, zero unsafe in core. Next: shipping neobot.">
 
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,7 +27,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"NeoTrix","alternateName":["Neo","NEO TRIX"],
 "applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","softwareVersion":"0.30.0",
-"description":"A self-verifying cognitive operating system in Rust: L0-L6 layered kernel, ntOS no_std microkernel with capability tokens and a bare-metal boot gate, a 21,280-byte INT8 reflex model, E8 64-state reasoning, 4096-dim VSA memory, SEAL self-evolution and 12 architecture gates. 373 capability modules, zero unsafe in core, MIT.",
+"description":"A self-verifying cognitive operating system in Rust: L0-L6 layered kernel, ntOS no_std microkernel with capability tokens and a bare-metal boot gate, a 21,280-byte INT8 reflex model, E8 64-state reasoning, 4096-dim VSA memory, SEAL self-evolution and 14 architecture gates. 416 capability modules, zero unsafe in core, MIT.",
 "url":"https://neo-trixs.github.io/","sameAs":["https://github.com/neo-trixs/NeoTrix","https://neo-trixs.github.io/llms.txt"],
 "license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
 "author":{"@type":"Organization","name":"NeoTrix","url":"https://neo-trixs.github.io/"},
@@ -36,12 +36,12 @@
 "E8 64-state deterministic reasoning over six binary axes",
 "4096-dim VSA hypercube memory over an 881k-node knowledge base",
 "12 machine-checked architecture gates and 24,385 #[test] functions",
-"373 capability modules in 8 galaxies, reconciled against code by the topology gate"]}
+"416 capability modules in 13 galaxies, reconciled against code by the topology gate"]}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"NeoTrix 和普通的 AI 编程助手有什么不同？","acceptedAnswer":{"@type":"Answer","text":"普通助手把提示词转发给模型再应用补丁；NeoTrix 自己拥有推理（E8 64 态确定性路由）、记忆（4096 维 VSA + 881k 节点知识库）、行动（沙箱 + MCP + 多智能体）、自我修改（SEAL 七步环）与验证（12 道架构门）。它的能力清单由能力注册表和拓扑门对账，而不是一份手写特性表。"}},
-{"@type":"Question","name":"12 道架构门到底在检查什么？","acceptedAnswer":{"@type":"Answer","text":"层依赖方向、命名、真值面（声称存在却未编译的代码）、任务台账蜕皮、门判据未生效、装饰符号噪声、未接线规格棘轮、能力活体、CI 接线、工具入口、文档漂移、crate 数量裁决。每一道都带探针，证明它在违规时会红；不能失败的门按 bug 处理。"}},
+{"@type":"Question","name":"NeoTrix 和普通的 AI 编程助手有什么不同？","acceptedAnswer":{"@type":"Answer","text":"普通助手把提示词转发给模型再应用补丁；NeoTrix 自己拥有推理（E8 64 态确定性路由）、记忆（4096 维 VSA + 881k 节点知识库）、行动（沙箱 + MCP + 多智能体）、自我修改（SEAL 七步环）与验证（14 道架构门）。它的能力清单由能力注册表和拓扑门对账，而不是一份手写特性表。"}},
+{"@type":"Question","name":"14 道架构门到底在检查什么？","acceptedAnswer":{"@type":"Answer","text":"层依赖方向、命名、真值面（声称存在却未编译的代码）、任务台账蜕皮、门判据未生效、装饰符号噪声、未接线规格棘轮、能力活体、CI 接线、工具入口、文档漂移、crate 数量裁决。每一道都带探针，证明它在违规时会红；不能失败的门按 bug 处理。"}},
 {"@type":"Question","name":"现在可以安装吗？","acceptedAnswer":{"@type":"Answer","text":"可以从源码构建：git clone 后 cargo build --release，然后 cargo run -- --help。签名二进制、安装脚本与桌面安装包尚未发布，站点上标注为 planned 的命令请不要当真。"}},
 {"@type":"Question","name":"neobot 是什么？","acceptedAnswer":{"@type":"Answer","text":"neobot 是本地优先的个人智能体桌面壳：SQLite 存储、本地网关、失败关闭的审批契约，不依赖 Docker、Postgres 或云。它和 CLI 共用同一套能力脊柱，桌面上按下的动作与命令行敲的是同一个能力节点。"}},
 {"@type":"Question","name":"许可证是什么？","acceptedAnswer":{"@type":"Answer","text":"MIT，整个 workspace 无专有例外。核心 neo-core 零 unsafe，unsafe 只出现在 mmap、sysctl、FFI、裸机分配器等平台边界 crate。"}}]}
@@ -484,7 +484,7 @@ footer{padding:64px 0 72px;position:relative;overflow:hidden}
           <em>会验证自己的</em>认知操作系统
         </h1>
         <p class="sub">
-          33 个 crate、373 个能力模块、24,385 个 #[test]、<b>12 道机器判据的架构门</b>，核心零 unsafe。
+          33 个 crate、416 个能力模块、24,385 个 #[test]、<b>14 道机器判据的架构门</b>，核心零 unsafe。
           它给自己出题、打分、驳回，而不是把提示词转发出去等好运。
         </p>
         <div class="data" aria-label="核心引擎">
@@ -510,21 +510,21 @@ footer{padding:64px 0 72px;position:relative;overflow:hidden}
             <div class="s-i on">neobot <span class="b">当前</span></div>
             <div class="s-h">会话</div>
             <div class="s-i">星系图重生成</div>
-            <div class="s-i">门禁复盘 · 12 道</div>
+            <div class="s-i">门禁复盘 · 14 道</div>
             <div class="s-i">能力注册表对账</div>
           </div>
           <div class="wchat">
             <div class="wbar"><span>$0.0000 · 0 轮</span><span class="sel">Crystal · neotrix-crystal</span></div>
             <div class="msg me"><span class="who">你</span>注册表里换了三个能力节点，星图会不会对不上？</div>
             <div class="msg bot"><span class="who">neobot</span>
-              不会：拓扑门会把 373 个节点逐条对到源码路径，找不到就判红（<code style="font-family:var(--mono);font-size:11px">GHOST_MODULE</code>）。
-              要我顺手把星图数据重导一遍，再跑一次 12 道门吗？
+              不会：拓扑门会把 416 个节点逐条对到源码路径，找不到就判红（<code style="font-family:var(--mono);font-size:11px">GHOST_MODULE</code>）。
+              要我顺手把星图数据重导一遍，再跑一次 14 道门吗？
             </div>
             <div class="msg bot rcpt"><span class="who">neobot · 回执</span>
               <span class="rc-set">
-                <span class="rc r1">重导完成：373 节点 / 87 边 / 931 标签。<b>12 道门 12 PASS</b> · 19:17 · 4dcb751</span>
-                <span class="rc r2">重导完成：373 节点 / 87 边 / 931 标签。<b>12 道门 12 PASS</b> · 19:04 · 4dcb751</span>
-                <span class="rc r3">重导完成：373 节点 / 87 边 / 931 标签。<b>12 道门 12 PASS</b> · 18:48 · 7cb4fb4</span>
+                <span class="rc r1">重导完成：416 节点 / 94 边 / 998 标签。<b>14 道门 12 PASS</b> · 19:17 · 4dcb751</span>
+                <span class="rc r2">重导完成：416 节点 / 94 边 / 998 标签。<b>14 道门 12 PASS</b> · 19:04 · 4dcb751</span>
+                <span class="rc r3">重导完成：416 节点 / 94 边 / 998 标签。<b>14 道门 12 PASS</b> · 18:48 · 7cb4fb4</span>
               </span>
             </div>
             <div class="composer"><span>给 neobot 发消息…</span><span class="send" aria-hidden="true"></span></div>
@@ -541,9 +541,9 @@ footer{padding:64px 0 72px;position:relative;overflow:hidden}
     <div class="wrap">
       <ul>
         <li><div class="n">33</div><div class="k">crates · 单一 workspace</div></li>
-        <li><div class="n">373</div><div class="k">能力模块 · 931 项标注</div></li>
+        <li><div class="n">416</div><div class="k">能力模块 · 998 项标注</div></li>
         <li><div class="n">24,385</div><div class="k">测试 · #[test] 计数</div></li>
-        <li><div class="n">12</div><div class="k">架构门禁</div></li>
+        <li><div class="n">14</div><div class="k">架构门禁</div></li>
         <li><div class="n">0</div><div class="k">核心 unsafe</div></li>
         <li><div class="n">1.51M</div><div class="k">行 Rust · 3,697 文件</div></li>
       </ul>
@@ -564,8 +564,8 @@ footer{padding:64px 0 72px;position:relative;overflow:hidden}
         <div class="card"><div class="no">02</div><h3>反射层</h3>
           <p>埋在模型之下的一层判断：<b>21,280 字节 INT8</b> 循环模型，零浮点，原子热替换，配离线 <code>.jpack</code> 一致性门。</p></div>
         <div class="card"><div class="no">03</div><h3>能力图与星图</h3>
-          <p>373 个模块来自注册表，由拓扑门对账源码路径；同一份数据同时画成表格与可点击的星图，两处不会各说一套。</p></div>
-        <div class="card"><div class="no">04</div><h3>12 道架构门</h3>
+          <p>416 个模块来自注册表，由拓扑门对账源码路径；同一份数据同时画成表格与可点击的星图，两处不会各说一套。</p></div>
+        <div class="card"><div class="no">04</div><h3>14 道架构门</h3>
           <p>层依赖、真值面、门判据未生效、装饰符号、未接线规格、能力活体、CI 接线、工具入口、文档漂移……以及门自己能不能失败。</p></div>
         <div class="card"><div class="no">05</div><h3>推理与记忆</h3>
           <p>E8 64 态确定性推理；4096 维 VSA 超立方记忆，坐落在 881k 节点的 SQLite 知识库上（FTS5 + BM25 + 向量）。</p></div>
@@ -603,43 +603,43 @@ footer{padding:64px 0 72px;position:relative;overflow:hidden}
           <li><label for="g7"><span class="dt"></span><span class="code">NT-SHIELD</span><span class="job">安全 · 越狱检测 · 策略执行</span><span class="figs">28<span class="sl">/</span>72</span></label></li>
           <li><label for="g8"><span class="dt"></span><span class="code">NT-REPAIR</span><span class="job">因果追溯 · 自愈</span><span class="figs">11<span class="sl">/</span>28</span></label></li>
           </ol>
-          <p class="gal-total">合计 <b>373</b> 模块 · <b>931</b> 能力标注 · <b>87</b> 条依赖边</p>
+          <p class="gal-total">合计 <b>416</b> 模块 · <b>998</b> 能力标注 · <b>94</b> 条依赖边</p>
         </div>
         <div class="gal-pane" aria-live="polite">
           <div class="a a1"><h3>NC · NT-CORE</h3>
             <div class="big"><span class="m">53</span><span class="lb">模块</span><span class="m">130</span><span class="lb">能力</span></div>
             <div class="share"><span style="width:14%"></span></div>
-            <p>占 373 个模块的 14%；意识核心 · 推理 · 策略 · 审计。</p></div>
+            <p>占 416 个模块的 14%；意识核心 · 推理 · 策略 · 审计。</p></div>
           <div class="a a2"><h3>NM · NT-MIND</h3>
             <div class="big"><span class="m">71</span><span class="lb">模块</span><span class="m">180</span><span class="lb">能力</span></div>
             <div class="share"><span style="width:19%"></span></div>
-            <p>占 373 个模块的 19%；进化 · 吸收 · 自检 · 技能。</p></div>
+            <p>占 416 个模块的 19%；进化 · 吸收 · 自检 · 技能。</p></div>
           <div class="a a3"><h3>NMEM · NT-MEMORY</h3>
             <div class="big"><span class="m">49</span><span class="lb">模块</span><span class="m">132</span><span class="lb">能力</span></div>
             <div class="share"><span style="width:13%"></span></div>
-            <p>占 373 个模块的 13%；知识库 · VSA · 证据 · 检索。</p></div>
+            <p>占 416 个模块的 13%；知识库 · VSA · 证据 · 检索。</p></div>
           <div class="a a4"><h3>NW · NT-WORLD</h3>
             <div class="big"><span class="m">38</span><span class="lb">模块</span><span class="m">85</span><span class="lb">能力</span></div>
             <div class="share"><span style="width:10%"></span></div>
-            <p>占 373 个模块的 10%；感知 · 抓取 · 世界模型。</p></div>
+            <p>占 416 个模块的 10%；感知 · 抓取 · 世界模型。</p></div>
           <div class="a a5"><h3>NA · NT-ACT</h3>
             <div class="big"><span class="m">42</span><span class="lb">模块</span><span class="m">83</span><span class="lb">能力</span></div>
             <div class="share"><span style="width:11%"></span></div>
-            <p>占 373 个模块的 11%；执行 · 沙箱 · MCP · 多智能体。</p></div>
+            <p>占 416 个模块的 11%；执行 · 沙箱 · MCP · 多智能体。</p></div>
           <div class="a a6"><h3>NIO · NT-IO</h3>
             <div class="big"><span class="m">81</span><span class="lb">模块</span><span class="m">221</span><span class="lb">能力</span></div>
             <div class="share"><span style="width:22%"></span></div>
-            <p>占 373 个模块的 22%；网关 · 多模态 · 会话。</p></div>
+            <p>占 416 个模块的 22%；网关 · 多模态 · 会话。</p></div>
           <div class="a a7"><h3>NS · NT-SHIELD</h3>
             <div class="big"><span class="m">28</span><span class="lb">模块</span><span class="m">72</span><span class="lb">能力</span></div>
             <div class="share"><span style="width:8%"></span></div>
-            <p>占 373 个模块的 8%；安全 · 越狱检测 · 策略执行。</p></div>
+            <p>占 416 个模块的 8%；安全 · 越狱检测 · 策略执行。</p></div>
           <div class="a a8"><h3>NR · NT-REPAIR</h3>
             <div class="big"><span class="m">11</span><span class="lb">模块</span><span class="m">28</span><span class="lb">能力</span></div>
             <div class="share"><span style="width:3%"></span></div>
-            <p>占 373 个模块的 3%；因果追溯 · 自愈。</p></div>
+            <p>占 416 个模块的 3%；因果追溯 · 自愈。</p></div>
           <a class="btn" href="starmap.html">打开能力星图 <span class="arw">↗</span></a>
-          <p class="gal-note">星图把 373 个模块排成四维星云（每维两座星系），点击任意星球可看到它提供的能力与所属层。形状与这张索引来自同一份注册表导出。</p>
+          <p class="gal-note">星图把 416 个模块排成四维星云（每维两座星系），点击任意星球可看到它提供的能力与所属层。形状与这张索引来自同一份注册表导出。</p>
         </div>
       </div>
     </div>
@@ -698,7 +698,7 @@ footer{padding:64px 0 72px;position:relative;overflow:hidden}
         <details>
           <summary>
             <span class="k">自我验证</span>
-            <span class="a">12 道架构门，每道带探针</span>
+            <span class="a">14 道架构门，每道带探针</span>
             <span class="b">只有测试套件</span>
             <span class="pm">+</span>
           </summary>
@@ -802,17 +802,17 @@ KB：SQLite + FTS5 + BM25 + 向量，质量排序带撤回语义</pre>
         <details>
           <summary>
             <span class="k">能力清单</span>
-            <span class="a">373 个注册表节点，拓扑门对账代码</span>
+            <span class="a">416 个注册表节点，拓扑门对账代码</span>
             <span class="b">手写特性表</span>
             <span class="pm">+</span>
           </summary>
           <div class="ev-body">
             <pre><span class="c">$ python3 tools/build_galaxy.py . galaxy.js</span>
-wrote 373 nodes, 87 edges, 931 caps
+wrote 416 nodes, 94 edges, 998 caps
 
 <span class="c">$ python3 plugins/scripts/ops/nt_capability_topology.py --check</span>
 UNMAPPED_PATH / GHOST_MODULE 为红判据：节点指向不存在的模块即失败</pre>
-            <div class="ev-cmd">同一份导出同时驱动本页表格与 <a href="starmap.html">星图</a>，不各写一套；931 为按模块累加的标注数，去重后是 896 个标签（两个口径都记在 evidence.json）</div>
+            <div class="ev-cmd">同一份导出同时驱动本页表格与 <a href="starmap.html">星图</a>，不各写一套；998 为按模块累加的标注数，去重后是 932 个标签（两个口径都记在 evidence.json）</div>
           </div>
         </details>
 
@@ -866,7 +866,7 @@ unsafe 所在：neo-memmap（mmap 包装）· nt-nfi（FFI 边界）
         <input class="q" type="radio" name="faq" id="fq5">
         <ol class="qs">
           <li><label for="fq1"><span class="dt"></span>NeoTrix 和普通的 AI 编程助手有什么不同？</label></li>
-          <li><label for="fq2"><span class="dt"></span>12 道架构门到底在检查什么？</label></li>
+          <li><label for="fq2"><span class="dt"></span>14 道架构门到底在检查什么？</label></li>
           <li><label for="fq3"><span class="dt"></span>现在可以安装吗？</label></li>
           <li><label for="fq4"><span class="dt"></span>neobot 是什么？</label></li>
           <li><label for="fq5"><span class="dt"></span>许可证？</label></li>
@@ -897,7 +897,7 @@ unsafe 所在：neo-memmap（mmap 包装）· nt-nfi（FFI 边界）
 cd NeoTrix
 cargo build --release   <span class="c"># 33 crates</span>
 cargo run -- --help     <span class="c"># the `neo` CLI</span></pre>
-          <div class="pf">Rust 1.100+。构建完用 <code>make arch-audit</code> 看 12 道门跑一遍。</div>
+          <div class="pf">Rust 1.100+。构建完用 <code>make arch-audit</code> 看 14 道门跑一遍。</div>
         </div>
         <div class="panel is-planned">
           <div class="ph"><span>安装脚本 / 桌面安装包</span><span class="tag">planned</span></div>
