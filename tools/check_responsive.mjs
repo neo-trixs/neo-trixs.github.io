@@ -29,6 +29,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { serve, launch, chromePath } from '../tests/cdp.mjs';
 import { REPO } from '../tests/lib.mjs';
+import { compareNumbers } from './metrics.mjs';
 
 const args = process.argv.slice(2);
 const flag = (name) => args.includes(name);
@@ -107,67 +108,13 @@ function checkSelectors() {
 // ══════════════════════════════════════════════════════════════
 // A10 事实源：evidence.json.latest 是公开页数字的唯一来源
 // ══════════════════════════════════════════════════════════════
-function latestEvidence() {
-  const e = JSON.parse(readFileSync(REPO + 'evidence.json', 'utf8'));
-  return e.latest || (e.runs || [])[e.runs.length - 1] || {};
-}
-
-// 单位 → 事实源字段。正则必须带单位，否则会把「8 大星系 / 7 步 / L3」算成数据。
-const METRICS = [
-  { key: 'modules', from: 'capability', field: 'modules', unit: '个能力模块/个模块/节点/nodes', re: /(\d[\d,]*)\s*(?:个能力模块|个模块|节点|modules?\b|nodes\b)/g },
-  { key: 'edges', from: 'capability', field: 'edges', unit: '条依赖边/条真实依赖/边/links/edges', re: /(\d[\d,]*)\s*(?:条依赖边|条真实依赖|条星链|条边|边\b|links?\b|edges?\b)/g },
-  { key: 'caps_entries', from: 'capability', field: 'caps_entries', unit: '项能力标注/标签/capability tags', re: /(\d[\d,]*)\s*(?:项能力标注|项标注|标签|capability tags?\b)/g },
-  // 「个…标签」是去重口径；只有部分页面写，缺席不阻断
-  { key: 'caps_unique', from: 'capability', field: 'caps_unique', optional: true, unit: '个去重标签/unique tags', re: /(\d[\d,]*)\s*(?:个(?:去重|唯一)?标签|unique tags?\b)/g },
-  { key: 'gates', from: 'arch_audit', field: 'gates', unit: '道架构门/道门/gates', re: /(\d[\d,]*)\s*(?:道架构门|道机器判据|道门|architecture gates?\b)/g },
-  // 仓库体量：由 collect_evidence.py 的 inventory() 在**该次实跑的 commit** 上复算
-  { key: 'crates', from: 'inventory', field: 'crates', unit: '个 crate/crates', re: /(\d[\d,]*)\s*(?:个\s*)?crates?\b/g },
-  // 只有 index 报文件数；starmap 页面不写这个数（缺席不阻断，但出现了就必须对）
-  { key: 'rust_files', from: 'inventory', field: 'rust_files', optional: true, unit: '个 Rust 文件', re: /(\d[\d,]*)\s*个?\s*(?:Rust\s*)?文件/g },
-  { key: 'tests', from: 'inventory', field: 'tests', unit: '#[test] 计数', re: /(\d[\d,]*)\s*(?:个\s*)?#\[test\]/g },
-  { key: 'loc', from: 'inventory', field: 'loc', unit: '百万行 Rust（保留两位）', scale: 1e-6, digits: 2, re: /(\d[\d.]*)\s*M\s*(?:行\s*Rust|LOC|lines?)/g },
-];
-
-// 页面上出现、但 evidence.json 里没有账的数字：只报告，不阻断（要升级成硬门得先入账）
-const ADVISORY = [
-  { key: 'test_prose', re: /(\d[\d,]*)\s*(?:个测试函数|个测试|test functions?\b)/g },
-];
-
-const numbers = (s) => [...s.matchAll(/[\d,]+/g)].map((m) => Number(m[0].replace(/,/g, '')));
-
 function checkNumbers(page, text, where, strict = true) {
-  const ev = latestEvidence();
-  const src = {
-    capability: ev.gates?.capability || {},
-    arch_audit: ev.gates?.arch_audit || {},
-    inventory: ev.inventory || {},
-  };
-  const found = {};
-  for (const m of METRICS) {
-    let want = src[m.from]?.[m.field];
-    if (m.scale && typeof want === 'number') want = Number((want * m.scale).toFixed(m.digits));
-    const hits = [...text.matchAll(new RegExp(m.re.source, m.re.flags))].map((x) => Number(x[1].replace(/,/g, '')));
-    if (want === undefined || want === null) {
-      // 没跑：页面上不许出现具体数字来冒充（L5）
-      assert.strictEqual(hits.length, 0, `${page}${where}: evidence 缺席 ${m.key}，页面却写了数字 ` + JSON.stringify([...new Set(hits)]));
-      continue;
-    }
-    if (m.optional && hits.length === 0) continue;
-    if (!strict && hits.length === 0) continue;   // meta 面只做「出现即须一致」
-    assert.ok(hits.length > 0, `${page}${where}: 页面上找不到 ${m.key}（${m.unit}）—— 数字锚点丢了，页面与证据脱钩`);
-    const wrong = [...new Set(hits.filter((h) => h !== Number(want)))];
-    assert.deepStrictEqual(wrong, [], `${page}${where}: ${m.key} 与 evidence.json 不一致（应为 ${want}，页面出现 ` + JSON.stringify(wrong) + '）');
-    found[m.key] = { want, hits: [...new Set(hits)].length };
-  }
-  for (const m of ADVISORY) {
-    const hits = [...new Set([...text.matchAll(new RegExp(m.re.source, m.re.flags))].map((x) => Number(x[1].replace(/,/g, ''))))];
-    if (hits.length) found[m.key] = { want: null, values: hits };
-  }
-  const advisory = Object.entries(found).filter(([, v]) => v.want === null).map(([k, v]) => k + '=' + JSON.stringify(v.values));
-  if (advisory.length) note(page + where + ': 未入账数字（证据里没有，暂不阻断）: ' + advisory.join(' '));
+  const r = compareNumbers(page, text, where, strict);
+  if (r.advisory.length) note(page + where + ': 未入账数字（证据里没有，暂不阻断）: ' + r.advisory.join(' '));
+  if (r.problems.length) assert.fail(r.problems.join('\n'));
   pass(page + where + ': 数字与 evidence.json.latest 一致 (' +
-    Object.entries(found).filter(([, v]) => v.want !== null).map(([k, v]) => k + ' ' + v.want).join(' / ') + ')');
-  return found;
+    Object.entries(r.found).filter(([, v]) => v.want !== null).map(([k, v]) => k + ' ' + v.want).join(' / ') + ')');
+  return r.found;
 }
 
 // ══════════════════════════════════════════════════════════════

@@ -970,6 +970,15 @@ brew install neotrix-desktop</pre>
           NEO TRIX
         </div>
         <div class="stamp">MIT · v0.34.0 · 意识为尊，能力为骨</div>
+        <!-- 这一行是本页唯一「不需要相信我们」的东西：数字门在公开 CI 上跑，
+             红绿与它在哪个 commit 上跑的都能点开看。 -->
+        <div class="stamp" style="margin-top:10px">
+          <a href="https://github.com/neo-trixs/neo-trixs.github.io/actions/workflows/verify-numbers.yml">
+            <img alt="本页数字的公开校验：每次 push 都在 CI 重跑" height="20"
+                 src="https://github.com/neo-trixs/neo-trixs.github.io/actions/workflows/verify-numbers.yml/badge.svg">
+          </a>
+          <br>本页每个数字都由公开 CI 对着 evidence.json 比对；对不上就红，红了就改页面。
+        </div>
       </div>
       <nav aria-label="页脚">
         <a href="guide/getting-started">文档</a>

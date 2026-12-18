@@ -1,0 +1,40 @@
+name: verify-numbers
+
+# 为什么这道门要公开跑：
+# 我们卖的是「每一条声明都配一道会红的判据」。如果那个说法只在我们的机器上成立，
+# 它就是一个声明，不是证据。这个 workflow 让任何人在 Actions 页面上看到它红/绿，
+# 以及它是在哪个 commit 上跑的 —— 不花一分钱（公开仓 Actions 免费）。
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  numbers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Resolve three module (node_modules/three symlink)
+        run: node tests/setup.mjs
+      - name: 页面数字 == evidence.json.latest
+        run: node tools/verify_numbers.mjs
+      - name: 证据本身不许太旧（>14 天 = 数字对但事实旧，那也是谎）
+        run: |
+          python3 - <<'PY'
+          import json, sys, datetime, pathlib
+          d = json.loads(pathlib.Path('evidence.json').read_text(encoding='utf-8'))
+          latest = d.get('latest') or {}
+          at = latest.get('at')
+          if not at:
+              sys.exit('evidence.json 没有 latest.at ⇒ 无法判断时效')
+          t = datetime.datetime.fromisoformat(at)
+          now = datetime.datetime.now(t.tzinfo)
+          age = (now - t).days
+          print(f'evidence 生成于 {latest.get("at_display") or at}（{age} 天前）· commit {latest.get("commit")}')
+          # 14 天：比「发布节奏」宽一档，比「数字长期没人管」严一档。
+          if age > 14:
+              sys.exit(f'FAIL：证据已 {age} 天未刷新（阈值 14）—— 页面上的数字即便「自洽」也已经是旧事实')
+          PY
