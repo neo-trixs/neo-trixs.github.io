@@ -115,7 +115,7 @@ function latestEvidence() {
 // 单位 → 事实源字段。正则必须带单位，否则会把「8 大星系 / 7 步 / L3」算成数据。
 const METRICS = [
   { key: 'modules', from: 'capability', field: 'modules', unit: '个能力模块/个模块/节点/nodes', re: /(\d[\d,]*)\s*(?:个能力模块|个模块|节点|modules?\b|nodes\b)/g },
-  { key: 'edges', from: 'capability', field: 'edges', unit: '条依赖边/条真实依赖/边/links/edges', re: /(\d[\d,]*)\s*(?:条依赖边|条真实依赖|边\b|links?\b|edges?\b)/g },
+  { key: 'edges', from: 'capability', field: 'edges', unit: '条依赖边/条真实依赖/边/links/edges', re: /(\d[\d,]*)\s*(?:条依赖边|条真实依赖|条星链|条边|边\b|links?\b|edges?\b)/g },
   { key: 'caps_entries', from: 'capability', field: 'caps_entries', unit: '项能力标注/标签/capability tags', re: /(\d[\d,]*)\s*(?:项能力标注|项标注|标签|capability tags?\b)/g },
   // 「个…标签」是去重口径；只有部分页面写，缺席不阻断
   { key: 'caps_unique', from: 'capability', field: 'caps_unique', optional: true, unit: '个去重标签/unique tags', re: /(\d[\d,]*)\s*(?:个(?:去重|唯一)?标签|unique tags?\b)/g },
