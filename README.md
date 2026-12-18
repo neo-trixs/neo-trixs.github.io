@@ -12,7 +12,7 @@
 ## What this is
 
 The GitHub Pages site for **NeoTrix** — an open-source, self-evolving cognitive operating
-system in Rust (v0.30.0). The homepage is a live capability star map, not a marketing shell:
+system in Rust (v0.34.0). The homepage is a live capability star map, not a marketing shell:
 every planet is a capability module from `.neo/capability_registry.json`, the same registry the
 topology gate reconciles against real code paths.
 

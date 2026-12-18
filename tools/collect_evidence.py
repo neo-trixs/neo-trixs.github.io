@@ -46,11 +46,22 @@ def registry_counts(repo):
             "caps_entries": entries, "caps_unique": len(unique)}
 
 
+# ── 计数口径的两处订正（2026-12-18）─────────────────────────────────────
+# ① `#\s*` 在 git grep 的 ERE 里**不生效**：POSIX ERE 没有 `\s`，反斜杠被当字面量，
+#    于是原口径实际等价于「井号必须写在第 0 列」。仓里绝大多数测试写在 `mod tests { }`
+#    里带缩进，被漏掉约 93% —— 公布 1,758，同 commit 真值是 2.4 万量级，差 13 倍。
+#    改成不带锚点的直接匹配：只要出现 `#[test]` / `#[tokio::test]` 就计数。
+# ② 移植/吸收进来的上游树不算「我们的体量」。neox-rune 是 opencode 的移植面，
+#    把它的 2,400 多个源文件算进「3,692 文件」会让这个数字变成我们不该认领的东西。
+#    排除面写在这里，而不是在处理目录时逐个 if。
+TEST_PATTERN = r"#\[(test|tokio::test)\]"
+EXCLUDED_PREFIXES = ("app/macos/desktop/neox-rune/",)
+
 INVENTORY_METHOD = {
     "crates": "Cargo.toml [workspace] members 条数",
-    "rust_files": "git ls-tree -r '*.rs' 条数",
-    "tests": "git grep -E '^\\s*#\\[(test|tokio::test)\\]'（计数口径，非编译展开）",
-    "loc": "git grep -c -E '^' '*.rs' 合计行数",
+    "rust_files": "git ls-tree -r '*.rs' 条数（排除移植树，见 EXCLUDED_PREFIXES）",
+    "tests": "git grep -E '#\\[(test|tokio::test)\\]' 出现次数（计数口径，非编译展开）",
+    "loc": "git grep -c -E '^' '*.rs' 合计行数（同一排除面）",
 }
 
 
@@ -64,7 +75,9 @@ def inventory(repo, commit="HEAD"):
         return (out if rc == 0 else "")
 
     files = g(["ls-tree", "-r", "--name-only", commit]).splitlines()
-    rs = [f for f in files if f.endswith(".rs")]
+    rs = [f for f in files if f.endswith(".rs") and not f.startswith(EXCLUDED_PREFIXES)]
+    # git grep 的 pathspec 排除：与上面的 rs 用同一份 EXCLUDED_PREFIXES，避免两套口径
+    excl = [":(exclude)" + p.rstrip("/") for p in EXCLUDED_PREFIXES]
     manifest = g(["show", commit + ":Cargo.toml"])
     crates = 0
     in_members = False
@@ -78,9 +91,9 @@ def inventory(repo, commit="HEAD"):
             crates += line.count('"') // 2
             if line.strip().endswith("]"):
                 in_members = False
-    tests = len([l for l in g(["grep", "-h", "-E", r"^\s*#\[(test|tokio::test)\]", commit, "--", "*.rs"]).splitlines() if l.strip()])
+    tests = len([l for l in g(["grep", "-h", "-E", TEST_PATTERN, commit, "--", "*.rs"] + excl).splitlines() if l.strip()])
     loc = 0
-    for line in g(["grep", "-c", "-E", "^", commit, "--", "*.rs"]).splitlines():
+    for line in g(["grep", "-c", "-E", "^", commit, "--", "*.rs"] + excl).splitlines():
         try:
             loc += int(line.rsplit(":", 1)[1])
         except (IndexError, ValueError):

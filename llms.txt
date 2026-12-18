@@ -5,9 +5,9 @@
 > microkernel with capability tokens and a bare-metal boot gate, a 21,280-byte INT8 reflex
 > decision model with zero floats, E8 64-state deterministic reasoning, 4096-dimensional VSA
 > hypercube memory, the SEAL self-evolution loop, and 12 architecture gates. Zero unsafe code
-> in the core. Version 0.30.0 — MIT licensed.
+> in the core. Version 0.34.0 — MIT licensed.
 
-Current state (2026-12): 33 crates · 3,440 Rust files · ~1.4M lines of Rust · 23,329 test
+Current state (2026-12): 33 crates · 3,697 Rust files · ~1.51M lines of Rust · 24,385 test
 functions · 373 registered capability modules · 931 capability tags · 87 dependency links ·
 881k-node SQLite knowledge base · desktop app on Tauri v2 · CLI with 32 `nt-*` binaries.
 
@@ -25,7 +25,7 @@ functions · 373 registered capability modules · 931 capability tags · 87 depe
 
 ## Docs
 
-- [Homepage](https://neo-trixs.github.io/): the v0.30.0 release page — what shipped, the
+- [Homepage](https://neo-trixs.github.io/): the v0.34.0 release page — what shipped, the
   capability table, and what comes next (neobot).
 - [Capability star map](https://neo-trixs.github.io/starmap.html): interactive map of the 373
   capability modules in 8 galaxies; click a planet for its capabilities.
@@ -60,5 +60,5 @@ functions · 373 registered capability modules · 931 capability tags · 87 depe
 
 ## Citation
 
-NeoTrix — self-evolving cognitive OS (v0.30.0), neo-trixs/NeoTrix, MIT.
+NeoTrix — self-evolving cognitive OS (v0.34.0), neo-trixs/NeoTrix, MIT.
 Homepage: https://neo-trixs.github.io/ · Source: https://github.com/neo-trixs/NeoTrix
