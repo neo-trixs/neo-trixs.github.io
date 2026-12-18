@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NeoTrix v0.34.0 — 一个会验证自己的认知操作系统</title>
-<meta name="description" content="NeoTrix v0.34.0：33 个 crate、416 个能力模块、24,385 个 #[test]、14 道机器判据的架构门、核心零 unsafe、MIT。从 no_std 微内核（能力令牌 + 裸机启动门）到桌面智能体 neobot，共用一条能力脊柱。">
-<meta name="keywords" content="NeoTrix, Neo, cognitive OS, 认知操作系统, ntOS, microkernel, capability tokens, reflex model, E8, VSA, SEAL, architecture gates, neobot, Rust, MIT, llms.txt">
+<meta name="description" content="NeoTrix v0.34.0：33 个 crate、416 个能力模块、24,385 个 #[test]、14 道机器判据的架构门、核心零 unsafe、MIT。从 no_std 微内核（能力令牌 + 裸机启动门）到桌面智能体 neox，共用一条能力脊柱。">
+<meta name="keywords" content="NeoTrix, Neo, cognitive OS, 认知操作系统, ntOS, microkernel, capability tokens, reflex model, E8, VSA, SEAL, architecture gates, neox, Rust, MIT, llms.txt">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0B0A08">
 <link rel="canonical" href="https://neo-trixs.github.io/">
@@ -14,10 +14,10 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://neo-trixs.github.io/">
 <meta property="og:title" content="NeoTrix v0.34.0 — 一个会验证自己的认知操作系统">
-<meta property="og:description" content="33 crates · 416 能力模块 · 24,385 #[test] · 14 道架构门 · 核心零 unsafe。下一步：把内核交付成桌面智能体 neobot。">
+<meta property="og:description" content="33 crates · 416 能力模块 · 24,385 #[test] · 14 道架构门 · 核心零 unsafe。下一步：把内核交付成桌面智能体 neox。">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="NeoTrix v0.34.0">
-<meta name="twitter:description" content="A self-verifying cognitive OS in Rust. 33 crates, 416 capability modules, 14 architecture gates, zero unsafe in core. Next: shipping neobot.">
+<meta name="twitter:description" content="A self-verifying cognitive OS in Rust. 33 crates, 416 capability modules, 14 architecture gates, zero unsafe in core. Next: shipping neox.">
 
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -43,7 +43,7 @@
 {"@type":"Question","name":"NeoTrix 和普通的 AI 编程助手有什么不同？","acceptedAnswer":{"@type":"Answer","text":"普通助手把提示词转发给模型再应用补丁；NeoTrix 自己拥有推理（E8 64 态确定性路由）、记忆（4096 维 VSA + 881k 节点知识库）、行动（沙箱 + MCP + 多智能体）、自我修改（SEAL 七步环）与验证（14 道架构门）。它的能力清单由能力注册表和拓扑门对账，而不是一份手写特性表。"}},
 {"@type":"Question","name":"14 道架构门到底在检查什么？","acceptedAnswer":{"@type":"Answer","text":"层依赖方向、命名、真值面（声称存在却未编译的代码）、任务台账蜕皮、门判据未生效、装饰符号噪声、未接线规格棘轮、能力活体、CI 接线、工具入口、文档漂移、crate 数量裁决。每一道都带探针，证明它在违规时会红；不能失败的门按 bug 处理。"}},
 {"@type":"Question","name":"现在可以安装吗？","acceptedAnswer":{"@type":"Answer","text":"可以从源码构建：git clone 后 cargo build --release，然后 cargo run -- --help。签名二进制、安装脚本与桌面安装包尚未发布，站点上标注为 planned 的命令请不要当真。"}},
-{"@type":"Question","name":"neobot 是什么？","acceptedAnswer":{"@type":"Answer","text":"neobot 是本地优先的个人智能体桌面壳：SQLite 存储、本地网关、失败关闭的审批契约，不依赖 Docker、Postgres 或云。它和 CLI 共用同一套能力脊柱，桌面上按下的动作与命令行敲的是同一个能力节点。"}},
+{"@type":"Question","name":"neox 是什么？","acceptedAnswer":{"@type":"Answer","text":"neox 是本地优先的个人智能体桌面壳：SQLite 存储、本地网关、失败关闭的审批契约，不依赖 Docker、Postgres 或云。它和 CLI 共用同一套能力脊柱，桌面上按下的动作与命令行敲的是同一个能力节点。"}},
 {"@type":"Question","name":"许可证是什么？","acceptedAnswer":{"@type":"Answer","text":"MIT，整个 workspace 无专有例外。核心 neo-core 零 unsafe，unsafe 只出现在 mmap、sysctl、FFI、裸机分配器等平台边界 crate。"}}]}
 </script>
 <script type="application/ld+json">
@@ -499,15 +499,15 @@ footer{padding:64px 0 72px;position:relative;overflow:hidden}
 
     <!-- 产品窗口：静态示意（非实时截图） -->
     <div class="shot">
-      <div class="window" role="img" aria-label="neobot 桌面界面示意：左侧助手与会话，中间对话，输入框下方显示所用的晶体内核模型">
+      <div class="window" role="img" aria-label="neox 桌面界面示意：左侧助手与会话，中间对话，输入框下方显示所用的晶体内核模型">
         <div class="titlebar">
           <span class="tl r"></span><span class="tl y"></span><span class="tl g"></span>
-          <span class="t">neobot — 本地优先</span>
+          <span class="t">neox — 本地优先</span>
         </div>
         <div class="wbody">
           <div class="wside">
             <div class="s-h">助手</div>
-            <div class="s-i on">neobot <span class="b">当前</span></div>
+            <div class="s-i on">neox <span class="b">当前</span></div>
             <div class="s-h">会话</div>
             <div class="s-i">星系图重生成</div>
             <div class="s-i">门禁复盘 · 14 道</div>
@@ -516,18 +516,18 @@ footer{padding:64px 0 72px;position:relative;overflow:hidden}
           <div class="wchat">
             <div class="wbar"><span>$0.0000 · 0 轮</span><span class="sel">Crystal · neotrix-crystal</span></div>
             <div class="msg me"><span class="who">你</span>注册表里换了三个能力节点，星图会不会对不上？</div>
-            <div class="msg bot"><span class="who">neobot</span>
+            <div class="msg bot"><span class="who">neox</span>
               不会：拓扑门会把 416 个节点逐条对到源码路径，找不到就判红（<code style="font-family:var(--mono);font-size:11px">GHOST_MODULE</code>）。
               要我顺手把星图数据重导一遍，再跑一次 14 道门吗？
             </div>
-            <div class="msg bot rcpt"><span class="who">neobot · 回执</span>
+            <div class="msg bot rcpt"><span class="who">neox · 回执</span>
               <span class="rc-set">
-                <span class="rc r1">重导完成：416 节点 / 94 边 / 998 标签。<b>14 道门 12 PASS</b> · 19:17 · 4dcb751</span>
-                <span class="rc r2">重导完成：416 节点 / 94 边 / 998 标签。<b>14 道门 12 PASS</b> · 19:04 · 4dcb751</span>
-                <span class="rc r3">重导完成：416 节点 / 94 边 / 998 标签。<b>14 道门 12 PASS</b> · 18:48 · 7cb4fb4</span>
+                <span class="rc r1">重导完成：416 节点 / 94 边 / 998 标签。<b>14 道门 14 PASS</b> · 19:17 · 4dcb751</span>
+                <span class="rc r2">重导完成：416 节点 / 94 边 / 998 标签。<b>14 道门 14 PASS</b> · 19:04 · 4dcb751</span>
+                <span class="rc r3">重导完成：416 节点 / 94 边 / 998 标签。<b>14 道门 14 PASS</b> · 18:48 · 7cb4fb4</span>
               </span>
             </div>
-            <div class="composer"><span>给 neobot 发消息…</span><span class="send" aria-hidden="true"></span></div>
+            <div class="composer"><span>给 neox 发消息…</span><span class="send" aria-hidden="true"></span></div>
           </div>
         </div>
       </div>
@@ -650,7 +650,7 @@ footer{padding:64px 0 72px;position:relative;overflow:hidden}
     <div class="wrap">
       <div class="sec-head">
         <span class="mono">03 — 路线</span>
-        <h2>把内核交付成 neobot</h2>
+        <h2>把内核交付成 neox</h2>
         <p>内核已经能自证。缺的是「一个人每天真的会用」的那一层：装在桌面、数据在自己机器上、失败时明确失败。</p>
       </div>
       <div class="two-col">
@@ -868,7 +868,7 @@ unsafe 所在：neo-memmap（mmap 包装）· nt-nfi（FFI 边界）
           <li><label for="fq1"><span class="dt"></span>NeoTrix 和普通的 AI 编程助手有什么不同？</label></li>
           <li><label for="fq2"><span class="dt"></span>14 道架构门到底在检查什么？</label></li>
           <li><label for="fq3"><span class="dt"></span>现在可以安装吗？</label></li>
-          <li><label for="fq4"><span class="dt"></span>neobot 是什么？</label></li>
+          <li><label for="fq4"><span class="dt"></span>neox 是什么？</label></li>
           <li><label for="fq5"><span class="dt"></span>许可证？</label></li>
         </ol>
         <div class="as" aria-live="polite">
