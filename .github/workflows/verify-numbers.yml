@@ -21,6 +21,8 @@ jobs:
         run: node tests/setup.mjs
       - name: 页面数字 == evidence.json.latest
         run: node tools/verify_numbers.mjs
+      - name: 证据页 == 原始实验 JSON（逐字节，防止手改数字）
+        run: python3 tools/build_evidence.py --check
       - name: 证据本身不许太旧（>14 天 = 数字对但事实旧，那也是谎）
         run: |
           python3 - <<'PY'
