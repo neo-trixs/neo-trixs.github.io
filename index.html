@@ -979,6 +979,25 @@ brew install neotrix-desktop</pre>
           <br>本页每个数字都由公开 CI 对着 evidence.json 比对；对不上就红，红了就改页面。
         </div>
       </div>
+
+        <div class="stamp" style="margin-top:10px" id="live-stats" hidden>
+          实时来访：今日 <b id="ls-today">-</b> 次 · 累计 <b id="ls-total">-</b> 次
+          <span style="opacity:.65">· 数据由 Cloudflare Workers + D1 记录，非静态数字</span>
+        </div>
+        <form id="msg-form" style="margin-top:14px;display:grid;gap:6px;max-width:340px">
+          <div class="stamp" style="opacity:.8">留言（写入 Cloudflare D1，不经过第三方表单服务）</div>
+          <input name="name" placeholder="称呼（可选）" autocomplete="name"
+                 style="background:transparent;border:1px solid rgba(214,172,88,.35);border-radius:6px;padding:6px 8px;color:inherit;font:inherit">
+          <input name="email" placeholder="邮箱（可选）" autocomplete="email"
+                 style="background:transparent;border:1px solid rgba(214,172,88,.35);border-radius:6px;padding:6px 8px;color:inherit;font:inherit">
+          <textarea name="body" required rows="3" placeholder="想说什么"
+                    style="background:transparent;border:1px solid rgba(214,172,88,.35);border-radius:6px;padding:6px 8px;color:inherit;font:inherit"></textarea>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button type="submit" class="stamp"
+                    style="border:1px solid rgba(214,172,88,.55);border-radius:6px;padding:5px 12px;background:transparent;color:inherit;cursor:pointer">发送</button>
+            <span id="msg-status" class="stamp" style="opacity:.8"></span>
+          </div>
+        </form>
       <nav aria-label="页脚">
         <a href="guide/getting-started">文档</a>
         <a href="guide/cli">CLI</a>
@@ -991,5 +1010,38 @@ brew install neotrix-desktop</pre>
     </div>
   </div>
 </footer>
+
+<script>
+(() => {
+  const API = 'https://neox-site-data.3tsn.workers.dev';
+  fetch(API + '/api/visit', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ path: location.pathname, referrer: document.referrer || '' })
+  }).then(r => r.json()).then(d => {
+    if (!d || !d.ok) return;
+    document.getElementById('ls-today').textContent = d.visits_today;
+    document.getElementById('ls-total').textContent = d.visits_total;
+    document.getElementById('live-stats').hidden = false;
+  }).catch(() => {});
+
+  const form = document.getElementById('msg-form');
+  if (form) form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const st = document.getElementById('msg-status');
+    st.textContent = '发送中…';
+    try {
+      const r = await fetch(API + '/api/message', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ name: form.name.value, email: form.email.value, body: form.body.value, path: location.pathname })
+      });
+      const d = await r.json();
+      st.textContent = d.ok ? '已收到，谢谢。' : ('失败：' + (d.error || r.status));
+      if (d.ok) form.reset();
+    } catch (e) { st.textContent = '网络错误：' + e.message; }
+  });
+})();
+</script>
 </body>
 </html>
