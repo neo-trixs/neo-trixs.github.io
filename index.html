@@ -1015,12 +1015,25 @@ brew install neotrix-desktop</pre>
 
 <script>
 (() => {
-  const API = 'https://neox-site-data.3tsn.workers.dev';
-  fetch(API + '/api/visit', {
+  // 数据服务器 = Cloudflare Worker + D1。首选自有域 api.neox.loc.cc（大陆可达），
+  // 回落 workers.dev（海外/备用）—— 两者是同一个 Worker，同一个库。
+  const API_HOSTS = ['https://api.neox.loc.cc', 'https://neox-site-data.3tsn.workers.dev'];
+  const call = async (path, init) => {
+    let lastErr;
+    for (const base of API_HOSTS) {
+      try {
+        const r = await fetch(base + path, init);
+        if (r.ok) return await r.json();
+        lastErr = new Error('HTTP ' + r.status);
+      } catch (e) { lastErr = e; }
+    }
+    throw lastErr || new Error('unreachable');
+  };
+  call('/api/visit', {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ path: location.pathname, referrer: document.referrer || '' })
-  }).then(r => r.json()).then(d => {
+  }).then(d => {
     if (!d || !d.ok) return;
     document.getElementById('ls-today').textContent = d.visits_today;
     document.getElementById('ls-total').textContent = d.visits_total;
@@ -1033,13 +1046,12 @@ brew install neotrix-desktop</pre>
     const st = document.getElementById('msg-status');
     st.textContent = '发送中…';
     try {
-      const r = await fetch(API + '/api/message', {
+      const d = await call('/api/message', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ name: form.name.value, email: form.email.value, body: form.body.value, path: location.pathname })
       });
-      const d = await r.json();
-      st.textContent = d.ok ? '已收到，谢谢。' : ('失败：' + (d.error || r.status));
+      st.textContent = d.ok ? '已收到，谢谢。' : ('失败：' + (d.error || ''));
       if (d.ok) form.reset();
     } catch (e) { st.textContent = '网络错误：' + e.message; }
   });
