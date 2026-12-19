@@ -73,10 +73,10 @@
     <dt>怎么测</dt><dd>5 个任务 × 2 档 × 3 轮 = 30 次；每次在独立副本里跑，判据是可执行命令（`rustc --test`、`--selftest` 出 PASS、`--json` 可解析、改名后编译且自测仍绿）。</dd>
     <dt>判据</dt><dd>可执行命令的退出码与输出</dd>
     <dt>复跑</dt><dd><code>TAU_ROUNDS=3 python3 docs/strategy/experiments/tau_tasks.py</code></dd>
-    <dt>原始数据</dt><dd><a href="../data/experiments/e2-multistep-30.json">e2-multistep-30.json</a>（页面上每个数字都可点回这里）</dd>
+    <dt>原始数据</dt><dd><a href="../data/experiments/e2-multistep-70.json">e2-multistep-70.json</a>（页面上每个数字都可点回这里）</dd>
   </dl>
-  <div class="tw"><table><thead><tr><th>口径</th><th>便宜档</th><th>强档</th><th>成本比</th></tr></thead><tbody><tr><td>add_flag · cheap</td><td>2 / 3</td><td></td><td></td></tr><tr><td>add_flag · strong</td><td>0 / 3</td><td></td><td></td></tr><tr><td>fix_bug · cheap</td><td>0 / 3</td><td></td><td></td></tr><tr><td>fix_bug · strong</td><td>2 / 3</td><td></td><td></td></tr><tr><td>new_script · cheap</td><td>3 / 3</td><td></td><td></td></tr><tr><td>new_script · strong</td><td>3 / 3</td><td></td><td></td></tr><tr><td>rename · cheap</td><td>0 / 3</td><td></td><td></td></tr><tr><td>rename · strong</td><td>1 / 3</td><td></td><td></td></tr><tr><td>rust_new · cheap</td><td>3 / 3</td><td></td><td></td></tr><tr><td>rust_new · strong</td><td>3 / 3</td><td></td><td></td></tr><tr><td>合计</td><td>8 / 15</td><td>9 / 15</td><td>6.2×</td></tr></tbody></table></div>
-  <p class="result">便宜档 8/15，强档 9/15 —— 差 1 次，成本差 6.2×。</p>
+  <div class="tw"><table><thead><tr><th>口径</th><th>便宜档</th><th>强档</th><th>成本比</th></tr></thead><tbody><tr><td>add_flag · cheap</td><td>2 / 3</td><td></td><td></td></tr><tr><td>add_flag · strong</td><td>0 / 3</td><td></td><td></td></tr><tr><td>fix_bug · cheap</td><td>0 / 3</td><td></td><td></td></tr><tr><td>fix_bug · strong</td><td>2 / 3</td><td></td><td></td></tr><tr><td>new_script · cheap</td><td>3 / 3</td><td></td><td></td></tr><tr><td>new_script · strong</td><td>3 / 3</td><td></td><td></td></tr><tr><td>rename · cheap</td><td>0 / 3</td><td></td><td></td></tr><tr><td>rename · strong</td><td>1 / 3</td><td></td><td></td></tr><tr><td>rust_new · cheap</td><td>3 / 3</td><td></td><td></td></tr><tr><td>rust_new · strong</td><td>3 / 3</td><td></td><td></td></tr><tr><td>合计（30 次）</td><td>8 / 15</td><td>9 / 15</td><td>6.2×</td></tr><tr><td>**再加 70 次后合计**</td><td>**34 / 50**</td><td>**32 / 50**</td><td>**5.8×**</td></tr></tbody></table></div>
+  <p class="result">100 次合计：便宜档 34/50，强档 32/50 —— 差 2 次，成本差 5.8×。样本从 30 加到 100，结论没有翻。</p>
   <p class="caveat"><b>边界：</b>同一任务有方差（同一题一轮过、一轮不过），所以报的是「通过次数 / 尝试次数」，不是一次性比例；n=30 分到每个任务只有 3 次。</p>
 </section>
 

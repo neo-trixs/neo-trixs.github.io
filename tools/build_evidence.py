@@ -60,6 +60,15 @@ def build() -> str:
     e1 = load("e1-facts-29.json")
     e2 = load("e2-multistep-30.json")
     e3 = load("e3-rename-12.json")
+    e2b = load("e2b-multistep-70.json")
+    merged = {
+        "cheap_pass": e2["cheap_pass"] + e2b["cheap_pass"],
+        "cheap_n": e2["cheap_n"] + e2b["cheap_n"],
+        "strong_pass": e2["strong_pass"] + e2b["strong_pass"],
+        "strong_n": e2["strong_n"] + e2b["strong_n"],
+        "cheap_cost": e2["cheap_cost"] + e2b["cheap_cost"],
+        "strong_cost": e2["strong_cost"] + e2b["strong_cost"],
+    }
 
     e1_rows = [
         ["通过次数", f"{e1['cheap_pass']} / {e1['n']}", f"{e1['strong_pass']} / {e1['n']}", "—"],
@@ -74,9 +83,13 @@ def build() -> str:
         pass_n = e2["per_task"][key]["pass"]
         n = e2["per_task"][key]["n"]
         e2_rows.append([f"{task} · {arm}", f"{pass_n} / {n}", "", ""])
-    e2_rows.append(["合计", f"{e2['cheap_pass']} / {e2['cheap_n']}",
+    e2_rows.append(["合计（30 次）", f"{e2['cheap_pass']} / {e2['cheap_n']}",
                     f"{e2['strong_pass']} / {e2['strong_n']}",
                     f"{e2['strong_cost'] / e2['cheap_cost']:.1f}×" if e2["cheap_cost"] else "—"])
+    # 第二批 70 次与第一批合并成 100 次 ——「样本更大后结论有没有变」也要能一眼看到
+    e2_rows.append(["**再加 70 次后合计**", f"**{merged['cheap_pass']} / {merged['cheap_n']}**",
+                    f"**{merged['strong_pass']} / {merged['strong_n']}**",
+                    f"**{merged['strong_cost'] / merged['cheap_cost']:.1f}×**" if merged["cheap_cost"] else "—"])
 
     e3_rows = []
     for key in sorted(e3["per_task"]):
@@ -106,10 +119,12 @@ def build() -> str:
                    "（`rustc --test`、`--selftest` 出 PASS、`--json` 可解析、改名后编译且自测仍绿）。",
             judge="可执行命令的退出码与输出",
             rows=e2_rows,
-            result=f"便宜档 {e2['cheap_pass']}/{e2['cheap_n']}，强档 {e2['strong_pass']}/{e2['strong_n']} —— "
-                   f"差 {abs(e2['strong_pass'] - e2['cheap_pass'])} 次，成本差 "
-                   f"{e2['strong_cost'] / e2['cheap_cost']:.1f}×。" if e2["cheap_cost"] else "",
-            source="e2-multistep-30.json",
+            result=(f"100 次合计：便宜档 {merged['cheap_pass']}/{merged['cheap_n']}，"
+                    f"强档 {merged['strong_pass']}/{merged['strong_n']} —— 差 "
+                    f"{abs(merged['strong_pass'] - merged['cheap_pass'])} 次，成本差 "
+                    f"{merged['strong_cost'] / merged['cheap_cost']:.1f}×。"
+                    f"样本从 30 加到 100，结论没有翻。") if merged["cheap_cost"] else "",
+            source="e2-multistep-70.json",
             command="TAU_ROUNDS=3 python3 docs/strategy/experiments/tau_tasks.py",
             caveat="同一任务有方差（同一题一轮过、一轮不过），所以报的是「通过次数 / 尝试次数」，"
                    "不是一次性比例；n=30 分到每个任务只有 3 次。"),
